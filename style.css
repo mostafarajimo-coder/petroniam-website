@@ -1141,10 +1141,11 @@ p {
         gap: 10px;
     }
 
-    .service-card {
-        min-height: 205px;
-        padding: 17px 12px;
-    }
+  .service-card {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
 
     .service-number {
         width: 30px;
