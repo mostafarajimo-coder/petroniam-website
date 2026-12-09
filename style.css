@@ -130,7 +130,8 @@ p {
     white-space: nowrap;
 }
 
-/* 03. منوی افقی */
+
+/* 03. منوی حرفه‌ای پترونیام */
 
 .main-nav {
     flex: 1;
@@ -138,20 +139,68 @@ p {
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 10px 22px;
+    gap: 20px;
 }
 
-.main-nav a {
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 4px;
     color: var(--cream);
     font-size: 13px;
     font-weight: bold;
     white-space: nowrap;
-    padding: 9px 2px;
     transition: color 0.25s ease;
 }
 
-.main-nav a:hover {
+.nav-links a svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    color: var(--gold);
+    transition: 0.25s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold-light);
+}
+
+.nav-links a:hover svg {
+    color: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.language-switch {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    direction: ltr;
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+.language-switch a {
+    color: var(--cream);
+    font-weight: bold;
+    transition: color 0.25s ease;
+}
+
+.language-switch a:hover {
+    color: var(--gold);
+}
+
+.language-switch span {
     color: var(--gold);
 }
 
@@ -375,12 +424,12 @@ p {
     padding-top: 90px;
     padding-bottom: 75px;
 }
-
 .about-panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-right: none;
-    border-radius: 10px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
     padding: 35px 38px;
     max-width: 1050px;
 }
@@ -433,15 +482,20 @@ p {
     min-width: 0;
     min-height: 215px;
     padding: 24px 18px;
-    background: var(--green-main);
-    border: 1px solid rgba(214, 174, 72, 0.35);
-    border-radius: 9px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
     transition: 0.25s ease;
 }
 
 .service-card:hover {
     transform: translateY(-4px);
-    border-color: var(--gold);
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
 .service-number {
@@ -1225,31 +1279,5 @@ p {
 .contact-item::before,
 .contact-item::after {
     display: none !important;
-}
-   /* حذف تمام کادرهای بخش توانمندی‌ها */
-
-.services-panel,
-.service-card {
-    background: transparent !important;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-}
-
-.service-card:hover {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-}
-
-/* حذف کادر بخش درباره پترونیام */
-
-.about-panel {
-    background: transparent !important;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
 }
 }
