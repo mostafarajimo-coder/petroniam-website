@@ -5,6 +5,7 @@
    Brand: Deep Green + Gold
 ===================================================== */
 
+
 /* ===================== 01. VARIABLES ===================== */
 
 :root {
@@ -29,6 +30,7 @@
     --radius: 5px;
     --transition: 0.25s ease;
 }
+
 
 /* ===================== 02. RESET ===================== */
 
@@ -90,6 +92,7 @@ button {
     padding: 80px 24px;
 }
 
+
 /* ===================== 03. HEADER ===================== */
 
 .site-header {
@@ -115,6 +118,7 @@ button {
     justify-content: space-between;
     gap: 20px;
 }
+
 
 /* Brand */
 
@@ -163,6 +167,7 @@ button {
     line-height: 1.8;
 }
 
+
 /* Navigation */
 
 .main-nav {
@@ -210,6 +215,7 @@ button {
     stroke-linejoin: round;
 
     flex-shrink: 0;
+
     transition: var(--transition);
 }
 
@@ -230,6 +236,7 @@ button {
 .main-nav .nav-item::after {
     display: none;
 }
+
 
 /* Header button */
 
@@ -260,6 +267,7 @@ button {
     border-color: var(--gold-light);
     transform: translateY(-2px);
 }
+
 
 /* ===================== 04. BUTTONS ===================== */
 
@@ -303,6 +311,7 @@ button {
     color: var(--green-dark);
     background: var(--cream);
 }
+
 
 /* ===================== 05. HERO ===================== */
 
@@ -447,6 +456,7 @@ button {
     font-size: 8px;
 }
 
+
 /* ===================== 06. SECTION HEADINGS ===================== */
 
 .section-heading {
@@ -486,6 +496,7 @@ button {
     font-size: 13px;
     line-height: 2.2;
 }
+
 
 /* ===================== 07. ABOUT ===================== */
 
@@ -603,6 +614,7 @@ button {
     transform: translateX(-5px);
 }
 
+
 /* About image */
 
 .about-visual {
@@ -706,6 +718,7 @@ button {
     direction: ltr;
 }
 
+
 /* ===================== 08. SERVICES ===================== */
 
 .services-section {
@@ -775,6 +788,7 @@ button {
     font-size: 11px;
     line-height: 2.2;
 }
+
 
 /* ===================== 09. PRODUCTS ===================== */
 
@@ -858,6 +872,7 @@ button {
     text-align: center;
 }
 
+
 /* ===================== 10. INDUSTRIES ===================== */
 
 .industries-section {
@@ -879,7 +894,7 @@ button {
 .industries-panel {
     padding: 20px;
 
-    background: rgba(12, 37, 28, 0.38);
+    background: rgba(12, 37, 28, 0.25);
     border: 1px solid var(--border);
 }
 
@@ -891,7 +906,7 @@ button {
 
 .industry-item {
     min-width: 0;
-    min-height: 195px;
+    min-height: 185px;
     padding: 22px 14px;
 
     display: flex;
@@ -901,8 +916,8 @@ button {
 
     text-align: center;
 
-    background: rgba(23, 71, 53, 0.32);
-    border: 1px solid rgba(214, 174, 72, 0.17);
+    background: rgba(23, 71, 53, 0.25);
+    border: 1px solid rgba(214, 174, 72, 0.15);
 
     transition: var(--transition);
 }
@@ -910,51 +925,62 @@ button {
 .industry-item:hover {
     transform: translateY(-3px);
     border-color: var(--gold);
+    background: rgba(23, 71, 53, 0.48);
 }
 
-/* Industry marks */
+
+/* Industry logos */
 
 .industry-logo {
-    position: relative;
-
-    width: 70px;
-    height: 70px;
+    width: 76px;
+    height: 76px;
     margin-bottom: 14px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    color: var(--gold-light);
-    background: rgba(214, 174, 72, 0.07);
-
+    background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border);
-    border-radius: 15px;
+    border-radius: 8px;
+
+    overflow: hidden;
 }
 
-.industry-logo::before {
-    content: "";
-    position: absolute;
+/* حذف قاب‌ها و خطوط تزئینی قبلی */
 
-    width: 43px;
-    height: 43px;
-
-    border: 1px solid rgba(214, 174, 72, 0.5);
-    border-radius: 10px;
-
-    transform: rotate(45deg);
-}
-
+.industry-logo::before,
 .industry-logo::after {
-    content: "";
-    position: absolute;
-
-    width: 52px;
-    height: 1px;
-
-    background: rgba(214, 174, 72, 0.5);
-    transform: rotate(-45deg);
+    content: none;
 }
+
+/* تصاویر لوگو */
+
+.industry-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+
+    object-fit: contain;
+
+    transition: var(--transition);
+}
+
+/* افکت لوگو در حالت عادی */
+
+.industry-logo img {
+    filter: grayscale(1) brightness(0) invert(1);
+}
+
+/* افکت لوگو هنگام حرکت موس */
+
+.industry-item:hover .industry-logo img {
+    filter: none;
+    transform: scale(1.06);
+}
+
+/* نمایش موقت حروف در صورت نبود تصویر */
 
 .industry-logo span {
     position: relative;
@@ -982,31 +1008,18 @@ button {
     direction: ltr;
 }
 
+
 /* Industry color variations */
 
-.logo-oil {
-    background: rgba(214, 174, 72, 0.08);
-}
-
-.logo-petro {
-    background: rgba(55, 125, 95, 0.14);
-}
-
-.logo-steel {
-    background: rgba(150, 165, 160, 0.1);
-}
-
-.logo-power {
-    background: rgba(214, 174, 72, 0.1);
-}
-
-.logo-manufacturing {
-    background: rgba(55, 125, 95, 0.1);
-}
-
+.logo-oil,
+.logo-petro,
+.logo-steel,
+.logo-power,
+.logo-manufacturing,
 .logo-process {
-    background: rgba(150, 165, 160, 0.08);
+    background: rgba(255, 255, 255, 0.04);
 }
+
 
 /* ===================== 11. INQUIRY FORM ===================== */
 
@@ -1114,6 +1127,7 @@ button {
     text-align: center;
 }
 
+
 /* ===================== 12. CONTACT ===================== */
 
 .contact-section {
@@ -1214,6 +1228,7 @@ button {
     stroke: currentColor;
 }
 
+
 /* ===================== 13. FOOTER ===================== */
 
 .site-footer {
@@ -1254,6 +1269,7 @@ button {
     line-height: 2.2;
 }
 
+
 /* ===================== 14. TABLET ===================== */
 
 @media (max-width: 1050px) {
@@ -1292,6 +1308,7 @@ button {
     }
 }
 
+
 /* ===================== 15. MOBILE ===================== */
 
 @media (max-width: 600px) {
@@ -1307,6 +1324,7 @@ button {
     .section {
         padding: 52px 16px;
     }
+
 
     /* Header */
 
@@ -1338,6 +1356,7 @@ button {
     .brand-persian {
         font-size: 9px;
     }
+
 
     /* Mobile navigation */
 
@@ -1385,12 +1404,21 @@ button {
         width: 21px;
         height: 21px;
         min-width: 21px;
+
+        color: var(--gold);
     }
 
     .main-nav .nav-item:hover {
         background: rgba(214, 174, 72, 0.08);
         border-color: var(--gold);
     }
+
+    .main-nav .nav-item:last-child {
+        grid-column: 2;
+    }
+
+
+    /* Header button */
 
     .header-button {
         order: 3;
@@ -1401,6 +1429,7 @@ button {
 
         font-size: 12px;
     }
+
 
     /* Hero */
 
@@ -1474,6 +1503,7 @@ button {
         font-size: 9px;
     }
 
+
     /* Section headings */
 
     .section-heading {
@@ -1496,6 +1526,7 @@ button {
         margin-bottom: 8px;
         font-size: 9px;
     }
+
 
     /* About */
 
@@ -1580,6 +1611,7 @@ button {
         font-size: 8px;
     }
 
+
     /* Services */
 
     .services-section {
@@ -1618,6 +1650,7 @@ button {
         font-size: 10px;
         line-height: 2;
     }
+
 
     /* Products */
 
@@ -1670,6 +1703,7 @@ button {
         width: 100%;
     }
 
+
     /* Industries */
 
     .industries-inner {
@@ -1691,19 +1725,13 @@ button {
     }
 
     .industry-logo {
-        width: 57px;
-        height: 57px;
-        margin-bottom: 11px;
-        border-radius: 12px;
+        width: 62px;
+        height: 62px;
+        margin-bottom: 10px;
     }
 
-    .industry-logo::before {
-        width: 36px;
-        height: 36px;
-    }
-
-    .industry-logo::after {
-        width: 44px;
+    .industry-logo img {
+        padding: 6px;
     }
 
     .industry-logo span {
@@ -1716,9 +1744,10 @@ button {
     }
 
     .industry-item small {
-        font-size: 7px;
+        font-size: 8px;
         letter-spacing: 0.3px;
     }
+
 
     /* Inquiry */
 
@@ -1778,6 +1807,7 @@ button {
         line-height: 2;
     }
 
+
     /* Contact */
 
     .contact-section {
@@ -1812,6 +1842,7 @@ button {
         font-size: 8px;
     }
 
+
     /* Footer */
 
     .site-footer {
@@ -1835,6 +1866,7 @@ button {
         line-height: 2;
     }
 }
+
 
 /* ===================== 16. SMALL MOBILE ===================== */
 
@@ -1861,6 +1893,10 @@ button {
         min-width: 19px;
     }
 
+    .main-nav .nav-item:last-child {
+        grid-column: 2;
+    }
+
     .hero-content h1 {
         font-size: 22px;
     }
@@ -1884,6 +1920,7 @@ button {
     }
 }
 
+
 /* ===================== 17. ACCESSIBILITY ===================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1895,11 +1932,11 @@ button {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
-   /* =========================================
-   PETRONIAM | FINAL MOBILE & ICON POLISH
-========================================= */
+}
 
-/* رنگ آیکون‌های منوی اصلی */
+
+/* ===================== 18. FINAL ICON POLISH ===================== */
+
 .main-nav .nav-item svg {
     color: var(--gold);
 }
@@ -1910,21 +1947,4 @@ button {
 
 .main-nav .nav-item:hover svg {
     color: var(--gold-light);
-}
-
-/* اصلاح چیدمان منوی موبایل */
-@media (max-width: 600px) {
-
-    .main-nav .nav-item:last-child {
-        grid-column: 2;
-    }
-
-}
-
-/* حفظ چیدمان در موبایل‌های کوچک */
-@media (max-width: 380px) {
-
-    .main-nav .nav-item:last-child {
-        grid-column: 2;
-    }
 }
