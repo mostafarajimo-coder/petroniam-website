@@ -429,16 +429,16 @@ p {
     padding-top: 90px;
     padding-bottom: 75px;
 }
-
 .about-panel {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-right: 4px solid var(--gold);
+    border-right: none;
     border-radius: 10px;
 
     padding: 35px 38px;
     max-width: 1050px;
 }
+
 
 .about-panel h3 {
     font-size: 22px;
@@ -642,7 +642,6 @@ p {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-}
 
 .industry-item {
     min-height: 150px;
@@ -653,17 +652,18 @@ p {
     justify-content: center;
     align-items: center;
 
-    background: var(--green-main);
-    border: 1px solid rgba(214, 174, 72, 0.4);
-    border-radius: 9px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
 
     text-align: center;
     transition: 0.25s ease;
 }
 
 .industry-item:hover {
-    background: var(--green-light);
-    border-color: var(--gold);
+    background: transparent;
+    border-color: transparent;
     transform: translateY(-3px);
 }
 
