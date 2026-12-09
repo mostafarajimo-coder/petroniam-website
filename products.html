@@ -143,9 +143,29 @@
             </p>
         </div>
 
+<div class="catalog-tools">
+    <input
+        type="search"
+        id="catalogSearch"
+        placeholder="جست‌وجو در گروه‌های محصولات..."
+        aria-label="جست‌وجو در گروه‌های محصولات"
+    >
+
+    <select id="catalogFilter" aria-label="فیلتر دسته‌بندی">
+        <option value="all">تمام دسته‌بندی‌ها</option>
+        <option value="instrumentation">ابزار دقیق</option>
+        <option value="electrical">برق صنعتی</option>
+        <option value="mechanical">مکانیکی</option>
+        <option value="valves">شیرآلات و اتصالات</option>
+        <option value="chemicals">مواد شیمیایی</option>
+    </select>
+</div>
+
+<p id="catalogMessage" class="catalog-message" aria-live="polite"></p>
+
         <div class="catalog-grid">
 
-            <article class="catalog-card">
+<article class="catalog-card" data-category="instrumentation">
                 <span class="catalog-number">01 / INSTRUMENTATION</span>
                 <h3>تجهیزات ابزار دقیق</h3>
                 <p>تجهیزات اندازه‌گیری، کنترل و پایش فرآیندهای صنعتی.</p>
