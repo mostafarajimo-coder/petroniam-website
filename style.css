@@ -1,13 +1,15 @@
 
-/* =========================================
-   PETRONIAM - MAIN STYLESHEET
-   طراحی سازمانی پترونیام
-   رنگ سازمانی: سبز تیره و طلایی
-========================================= */
+/* =====================================================
+   PETRONIAM | CORPORATE WEBSITE
+   Professional Responsive Stylesheet
+   Brand: Deep Green + Gold
+===================================================== */
+
+/* ===================== 01. VARIABLES ===================== */
 
 :root {
     --green-dark: #0C251C;
-    --green-deep: #063B29;
+    --green-deep: #103729;
     --green-main: #174735;
     --green-light: #245B43;
 
@@ -18,13 +20,17 @@
     --white: #FFFFFF;
     --muted: #C8D2C9;
 
-    --border: rgba(214, 174, 72, 0.35);
-    --panel: rgba(23, 71, 53, 0.55);
+    --border: rgba(214, 174, 72, 0.28);
+    --panel: rgba(23, 71, 53, 0.42);
+
+    --content-width: 1200px;
+    --header-height: 88px;
+
+    --radius: 5px;
+    --transition: 0.25s ease;
 }
 
-/* =========================================
-   تنظیمات عمومی
-========================================= */
+/* ===================== 02. RESET ===================== */
 
 * {
     box-sizing: border-box;
@@ -32,7 +38,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 110px;
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -47,6 +53,8 @@ body {
     font-family: Tahoma, Arial, sans-serif;
     direction: rtl;
     text-align: right;
+
+    line-height: 1.8;
 }
 
 img {
@@ -71,61 +79,65 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
-.section {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 85px 25px;
+button {
+    cursor: pointer;
 }
 
-/* =========================================
-   سربرگ و منوی اصلی
-========================================= */
+.section {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 80px 24px;
+}
+
+/* ===================== 03. HEADER ===================== */
 
 .site-header {
     position: relative;
     z-index: 100;
+
     width: 100%;
 
-    background: rgba(12, 37, 28, 0.97);
+    background: rgba(12, 37, 28, 0.98);
     border-bottom: 1px solid var(--border);
 }
 
 .header-inner {
     width: 100%;
     max-width: 1400px;
-    min-height: 100px;
+    min-height: var(--header-height);
 
     margin: 0 auto;
-    padding: 15px 35px;
+    padding: 12px 30px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    gap: 20px;
 }
 
-/* لوگو و نام شرکت */
+/* Brand */
 
 .brand {
     flex: 0 0 auto;
 
     display: grid;
-    grid-template-columns: 62px auto;
+    grid-template-columns: 58px auto;
     grid-template-rows: auto auto;
 
     align-items: center;
-    column-gap: 12px;
+    column-gap: 10px;
 
-    min-width: 210px;
+    min-width: 205px;
 }
 
 .brand img {
     grid-column: 1;
     grid-row: 1 / 3;
 
-    width: 62px;
-    height: 62px;
+    width: 58px;
+    height: 58px;
+
     object-fit: contain;
 }
 
@@ -134,9 +146,10 @@ a {
     grid-row: 1;
 
     color: var(--gold);
-    font-size: 20px;
+    font-size: 19px;
     font-weight: bold;
-    letter-spacing: 3px;
+    letter-spacing: 2.5px;
+
     direction: ltr;
     text-align: right;
 }
@@ -146,11 +159,11 @@ a {
     grid-row: 2;
 
     color: var(--cream);
-    font-size: 11px;
+    font-size: 10px;
     line-height: 1.8;
 }
 
-/* منوی اصلی دسکتاپ */
+/* Navigation */
 
 .main-nav {
     flex: 1 1 auto;
@@ -159,47 +172,36 @@ a {
     align-items: center;
     justify-content: center;
     flex-wrap: nowrap;
-    gap: 8px;
 
-    min-width: 0;
+    gap: 5px;
 }
 
-/* لینک‌های منو */
-
-.main-nav a,
 .main-nav .nav-item {
-    position: relative;
+    min-width: 0;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 6px;
 
-    padding: 12px 8px;
+    padding: 11px 8px;
 
     color: var(--cream);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     white-space: nowrap;
 
     border-bottom: 2px solid transparent;
 
-    transition:
-        color 0.25s ease,
-        border-color 0.25s ease,
-        background 0.25s ease;
+    transition: var(--transition);
 }
-
-/* آیکون‌های منو */
 
 .main-nav .nav-item svg {
     display: block;
 
-    width: 19px;
-    height: 19px;
-    min-width: 19px;
-
-    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
 
     fill: none;
     stroke: var(--gold);
@@ -207,74 +209,50 @@ a {
     stroke-linecap: round;
     stroke-linejoin: round;
 
-    transition:
-        stroke 0.25s ease,
-        transform 0.25s ease;
+    flex-shrink: 0;
+    transition: var(--transition);
 }
 
-/* اجزای داخلی آیکون‌ها */
-
-.main-nav .nav-item svg path,
-.main-nav .nav-item svg circle,
-.main-nav .nav-item svg rect,
-.main-nav .nav-item svg line,
-.main-nav .nav-item svg polyline,
-.main-nav .nav-item svg polygon {
-    stroke: var(--gold);
+.main-nav .nav-item svg * {
+    stroke: currentColor;
 }
 
-/* حذف خط زیرین قدیمی منو */
-
-.main-nav a::after {
-    content: none;
-}
-
-/* حالت قرار گرفتن ماوس */
-
-.main-nav a:hover,
 .main-nav .nav-item:hover {
     color: var(--gold-light);
     border-bottom-color: var(--gold);
 }
 
 .main-nav .nav-item:hover svg {
-    stroke: var(--gold-light);
+    color: var(--gold-light);
     transform: translateY(-2px);
 }
 
-.main-nav .nav-item:hover svg * {
-    stroke: var(--gold-light);
+.main-nav .nav-item::after {
+    display: none;
 }
 
-/* لینک فعال در صورت استفاده از کلاس active */
-
-.main-nav .nav-item.active {
-    color: var(--gold-light);
-    border-bottom-color: var(--gold);
-}
-
-/* دکمه استعلام */
+/* Header button */
 
 .header-button {
     flex: 0 0 auto;
 
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
+    min-height: 42px;
+    padding: 0 17px;
 
-    min-height: 43px;
-    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
     color: var(--green-dark);
     background: var(--gold);
 
     border: 1px solid var(--gold);
-    border-radius: 3px;
+    border-radius: var(--radius);
 
     font-size: 12px;
     font-weight: bold;
 
-    transition: 0.25s ease;
+    transition: var(--transition);
 }
 
 .header-button:hover {
@@ -283,27 +261,24 @@ a {
     transform: translateY(-2px);
 }
 
-/* =========================================
-   دکمه‌های عمومی
-========================================= */
+/* ===================== 04. BUTTONS ===================== */
 
 .btn {
-    min-height: 48px;
-    padding: 13px 23px;
+    min-height: 46px;
+    padding: 12px 22px;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
     border: 1px solid transparent;
-    border-radius: 3px;
+    border-radius: var(--radius);
 
     font-size: 13px;
     font-weight: bold;
     text-align: center;
 
-    cursor: pointer;
-    transition: 0.25s ease;
+    transition: var(--transition);
 }
 
 .btn-primary {
@@ -313,7 +288,6 @@ a {
 }
 
 .btn-primary:hover {
-    color: var(--green-dark);
     background: var(--gold-light);
     border-color: var(--gold-light);
     transform: translateY(-2px);
@@ -322,7 +296,7 @@ a {
 .btn-outline {
     color: var(--cream);
     background: rgba(12, 37, 28, 0.25);
-    border-color: rgba(243, 232, 200, 0.65);
+    border-color: rgba(243, 232, 200, 0.55);
 }
 
 .btn-outline:hover {
@@ -330,15 +304,13 @@ a {
     background: var(--cream);
 }
 
-/* =========================================
-   تصویر اصلی سایت
-========================================= */
+/* ===================== 05. HERO ===================== */
 
 .hero-section {
     position: relative;
     isolation: isolate;
 
-    min-height: 610px;
+    min-height: 590px;
     overflow: hidden;
 
     display: flex;
@@ -363,25 +335,26 @@ a {
     inset: 0;
     z-index: -2;
 
-    background: linear-gradient(
-        90deg,
-        rgba(6, 25, 18, 0.45),
-        rgba(6, 25, 18, 0.88)
-    );
+    background:
+        linear-gradient(
+            90deg,
+            rgba(6, 25, 18, 0.48),
+            rgba(6, 25, 18, 0.88)
+        );
 }
 
 .hero-inner {
     width: 100%;
     max-width: 1250px;
+    min-height: 530px;
 
-    min-height: 540px;
     margin: 0 auto;
-    padding: 85px 35px;
+    padding: 75px 35px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 35px;
+    gap: 30px;
 }
 
 .hero-content {
@@ -390,7 +363,7 @@ a {
 
 .eyebrow {
     display: block;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
 
     color: var(--gold-light);
     font-size: 11px;
@@ -402,7 +375,7 @@ a {
 }
 
 .hero-content h1 {
-    margin: 0 0 22px;
+    margin: 0 0 20px;
 
     color: var(--white);
     font-size: clamp(30px, 4vw, 46px);
@@ -412,10 +385,10 @@ a {
 
 .hero-description {
     max-width: 610px;
-    margin: 0 0 30px;
+    margin: 0 0 28px;
 
     color: var(--cream);
-    font-size: 15px;
+    font-size: 14px;
     line-height: 2.4;
 }
 
@@ -423,7 +396,7 @@ a {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 13px;
+    gap: 12px;
 }
 
 .hero-side-note {
@@ -438,6 +411,7 @@ a {
     color: var(--gold-light);
     font-size: 10px;
     letter-spacing: 1px;
+
     direction: ltr;
     text-align: left;
 }
@@ -448,37 +422,35 @@ a {
     bottom: 0;
     left: 0;
 
-    min-height: 62px;
-    padding: 15px 25px;
+    min-height: 58px;
+    padding: 13px 20px;
 
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 20px 55px;
+    gap: 15px 45px;
 
-    background: rgba(6, 25, 18, 0.78);
-    border-top: 1px solid rgba(214, 174, 72, 0.25);
+    background: rgba(6, 25, 18, 0.82);
+    border-top: 1px solid var(--border);
 }
 
 .hero-bottom span {
     color: var(--cream);
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .hero-bottom span::before {
     content: "◆";
-    margin-left: 9px;
+    margin-left: 8px;
     color: var(--gold);
     font-size: 8px;
 }
 
-/* =========================================
-   عنوان مشترک بخش‌ها
-========================================= */
+/* ===================== 06. SECTION HEADINGS ===================== */
 
 .section-heading {
-    margin-bottom: 35px;
+    margin-bottom: 32px;
 }
 
 .section-heading.centered {
@@ -487,7 +459,7 @@ a {
 
 .section-label {
     display: block;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 
     color: var(--gold);
     font-size: 10px;
@@ -500,10 +472,10 @@ a {
 .section-heading h2,
 .contact-heading h2,
 .about-content > h2 {
-    margin: 0 0 13px;
+    margin: 0 0 12px;
 
     color: var(--cream);
-    font-size: 29px;
+    font-size: 28px;
     line-height: 1.8;
 }
 
@@ -515,20 +487,18 @@ a {
     line-height: 2.2;
 }
 
-/* =========================================
-   درباره پترونیام
-========================================= */
+/* ===================== 07. ABOUT ===================== */
 
 .about-section {
-    padding-top: 100px;
-    padding-bottom: 100px;
+    padding-top: 90px;
+    padding-bottom: 90px;
 }
 
 .about-layout {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
     align-items: center;
-    gap: 65px;
+    gap: 55px;
 }
 
 .about-content {
@@ -540,51 +510,51 @@ a {
 }
 
 .about-title-line {
-    width: 75px;
+    width: 70px;
     height: 3px;
-    margin: 12px 0 25px;
+    margin: 12px 0 22px;
 
     background: var(--gold);
 }
 
 .about-content h3 {
-    margin: 0 0 22px;
+    margin: 0 0 20px;
 
     color: var(--gold-light);
-    font-size: 23px;
+    font-size: 22px;
     line-height: 2;
 }
 
 .about-content > p {
-    margin: 0 0 15px;
+    margin: 0 0 14px;
 
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
     line-height: 2.5;
 }
 
 .about-features {
     display: grid;
-    gap: 12px;
-    margin: 28px 0;
+    gap: 10px;
+    margin: 25px 0;
 }
 
 .about-feature {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 13px;
 
-    padding: 13px 15px;
+    padding: 12px 14px;
 
     background: rgba(23, 71, 53, 0.45);
     border-right: 2px solid var(--gold);
 }
 
 .feature-mark {
-    flex: 0 0 37px;
+    flex: 0 0 36px;
 
-    width: 37px;
-    height: 37px;
+    width: 36px;
+    height: 36px;
 
     display: flex;
     align-items: center;
@@ -600,24 +570,24 @@ a {
 .about-feature div {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
 }
 
 .about-feature strong {
     color: var(--cream);
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .about-feature small {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 10px;
     line-height: 1.8;
 }
 
 .text-link {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 
     color: var(--gold);
     font-size: 13px;
@@ -625,27 +595,27 @@ a {
 }
 
 .text-link span {
-    font-size: 19px;
-    transition: transform 0.25s ease;
+    font-size: 18px;
+    transition: var(--transition);
 }
 
 .text-link:hover span {
     transform: translateX(-5px);
 }
 
-/* تصویر درباره ما */
+/* About image */
 
 .about-visual {
     position: relative;
     min-width: 0;
-    padding: 0 0 22px 22px;
+    padding: 0 0 20px 20px;
 }
 
 .about-image-frame {
     position: relative;
     z-index: 2;
 
-    height: 440px;
+    height: 420px;
     overflow: hidden;
 
     background: var(--green-main);
@@ -659,8 +629,8 @@ a {
 
     background: linear-gradient(
         to top,
-        rgba(6, 25, 18, 0.85),
-        transparent 55%
+        rgba(6, 25, 18, 0.8),
+        transparent 58%
     );
 }
 
@@ -668,7 +638,6 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
-
     transition: transform 0.5s ease;
 }
 
@@ -680,26 +649,27 @@ a {
     position: absolute;
     z-index: 3;
 
-    right: 25px;
-    left: 25px;
-    bottom: 25px;
+    right: 22px;
+    left: 22px;
+    bottom: 22px;
 
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
 .about-image-caption span {
     color: var(--gold-light);
     font-size: 10px;
     letter-spacing: 2px;
+
     direction: ltr;
     text-align: right;
 }
 
 .about-image-caption strong {
     color: var(--white);
-    font-size: 19px;
+    font-size: 18px;
     line-height: 1.8;
 }
 
@@ -721,10 +691,10 @@ a {
     position: absolute;
     z-index: 4;
 
-    top: 25px;
+    top: 22px;
     left: 0;
 
-    padding: 10px 16px;
+    padding: 9px 14px;
 
     color: var(--green-dark);
     background: var(--gold);
@@ -732,54 +702,52 @@ a {
     font-size: 10px;
     font-weight: bold;
     letter-spacing: 2px;
+
     direction: ltr;
 }
 
-/* =========================================
-   توانمندی‌ها و خدمات
-========================================= */
+/* ===================== 08. SERVICES ===================== */
 
 .services-section {
-    padding-top: 80px;
-    padding-bottom: 90px;
-    background: rgba(6, 59, 41, 0.22);
+    padding-top: 75px;
+    padding-bottom: 80px;
+
+    background: rgba(6, 59, 41, 0.2);
 }
 
 .services-panel {
-    padding: 25px;
+    padding: 22px;
 
-    background: rgba(23, 71, 53, 0.42);
+    background: rgba(23, 71, 53, 0.35);
     border: 1px solid var(--border);
 }
 
 .services-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    gap: 14px;
 }
 
 .service-card {
     min-width: 0;
-    min-height: 245px;
-    padding: 25px 20px;
+    min-height: 220px;
+    padding: 22px 17px;
 
     background: rgba(12, 37, 28, 0.55);
-    border: 1px solid rgba(214, 174, 72, 0.2);
+    border: 1px solid rgba(214, 174, 72, 0.18);
 
-    transition:
-        transform 0.25s ease,
-        border-color 0.25s ease;
+    transition: var(--transition);
 }
 
 .service-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     border-color: var(--gold);
 }
 
 .service-number {
-    width: 38px;
-    height: 38px;
-    margin-bottom: 20px;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 16px;
 
     display: flex;
     align-items: center;
@@ -793,10 +761,10 @@ a {
 }
 
 .service-card h3 {
-    margin: 0 0 13px;
+    margin: 0 0 10px;
 
     color: var(--cream);
-    font-size: 15px;
+    font-size: 14px;
     line-height: 2;
 }
 
@@ -804,44 +772,40 @@ a {
     margin: 0;
 
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     line-height: 2.2;
 }
 
-/* =========================================
-   محصولات و حوزه‌های تأمین
-========================================= */
+/* ===================== 09. PRODUCTS ===================== */
 
 .products-section {
-    padding-top: 90px;
-    padding-bottom: 95px;
+    padding-top: 80px;
+    padding-bottom: 85px;
 }
 
 .products-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    gap: 16px;
 }
 
 .product-card {
     min-width: 0;
     overflow: hidden;
 
-    background: rgba(23, 71, 53, 0.5);
-    border: 1px solid rgba(214, 174, 72, 0.25);
+    background: rgba(23, 71, 53, 0.42);
+    border: 1px solid rgba(214, 174, 72, 0.22);
 
-    transition:
-        transform 0.3s ease,
-        border-color 0.3s ease;
+    transition: var(--transition);
 }
 
 .product-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     border-color: var(--gold);
 }
 
 .product-image {
-    height: 205px;
+    height: 195px;
     overflow: hidden;
     background: var(--green-main);
 }
@@ -850,34 +814,34 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
-
     transition: transform 0.45s ease;
 }
 
 .product-card:hover .product-image img {
-    transform: scale(1.06);
+    transform: scale(1.05);
 }
 
 .product-info {
-    padding: 20px 17px 22px;
+    padding: 17px 15px 19px;
 }
 
 .product-info > span {
     display: block;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 
     color: var(--gold);
     font-size: 9px;
     letter-spacing: 1px;
+
     direction: ltr;
     text-align: right;
 }
 
 .product-info h3 {
-    margin: 0 0 10px;
+    margin: 0 0 9px;
 
     color: var(--cream);
-    font-size: 15px;
+    font-size: 14px;
     line-height: 2;
 }
 
@@ -890,47 +854,45 @@ a {
 }
 
 .catalog-link {
-    margin-top: 35px;
+    margin-top: 30px;
     text-align: center;
 }
 
-/* =========================================
-   صنایع تحت پوشش
-========================================= */
+/* ===================== 10. INDUSTRIES ===================== */
 
 .industries-section {
     background: linear-gradient(
         135deg,
-        rgba(6, 59, 41, 0.8),
+        rgba(6, 59, 41, 0.72),
         rgba(12, 37, 28, 0.98)
     );
 
-    border-top: 1px solid rgba(214, 174, 72, 0.2);
-    border-bottom: 1px solid rgba(214, 174, 72, 0.2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
 }
 
 .industries-inner {
-    padding-top: 90px;
-    padding-bottom: 95px;
+    padding-top: 80px;
+    padding-bottom: 85px;
 }
 
 .industries-panel {
-    padding: 25px;
+    padding: 20px;
 
-    background: rgba(12, 37, 28, 0.4);
+    background: rgba(12, 37, 28, 0.38);
     border: 1px solid var(--border);
 }
 
 .industries-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    gap: 14px;
 }
 
 .industry-item {
     min-width: 0;
-    min-height: 210px;
-    padding: 25px 15px;
+    min-height: 195px;
+    padding: 22px 14px;
 
     display: flex;
     flex-direction: column;
@@ -939,48 +901,46 @@ a {
 
     text-align: center;
 
-    background: rgba(23, 71, 53, 0.35);
-    border: 1px solid rgba(214, 174, 72, 0.18);
+    background: rgba(23, 71, 53, 0.32);
+    border: 1px solid rgba(214, 174, 72, 0.17);
 
-    transition:
-        transform 0.25s ease,
-        border-color 0.25s ease;
+    transition: var(--transition);
 }
 
 .industry-item:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     border-color: var(--gold);
 }
 
-/* نشان‌های گرافیکی صنایع */
+/* Industry marks */
 
 .industry-logo {
     position: relative;
 
-    width: 76px;
-    height: 76px;
-    margin-bottom: 17px;
+    width: 70px;
+    height: 70px;
+    margin-bottom: 14px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
     color: var(--gold-light);
+    background: rgba(214, 174, 72, 0.07);
 
-    background: rgba(214, 174, 72, 0.08);
     border: 1px solid var(--border);
-    border-radius: 17px;
+    border-radius: 15px;
 }
 
 .industry-logo::before {
     content: "";
     position: absolute;
 
-    width: 48px;
-    height: 48px;
+    width: 43px;
+    height: 43px;
 
-    border: 1px solid rgba(214, 174, 72, 0.55);
-    border-radius: 12px;
+    border: 1px solid rgba(214, 174, 72, 0.5);
+    border-radius: 10px;
 
     transform: rotate(45deg);
 }
@@ -989,7 +949,7 @@ a {
     content: "";
     position: absolute;
 
-    width: 57px;
+    width: 52px;
     height: 1px;
 
     background: rgba(214, 174, 72, 0.5);
@@ -1001,83 +961,84 @@ a {
     z-index: 2;
 
     color: var(--gold-light);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
+
     direction: ltr;
 }
 
 .industry-item h3 {
-    margin: 0 0 7px;
+    margin: 0 0 6px;
 
     color: var(--cream);
-    font-size: 16px;
+    font-size: 15px;
 }
 
 .industry-item small {
     color: var(--gold);
     font-size: 9px;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
+
     direction: ltr;
 }
 
-/* تنوع رنگ ظریف نشان‌ها */
+/* Industry color variations */
 
 .logo-oil {
-    background: rgba(214, 174, 72, 0.09);
+    background: rgba(214, 174, 72, 0.08);
 }
 
 .logo-petro {
-    background: rgba(55, 125, 95, 0.15);
+    background: rgba(55, 125, 95, 0.14);
 }
 
 .logo-steel {
-    background: rgba(150, 165, 160, 0.12);
-}
-
-.logo-power {
-    background: rgba(214, 174, 72, 0.12);
-}
-
-.logo-manufacturing {
-    background: rgba(55, 125, 95, 0.12);
-}
-
-.logo-process {
     background: rgba(150, 165, 160, 0.1);
 }
 
-/* =========================================
-   فرم استعلام
-========================================= */
+.logo-power {
+    background: rgba(214, 174, 72, 0.1);
+}
+
+.logo-manufacturing {
+    background: rgba(55, 125, 95, 0.1);
+}
+
+.logo-process {
+    background: rgba(150, 165, 160, 0.08);
+}
+
+/* ===================== 11. INQUIRY FORM ===================== */
 
 .inquiry-section {
-    padding-top: 90px;
-    padding-bottom: 95px;
+    padding-top: 80px;
+    padding-bottom: 85px;
 }
 
 .inquiry-panel {
-    padding: 40px;
+    padding: 35px;
 
-    background: rgba(23, 71, 53, 0.5);
+    background: rgba(23, 71, 53, 0.42);
     border: 1px solid var(--border);
 }
 
 .inquiry-panel .section-heading {
     max-width: 750px;
-    margin: 0 auto 35px;
+    margin: 0 auto 30px;
 }
 
 .inquiry-form {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 17px;
 }
 
 .form-group {
     min-width: 0;
+
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
 }
 
 .form-group.full-width,
@@ -1087,7 +1048,7 @@ a {
 
 .form-group label {
     color: var(--cream);
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .form-group input,
@@ -1095,34 +1056,34 @@ a {
 .form-group textarea {
     width: 100%;
     min-width: 0;
-    padding: 14px 15px;
+    padding: 13px 14px;
 
     color: var(--cream);
-    background: rgba(12, 37, 28, 0.85);
+    background: rgba(12, 37, 28, 0.82);
 
-    border: 1px solid rgba(214, 174, 72, 0.28);
+    border: 1px solid rgba(214, 174, 72, 0.25);
     border-radius: 3px;
 
     outline: none;
-    font-size: 13px;
+    font-size: 12px;
 
-    transition: border-color 0.2s ease;
+    transition: border-color var(--transition);
 }
 
 .form-group input,
 .form-group select {
-    min-height: 48px;
+    min-height: 46px;
 }
 
 .form-group textarea {
-    min-height: 130px;
+    min-height: 120px;
     resize: vertical;
     line-height: 2;
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-    color: rgba(200, 210, 201, 0.6);
+    color: rgba(200, 210, 201, 0.58);
 }
 
 .form-group input:focus,
@@ -1141,97 +1102,99 @@ a {
 }
 
 .form-submit .btn {
-    min-width: 230px;
+    min-width: 220px;
 }
 
 .form-note {
-    margin: 18px 0 0;
+    margin: 15px 0 0;
 
     color: var(--muted);
-    font-size: 11px;
-    line-height: 2.2;
+    font-size: 10px;
+    line-height: 2.1;
     text-align: center;
 }
 
-/* =========================================
-   بخش ارتباط با پترونیام
-========================================= */
+/* ===================== 12. CONTACT ===================== */
 
 .contact-section {
-    padding: 75px 25px;
+    padding: 65px 24px;
 
-    background: rgba(6, 59, 41, 0.35);
-    border-top: 1px solid rgba(214, 174, 72, 0.2);
+    background: rgba(6, 59, 41, 0.3);
+    border-top: 1px solid var(--border);
 }
 
 .contact-inner {
     width: 100%;
-    max-width: 1200px;
+    max-width: var(--content-width);
     margin: 0 auto;
 }
 
 .contact-heading {
-    margin-bottom: 30px;
+    margin-bottom: 28px;
     text-align: center;
 }
 
 .contact-heading h2 {
-    margin-bottom: 10px;
+    margin-bottom: 9px;
 }
 
 .contact-heading p {
     margin: 0;
 
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
     line-height: 2.2;
 }
 
 .contact-bar {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    gap: 13px;
 }
 
 .contact-item {
     min-width: 0;
-    min-height: 155px;
-    padding: 20px 12px;
+    min-height: 145px;
+    padding: 18px 10px;
 
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    gap: 9px;
 
     color: var(--cream);
-    background: rgba(23, 71, 53, 0.35);
+    background: rgba(23, 71, 53, 0.32);
 
-    border: 1px solid rgba(214, 174, 72, 0.25);
+    border: 1px solid rgba(214, 174, 72, 0.2);
     border-radius: 3px;
 
     text-align: center;
-    transition: 0.25s ease;
+    transition: var(--transition);
 }
 
 .contact-item:hover {
-    background: rgba(23, 71, 53, 0.75);
+    background: rgba(23, 71, 53, 0.7);
     border-color: var(--gold);
-    transform: translateY(-4px);
+    transform: translateY(-3px);
 }
 
 .contact-item svg {
-    width: 30px;
-    height: 30px;
+    width: 27px;
+    height: 27px;
 
     flex: 0 0 auto;
-    fill: currentColor;
-    color: var(--gold);
+
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .contact-item span {
     color: var(--cream);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
 }
 
@@ -1248,14 +1211,13 @@ a {
 
 .contact-item.whatsapp svg {
     color: #70D49A;
+    stroke: currentColor;
 }
 
-/* =========================================
-   فوتر
-========================================= */
+/* ===================== 13. FOOTER ===================== */
 
 .site-footer {
-    padding: 30px 25px;
+    padding: 28px 24px;
 
     background: #081B14;
     border-top: 1px solid var(--border);
@@ -1263,22 +1225,23 @@ a {
 
 .footer-inner {
     width: 100%;
-    max-width: 1200px;
+    max-width: var(--content-width);
     margin: 0 auto;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    gap: 22px;
 }
 
 .footer-brand strong {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 
     color: var(--gold);
-    font-size: 18px;
+    font-size: 19px;
     letter-spacing: 2px;
+
     direction: ltr;
 }
 
@@ -1287,20 +1250,18 @@ a {
     margin: 0;
 
     color: var(--muted);
-    font-size: 11px;
+    font-size: 10px;
     line-height: 2.2;
 }
 
-/* =========================================
-   تبلت و نمایشگرهای متوسط
-========================================= */
+/* ===================== 14. TABLET ===================== */
 
 @media (max-width: 1050px) {
 
     .header-inner {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 12px 20px;
+        gap: 10px 16px;
     }
 
     .brand {
@@ -1310,16 +1271,7 @@ a {
     .main-nav {
         order: 3;
         flex: 0 0 100%;
-
         justify-content: center;
-        flex-wrap: wrap;
-
-        gap: 5px;
-    }
-
-    .main-nav .nav-item {
-        padding: 10px 8px;
-        font-size: 12px;
     }
 
     .header-button {
@@ -1327,7 +1279,7 @@ a {
     }
 
     .about-layout {
-        gap: 35px;
+        gap: 30px;
     }
 
     .services-grid,
@@ -1340,52 +1292,54 @@ a {
     }
 }
 
-/* =========================================
-   موبایل
-========================================= */
+/* ===================== 15. MOBILE ===================== */
 
 @media (max-width: 600px) {
 
     html {
-        scroll-padding-top: 20px;
+        scroll-padding-top: 15px;
+    }
+
+    body {
+        font-size: 13px;
     }
 
     .section {
-        padding: 58px 16px;
+        padding: 52px 16px;
     }
 
-    /* سربرگ */
+    /* Header */
 
     .header-inner {
-        padding: 16px 12px;
-        gap: 13px;
+        padding: 13px 14px 15px;
+        gap: 12px;
     }
 
     .brand {
         flex-basis: 100%;
         min-width: 0;
 
-        grid-template-columns: 52px auto;
+        grid-template-columns: 48px auto;
         column-gap: 9px;
 
         margin: 0;
     }
 
     .brand img {
-        width: 52px;
-        height: 52px;
+        width: 48px;
+        height: 48px;
     }
 
     .brand-english {
-        font-size: 15px;
+        font-size: 16px;
         letter-spacing: 2px;
     }
 
     .brand-persian {
-        font-size: 10px;
+        font-size: 9px;
     }
 
-    /* منوی آیکون‌دار موبایل */
+    /* Mobile navigation */
 
     .main-nav {
         order: 2;
@@ -1395,41 +1349,42 @@ a {
 
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
+        gap: 7px;
 
-        padding: 10px 7px;
+        padding: 9px;
 
-        background: rgba(23, 71, 53, 0.75);
-        border: 1px solid rgba(214, 174, 72, 0.3);
-        border-radius: 8px;
+        background: rgba(23, 71, 53, 0.55);
+        border: 1px solid var(--border);
+        border-radius: 7px;
     }
 
-    .main-nav a,
     .main-nav .nav-item {
-        min-width: 0;
         min-height: 65px;
-        padding: 9px 4px;
+        min-width: 0;
 
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 6px;
+        gap: 5px;
+
+        padding: 7px 3px;
 
         color: var(--cream);
         font-size: 10px;
+        line-height: 1.5;
         text-align: center;
         white-space: normal;
-        line-height: 1.8;
 
-        border: 1px solid rgba(214, 174, 72, 0.16);
-        border-radius: 7px;
+        background: rgba(12, 37, 28, 0.28);
+        border: 1px solid rgba(214, 174, 72, 0.12);
+        border-radius: 5px;
     }
 
     .main-nav .nav-item svg {
-        width: 22px;
-        height: 22px;
-        min-width: 22px;
+        width: 21px;
+        height: 21px;
+        min-width: 21px;
     }
 
     .main-nav .nav-item:hover {
@@ -1444,24 +1399,28 @@ a {
         min-height: 43px;
         margin: 0;
 
-        font-size: 13px;
+        font-size: 12px;
     }
 
-    /* تصویر اصلی */
+    /* Hero */
 
     .hero-section {
-        min-height: 570px;
+        min-height: 530px;
+    }
+
+    .hero-background img {
+        object-position: center;
     }
 
     .hero-overlay {
-        background: rgba(6, 25, 18, 0.8);
+        background: rgba(6, 25, 18, 0.72);
     }
 
     .hero-inner {
-        min-height: 520px;
-        padding: 65px 20px 100px;
+        min-height: 500px;
+        padding: 55px 20px 90px;
 
-        align-items: flex-start;
+        align-items: center;
     }
 
     .hero-content {
@@ -1469,32 +1428,35 @@ a {
     }
 
     .eyebrow {
+        margin-bottom: 13px;
         font-size: 9px;
-        letter-spacing: 1px;
+        letter-spacing: 1.2px;
         line-height: 2;
-        margin-bottom: 18px;
     }
 
     .hero-content h1 {
-        font-size: 25px;
-        line-height: 2;
-        margin-bottom: 15px;
+        margin-bottom: 13px;
+
+        font-size: clamp(23px, 6vw, 29px);
+        line-height: 1.9;
     }
 
     .hero-description {
-        font-size: 13px;
+        margin-bottom: 20px;
+
+        font-size: 12px;
         line-height: 2.2;
-        margin-bottom: 23px;
     }
 
     .hero-actions {
         flex-direction: column;
         align-items: stretch;
-        gap: 10px;
+        gap: 9px;
     }
 
     .hero-actions .btn {
         width: 100%;
+        min-height: 44px;
         font-size: 12px;
     }
 
@@ -1503,161 +1465,195 @@ a {
     }
 
     .hero-bottom {
-        min-height: 50px;
-        padding: 12px 8px;
-        gap: 10px 18px;
+        min-height: 47px;
+        padding: 9px 8px;
+        gap: 7px 15px;
     }
 
     .hero-bottom span {
-        font-size: 10px;
+        font-size: 9px;
     }
 
-    /* عنوان بخش‌ها */
+    /* Section headings */
 
     .section-heading {
-        margin-bottom: 23px;
+        margin-bottom: 22px;
     }
 
     .section-heading h2,
     .contact-heading h2 {
-        font-size: 22px;
+        font-size: 21px;
+        line-height: 1.9;
     }
 
     .section-heading p,
     .contact-heading p {
-        font-size: 12px;
+        font-size: 11px;
+        line-height: 2.1;
     }
 
     .section-label {
+        margin-bottom: 8px;
         font-size: 9px;
     }
 
-    /* درباره پترونیام */
+    /* About */
 
     .about-section {
-        padding-top: 65px;
-        padding-bottom: 65px;
+        padding-top: 55px;
+        padding-bottom: 55px;
     }
 
     .about-layout {
         grid-template-columns: 1fr;
-        gap: 35px;
+        gap: 27px;
     }
 
     .about-content > h2 {
-        font-size: 26px;
+        font-size: 23px;
     }
 
     .about-content h3 {
-        font-size: 19px;
+        margin-bottom: 15px;
+        font-size: 18px;
         line-height: 2;
     }
 
     .about-content > p {
-        font-size: 13px;
+        margin-bottom: 12px;
+        font-size: 12px;
+        line-height: 2.3;
     }
 
     .about-features {
-        gap: 10px;
-        margin: 22px 0;
+        gap: 8px;
+        margin: 19px 0;
     }
 
     .about-feature {
-        padding: 10px 12px;
+        padding: 10px;
+        gap: 10px;
     }
 
-    .about-feature strong {
-        font-size: 12px;
-    }
-
-    .about-feature small {
+    .feature-mark {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
         font-size: 10px;
     }
 
+    .about-feature strong {
+        font-size: 11px;
+    }
+
+    .about-feature small {
+        font-size: 9px;
+    }
+
     .about-visual {
-        padding: 0 0 18px 18px;
+        padding: 0 0 15px 15px;
     }
 
     .about-image-frame {
-        height: 300px;
-        border-radius: 9px;
+        height: 270px;
+        border-radius: 6px;
     }
 
     .about-image-caption {
-        right: 16px;
-        left: 16px;
-        bottom: 17px;
+        right: 14px;
+        left: 14px;
+        bottom: 14px;
     }
 
     .about-image-caption strong {
-        font-size: 15px;
+        font-size: 14px;
     }
 
     .about-image-caption span {
-        font-size: 9px;
+        font-size: 8px;
     }
 
     .about-side-label {
-        top: 18px;
-        left: -7px;
-        padding: 8px 12px;
-        font-size: 9px;
+        top: 14px;
+        left: -5px;
+        padding: 7px 10px;
+        font-size: 8px;
     }
 
-    /* خدمات */
+    /* Services */
+
+    .services-section {
+        padding-top: 52px;
+        padding-bottom: 55px;
+    }
 
     .services-panel {
-        padding: 13px;
+        padding: 10px;
     }
 
     .services-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 9px;
     }
 
     .service-card {
-        min-height: 205px;
-        padding: 17px 12px;
+        min-height: 180px;
+        padding: 14px 11px;
     }
 
     .service-number {
-        width: 30px;
-        height: 30px;
-        font-size: 10px;
-        margin-bottom: 12px;
+        width: 29px;
+        height: 29px;
+        margin-bottom: 10px;
+        font-size: 9px;
     }
 
     .service-card h3 {
-        font-size: 13px;
+        margin-bottom: 7px;
+        font-size: 12px;
+        line-height: 1.9;
     }
 
     .service-card p {
-        font-size: 11px;
+        font-size: 10px;
         line-height: 2;
     }
 
-    /* محصولات */
+    /* Products */
+
+    .products-section {
+        padding-top: 55px;
+        padding-bottom: 60px;
+    }
 
     .products-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 11px;
+        gap: 10px;
+    }
+
+    .product-card {
+        display: flex;
+        flex-direction: column;
     }
 
     .product-image {
-        height: 125px;
+        height: 135px;
     }
 
     .product-info {
-        padding: 13px 11px 16px;
+        flex: 1;
+        padding: 12px 10px 14px;
     }
 
     .product-info > span {
+        margin-bottom: 6px;
         font-size: 8px;
         letter-spacing: 0;
     }
 
     .product-info h3 {
-        font-size: 13px;
+        margin-bottom: 7px;
+        font-size: 12px;
         line-height: 1.8;
     }
 
@@ -1667,75 +1663,80 @@ a {
     }
 
     .catalog-link {
-        margin-top: 25px;
+        margin-top: 22px;
     }
 
     .catalog-link .btn {
         width: 100%;
     }
 
-    /* صنایع تحت پوشش */
+    /* Industries */
 
     .industries-inner {
-        padding: 58px 16px;
+        padding: 55px 16px;
     }
 
     .industries-panel {
-        padding: 12px;
+        padding: 10px;
     }
 
     .industries-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 9px;
     }
 
     .industry-item {
-        min-height: 175px;
-        padding: 17px 8px;
+        min-height: 165px;
+        padding: 14px 7px;
     }
 
     .industry-logo {
-        width: 62px;
-        height: 62px;
-        margin-bottom: 13px;
-        border-radius: 14px;
+        width: 57px;
+        height: 57px;
+        margin-bottom: 11px;
+        border-radius: 12px;
     }
 
     .industry-logo::before {
-        width: 40px;
-        height: 40px;
+        width: 36px;
+        height: 36px;
     }
 
     .industry-logo::after {
-        width: 48px;
+        width: 44px;
     }
 
     .industry-logo span {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .industry-item h3 {
-        font-size: 14px;
+        margin-bottom: 5px;
+        font-size: 12px;
     }
 
     .industry-item small {
-        font-size: 8px;
-        letter-spacing: 0.6px;
+        font-size: 7px;
+        letter-spacing: 0.3px;
     }
 
-    /* فرم استعلام */
+    /* Inquiry */
 
     .inquiry-section {
-        padding: 58px 14px;
+        padding: 55px 14px;
     }
 
     .inquiry-panel {
-        padding: 23px 15px;
+        padding: 21px 14px;
+    }
+
+    .inquiry-panel .section-heading {
+        margin-bottom: 23px;
     }
 
     .inquiry-form {
         grid-template-columns: 1fr;
-        gap: 15px;
+        gap: 13px;
     }
 
     .form-group,
@@ -1743,80 +1744,121 @@ a {
         grid-column: 1 / -1;
     }
 
+    .form-group {
+        gap: 6px;
+    }
+
     .form-group label {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .form-group input,
     .form-group select,
     .form-group textarea {
-        font-size: 12px;
-        padding: 13px;
+        padding: 12px;
+        font-size: 11px;
+    }
+
+    .form-group input,
+    .form-group select {
+        min-height: 44px;
+    }
+
+    .form-group textarea {
+        min-height: 105px;
     }
 
     .form-submit .btn {
         width: 100%;
+        min-width: 0;
     }
 
     .form-note {
-        font-size: 10px;
+        font-size: 9px;
         line-height: 2;
     }
 
-    /* ارتباط با ما */
+    /* Contact */
 
     .contact-section {
-        padding: 50px 15px;
+        padding: 48px 15px;
+    }
+
+    .contact-heading {
+        margin-bottom: 22px;
     }
 
     .contact-bar {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 9px;
     }
 
     .contact-item {
-        min-height: 130px;
-        padding: 14px 7px;
-        gap: 8px;
+        min-height: 125px;
+        padding: 13px 7px;
+        gap: 7px;
     }
 
     .contact-item svg {
-        width: 26px;
-        height: 26px;
+        width: 25px;
+        height: 25px;
     }
 
     .contact-item span {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .contact-item small {
-        font-size: 9px;
+        font-size: 8px;
     }
 
-    /* فوتر */
+    /* Footer */
+
+    .site-footer {
+        padding: 24px 15px;
+    }
 
     .footer-inner {
         flex-direction: column;
         align-items: center;
         text-align: center;
-        gap: 15px;
+        gap: 12px;
+    }
+
+    .footer-brand strong {
+        font-size: 17px;
     }
 
     .footer-brand p,
     .copyright {
-        font-size: 10px;
+        font-size: 9px;
         line-height: 2;
     }
 }
 
-/* =========================================
-   موبایل‌های بسیار باریک
-========================================= */
+/* ===================== 16. SMALL MOBILE ===================== */
 
-@media (max-width: 360px) {
+@media (max-width: 380px) {
+
+    .header-inner {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
 
     .main-nav {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+        padding: 7px;
+    }
+
+    .main-nav .nav-item {
+        min-height: 60px;
+        font-size: 9px;
+    }
+
+    .main-nav .nav-item svg {
+        width: 19px;
+        height: 19px;
+        min-width: 19px;
     }
 
     .hero-content h1 {
@@ -1826,15 +1868,15 @@ a {
     .services-grid,
     .products-grid,
     .industries-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .product-image {
-        height: 180px;
+        height: 115px;
     }
 
     .industry-item {
-        min-height: 155px;
+        min-height: 150px;
     }
 
     .contact-item small {
@@ -1842,6 +1884,15 @@ a {
     }
 }
 
-/* =========================================
-   پایان فایل CSS
-========================================= */
+/* ===================== 17. ACCESSIBILITY ===================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
