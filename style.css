@@ -2147,34 +2147,3 @@ button {
     }
 }
 
-@media (max-width: 600px) {
-
-    .header-inner {
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-areas:
-            "brand button"
-            "nav nav";
-    }
-
-    .brand {
-        grid-area: brand;
-        justify-self: start;
-        direction: rtl;
-    }
-
-    .brand img {
-        grid-column: 1;
-        grid-row: 1 / 3;
-    }
-
-    .brand-english,
-    .brand-persian {
-        text-align: right;
-    }
-
-    .header-button {
-        grid-area: button;
-        justify-self: end;
-    }
-
-}
