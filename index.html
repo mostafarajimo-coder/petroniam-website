@@ -13,115 +13,41 @@
 
     <meta name="theme-color" content="#0C251C">
 
-    <link rel="stylesheet" href="./style.css?v=6">
+    <link rel="stylesheet" href="./style.css?v=7">
 </head>
 
 <body>
 
 <!-- =================================
-     سربرگ و منوی اصلی پترونیام
+     سربرگ، لوگو و منوی اصلی
 ================================= -->
 
 <header class="site-header" id="top">
 
     <div class="header-inner">
 
-        <!-- لوگو و نام شرکت -->
-        <a href="#top" class="brand">
+        <a href="#top" class="brand" aria-label="صفحه اصلی پترونیام">
 
-            <img src="./logo.png" alt="لوگوی شرکت پترونیام">
+            <img src="./logo.png" alt="لوگوی پترونیام">
 
-            <span class="brand-text">
-                <strong>PETRONIAM</strong>
-                <small>فرآیندهای پیشرو پترونیام</small>
+            <span class="brand-english">PETRONIAM</span>
+
+            <span class="brand-persian">
+                فرآیندهای پیشرو پترونیام
             </span>
 
         </a>
 
-        <!-- منوی اصلی -->
         <nav class="main-nav" aria-label="منوی اصلی">
-
-            <div class="nav-links">
-
-                <!-- خانه -->
-                <a href="#top">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m3 10 9-7 9 7"/>
-                        <path d="M5 9v12h14V9"/>
-                        <path d="M9 21v-7h6v7"/>
-                    </svg>
-                    <span>خانه</span>
-                </a>
-
-                <!-- درباره ما -->
-                <a href="#about">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="8" r="4"/>
-                        <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/>
-                    </svg>
-                    <span>درباره ما</span>
-                </a>
-
-                <!-- خدمات -->
-                <a href="#services">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="7" height="7" rx="1"/>
-                        <rect x="14" y="3" width="7" height="7" rx="1"/>
-                        <rect x="3" y="14" width="7" height="7" rx="1"/>
-                        <rect x="14" y="14" width="7" height="7" rx="1"/>
-                    </svg>
-                    <span>خدمات</span>
-                </a>
-
-                <!-- حوزه‌های تأمین -->
-                <a href="#products">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 7h18l-2 14H5L3 7Z"/>
-                        <path d="M8 7a4 4 0 0 1 8 0"/>
-                    </svg>
-                    <span>حوزه‌های تأمین</span>
-                </a>
-
-                <!-- صنایع -->
-                <a href="#industries">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 21V9l6 3V9l6 3V5h6v16H3Z"/>
-                        <path d="M7 17h2m3 0h2m3 0h2"/>
-                    </svg>
-                    <span>صنایع</span>
-                </a>
-
-                <!-- تماس با ما -->
-                <a href="#contact">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5Z"/>
-                        <path d="M8 9c1 3 3 5 6 6"/>
-                    </svg>
-                    <span>تماس با ما</span>
-                </a>
-
-                <!-- کاتالوگ -->
-                <a href="./products.html">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Z"/>
-                        <path d="M4 17a2.5 2.5 0 0 1 2.5-2.5H20"/>
-                        <path d="M8 6h8m-8 4h6"/>
-                    </svg>
-                    <span>کاتالوگ</span>
-                </a>
-
-            </div>
-
+            <a href="#top">خانه</a>
+            <a href="#about">درباره ما</a>
+            <a href="#services">خدمات</a>
+            <a href="#products">حوزه‌های تأمین</a>
+            <a href="#industries">صنایع</a>
+            <a href="#contact">تماس با ما</a>
+            <a href="./products.html">کاتالوگ</a>
         </nav>
 
-        <!-- دکمه درخواست استعلام -->
         <a href="#inquiry" class="header-button">
             درخواست استعلام
         </a>
@@ -133,132 +59,185 @@
 
 <main>
 
-    <!-- HERO -->
+<!-- =================================
+     تصویر اصلی و معرفی اولیه
+================================= -->
 
-    <section class="hero-section">
+<section class="hero-section">
 
-        <div class="hero-overlay"></div>
+    <div class="hero-background">
+        <img src="./refinery.jpg"
+             alt="تأسیسات پالایشگاهی و صنعتی">
+    </div>
 
-        <div class="hero-inner">
+    <div class="hero-overlay"></div>
 
-            <div class="hero-content">
+    <div class="hero-inner">
 
-                <span class="eyebrow">
-                    INDUSTRIAL SUPPLY & PROCESS SOLUTIONS
-                </span>
+        <div class="hero-content">
 
-                <h1>
-                    شریک قابل اعتماد شما
-                    در تأمین راهکارهای صنعتی
-                </h1>
+            <span class="eyebrow">
+                INDUSTRIAL SUPPLY & PROCESS SOLUTIONS
+            </span>
 
-                <p class="hero-description">
-                    پترونیام با تمرکز بر تأمین تجهیزات، مواد اولیه
-                    و اقلام تخصصی صنعتی، در مسیر پاسخ‌گویی به
-                    نیازهای صنایع و پروژه‌های فرایندی فعالیت می‌کند.
-                </p>
+            <h1>
+                شریک قابل اعتماد شما
+                در تأمین راهکارهای صنعتی
+            </h1>
 
-                <div class="hero-actions">
+            <p class="hero-description">
+                پترونیام با تمرکز بر تأمین تجهیزات، مواد اولیه
+                و اقلام تخصصی صنعتی، در مسیر پاسخ‌گویی به
+                نیازهای صنایع و پروژه‌های فرایندی فعالیت می‌کند.
+            </p>
 
-                    <a href="#products" class="btn btn-primary">
-                        مشاهده حوزه‌های تأمین
-                    </a>
+            <div class="hero-actions">
 
-                    <a href="#contact" class="btn btn-outline">
-                        ارتباط با کارشناسان
-                    </a>
+                <a href="#products" class="btn btn-primary">
+                    مشاهده حوزه‌های تأمین
+                </a>
 
-                </div>
+                <a href="#contact" class="btn btn-outline">
+                    ارتباط با کارشناسان
+                </a>
 
-            </div>
-
-            <div class="hero-side-note">
-                <span>01 / 04</span>
-                <span>INDUSTRIAL PARTNER</span>
             </div>
 
         </div>
 
-        <div class="hero-bottom">
-            <span>تأمین تجهیزات</span>
-            <span>مواد اولیه</span>
-            <span>راهکارهای صنعتی</span>
+        <div class="hero-side-note">
+            <span>01 / 04</span>
+            <span>YOUR INDUSTRIAL PARTNER</span>
         </div>
 
-    </section>
+    </div>
+
+    <div class="hero-bottom">
+        <span>تأمین تجهیزات</span>
+        <span>مواد اولیه</span>
+        <span>راهکارهای صنعتی</span>
+    </div>
+
+</section>
 
 
-    <!-- INTRODUCTION -->
+<!-- =================================
+     درباره پترونیام - طراحی جدید
+================================= -->
 
-    <section class="section about-section" id="about">
+<section class="section about-section" id="about">
 
-        <div class="section-heading">
+    <div class="about-layout">
+
+        <div class="about-content">
 
             <span class="section-label">ABOUT PETRONIAM</span>
 
             <h2>درباره پترونیام</h2>
 
-        </div>
+            <div class="about-title-line"></div>
 
-        <div class="about-grid">
-
-            <div class="about-text">
-
-                <h3>
-                    تأمین هوشمندانه،
-                    ارتباط حرفه‌ای،
-                    راهکارهای پایدار
-                </h3>
-
-                <p>
-                    شرکت فرآیندهای پیشرو پترونیام با رویکردی تخصصی
-                    در زمینه تأمین تجهیزات، مواد اولیه و اقلام مورد
-                    نیاز صنایع فعالیت می‌کند.
-                </p>
-
-                <p>
-                    هدف ما ایجاد ارتباط مؤثر میان نیازهای صنعتی
-                    مشتریان و منابع تأمین، با توجه به مشخصات فنی،
-                    الزامات پروژه و شرایط تجاری است.
-                </p>
-
-                <a href="#contact" class="text-link">
-                    ارتباط با پترونیام ←
-                </a>
-
-            </div>
-
-            <div class="about-image">
-
-                <img src="./refinery.jpg"
-                     alt="تأسیسات پالایشگاهی و صنعتی"
-                     loading="lazy"
-                     decoding="async">
-
-                <span>ENGINEERING & INDUSTRIAL SUPPLY</span>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- SERVICES -->
-
-    <section class="section services-section" id="services">
-
-        <div class="section-heading centered">
-
-            <span class="section-label">OUR CAPABILITIES</span>
-
-            <h2>توانمندی‌های پترونیام</h2>
+            <h3>
+                تأمین هوشمندانه،
+                ارتباط حرفه‌ای،
+                راهکارهای پایدار
+            </h3>
 
             <p>
-                پاسخ‌گویی به نیازهای تأمین در بخش‌های مختلف صنعت
+                شرکت فرآیندهای پیشرو پترونیام با رویکردی تخصصی
+                در زمینه تأمین تجهیزات، مواد اولیه و اقلام مورد
+                نیاز صنایع فعالیت می‌کند.
             </p>
 
+            <p>
+                هدف ما ایجاد ارتباط مؤثر میان نیازهای صنعتی
+                مشتریان و منابع تأمین، با توجه به مشخصات فنی،
+                الزامات پروژه و شرایط تجاری است.
+            </p>
+
+            <div class="about-features">
+
+                <div class="about-feature">
+                    <span class="feature-mark">01</span>
+                    <div>
+                        <strong>نگاه تخصصی</strong>
+                        <small>توجه به نیازها و مشخصات فنی</small>
+                    </div>
+                </div>
+
+                <div class="about-feature">
+                    <span class="feature-mark">02</span>
+                    <div>
+                        <strong>تأمین هدفمند</strong>
+                        <small>تمرکز بر نیاز واقعی پروژه‌ها</small>
+                    </div>
+                </div>
+
+                <div class="about-feature">
+                    <span class="feature-mark">03</span>
+                    <div>
+                        <strong>ارتباط حرفه‌ای</strong>
+                        <small>پیگیری درخواست‌های مشتریان</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <a href="#contact" class="text-link">
+                ارتباط با پترونیام
+                <span>←</span>
+            </a>
+
         </div>
+
+
+        <div class="about-visual">
+
+            <div class="about-image-frame">
+
+                <img src="./industria.jpg"
+                     alt="تجهیزات و ماشین‌آلات صنعتی"
+                     loading="lazy">
+
+                <div class="about-image-caption">
+                    <span>INDUSTRIAL SOLUTIONS</span>
+                    <strong>همراه مطمئن نیازهای صنعتی</strong>
+                </div>
+
+            </div>
+
+            <div class="about-image-decoration"></div>
+
+            <div class="about-side-label">
+                PETRONIAM
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     توانمندی‌ها و خدمات
+================================= -->
+
+<section class="section services-section" id="services">
+
+    <div class="section-heading centered">
+
+        <span class="section-label">OUR CAPABILITIES</span>
+
+        <h2>توانمندی‌های پترونیام</h2>
+
+        <p>
+            پاسخ‌گویی به نیازهای تأمین در بخش‌های مختلف صنعت
+        </p>
+
+    </div>
+
+    <div class="services-panel">
 
         <div class="services-grid">
 
@@ -300,307 +279,445 @@
 
         </div>
 
-    </section>
+    </div>
+
+</section>
 
 
-    <!-- PRODUCTS -->
+<!-- =================================
+     محصولات و حوزه‌های تأمین
+================================= -->
 
-    <section class="section products-section" id="products">
+<section class="section products-section" id="products">
 
-        <div class="section-heading">
+    <div class="section-heading">
 
-            <span class="section-label">PRODUCTS & EQUIPMENT</span>
+        <span class="section-label">PRODUCTS & EQUIPMENT</span>
 
-            <h2>محصولات و حوزه‌های تأمین</h2>
+        <h2>محصولات و حوزه‌های تأمین</h2>
+
+        <p>
+            مجموعه‌ای از گروه‌های کالایی مورد نیاز صنایع
+        </p>
+
+    </div>
+
+    <div class="products-grid">
+
+        <article class="product-card">
+
+            <div class="product-image">
+                <img src="./industria.jpg"
+                     alt="تجهیزات صنعتی و فرایندی"
+                     loading="lazy">
+            </div>
+
+            <div class="product-info">
+                <span>01 / EQUIPMENT</span>
+                <h3>تجهیزات صنعتی و فرایندی</h3>
+                <p>
+                    پمپ، کمپرسور، توربین و تجهیزات ابزار دقیق
+                </p>
+            </div>
+
+        </article>
+
+        <article class="product-card">
+
+            <div class="product-image">
+                <img src="./steel.jpg"
+                     alt="لوله و اتصالات استیل"
+                     loading="lazy">
+            </div>
+
+            <div class="product-info">
+                <span>02 / STEEL PRODUCTS</span>
+                <h3>فولاد و استنلس استیل</h3>
+                <p>
+                    لوله، اتصالات، ورق و مقاطع فولادی
+                </p>
+            </div>
+
+        </article>
+
+        <article class="product-card">
+
+            <div class="product-image">
+                <img src="./chemical.jpg"
+                     alt="مواد شیمیایی صنعتی"
+                     loading="lazy">
+            </div>
+
+            <div class="product-info">
+                <span>03 / CHEMICALS</span>
+                <h3>مواد شیمیایی صنعتی</h3>
+                <p>
+                    حلال‌ها، کاتالیست‌ها و مواد شیمیایی تخصصی
+                </p>
+            </div>
+
+        </article>
+
+        <article class="product-card">
+
+            <div class="product-image">
+                <img src="./parts.jpg"
+                     alt="قطعات و ملزومات صنعتی"
+                     loading="lazy">
+            </div>
+
+            <div class="product-info">
+                <span>04 / INDUSTRIAL PARTS</span>
+                <h3>قطعات و ملزومات صنعتی</h3>
+                <p>
+                    گسکت، پیچ و مهره و تجهیزات جانبی
+                </p>
+            </div>
+
+        </article>
+
+    </div>
+
+    <div class="catalog-link">
+        <a href="./products.html" class="btn btn-primary">
+            مشاهده کاتالوگ محصولات
+        </a>
+    </div>
+
+</section>
+
+
+<!-- =================================
+     صنایع تحت پوشش - نشان‌های موقت
+================================= -->
+
+<section class="industries-section" id="industries">
+
+    <div class="section industries-inner">
+
+        <div class="section-heading centered">
+
+            <span class="section-label">INDUSTRIES WE SERVE</span>
+
+            <h2>صنایع تحت پوشش</h2>
 
             <p>
-                مجموعه‌ای از گروه‌های کالایی مورد نیاز صنایع
+                حوزه‌های صنعتی هدف برای ارائه خدمات تأمین
             </p>
 
         </div>
 
-        <div class="products-grid">
-
-            <article class="product-card">
-
-                <div class="product-image">
-                    <img src="./industria.jpg"
-                         alt="تجهیزات صنعتی"
-                         loading="lazy"
-                         decoding="async">
-                </div>
-
-                <div class="product-info">
-                    <span>01 / EQUIPMENT</span>
-                    <h3>تجهیزات صنعتی و فرایندی</h3>
-                    <p>
-                        پمپ، کمپرسور، توربین و تجهیزات ابزار دقیق
-                    </p>
-                </div>
-
-            </article>
-
-
-            <article class="product-card">
-
-                <div class="product-image">
-                    <img src="./steel.jpg"
-                         alt="لوله و اتصالات استیل"
-                         loading="lazy"
-                         decoding="async">
-                </div>
-
-                <div class="product-info">
-                    <span>02 / STEEL PRODUCTS</span>
-                    <h3>فولاد و استنلس استیل</h3>
-                    <p>
-                        لوله، اتصالات، ورق و مقاطع فولادی
-                    </p>
-                </div>
-
-            </article>
-
-
-            <article class="product-card">
-
-                <div class="product-image">
-                    <img src="./chemical.jpg"
-                         alt="مواد شیمیایی صنعتی"
-                         loading="lazy"
-                         decoding="async">
-                </div>
-
-                <div class="product-info">
-                    <span>03 / CHEMICALS</span>
-                    <h3>مواد شیمیایی صنعتی</h3>
-                    <p>
-                        حلال‌ها، کاتالیست‌ها و مواد شیمیایی تخصصی
-                    </p>
-                </div>
-
-            </article>
-
-
-            <article class="product-card">
-
-                <div class="product-image">
-                    <img src="./parts.jpg"
-                         alt="قطعات و ملزومات صنعتی"
-                         loading="lazy"
-                         decoding="async">
-                </div>
-
-                <div class="product-info">
-                    <span>04 / INDUSTRIAL PARTS</span>
-                    <h3>قطعات و ملزومات صنعتی</h3>
-                    <p>
-                        گسکت، پیچ و مهره و تجهیزات جانبی
-                    </p>
-                </div>
-
-            </article>
-
-        </div>
-
-    </section>
-
-
-    <!-- INDUSTRIES -->
-
-    <section class="industries-section" id="industries">
-
-        <div class="section industries-inner">
-
-            <div class="section-heading">
-
-                <span class="section-label">INDUSTRIES WE SERVE</span>
-
-                <h2>صنایع تحت پوشش</h2>
-
-                <p>
-                    حوزه‌های صنعتی هدف برای ارائه خدمات تأمین
-                </p>
-
-            </div>
+        <div class="industries-panel">
 
             <div class="industries-grid">
 
-                <div class="industry-item">
-                    <span>01</span>
+                <article class="industry-item">
+
+                    <div class="industry-logo logo-oil">
+                        <span>O&G</span>
+                    </div>
+
                     <h3>نفت و گاز</h3>
                     <small>OIL & GAS</small>
-                </div>
 
-                <div class="industry-item">
-                    <span>02</span>
+                </article>
+
+
+                <article class="industry-item">
+
+                    <div class="industry-logo logo-petro">
+                        <span>PC</span>
+                    </div>
+
                     <h3>پتروشیمی</h3>
                     <small>PETROCHEMICAL</small>
-                </div>
 
-                <div class="industry-item">
-                    <span>03</span>
+                </article>
+
+
+                <article class="industry-item">
+
+                    <div class="industry-logo logo-steel">
+                        <span>S&M</span>
+                    </div>
+
                     <h3>فولاد و فلزات</h3>
                     <small>STEEL & METALS</small>
-                </div>
 
-                <div class="industry-item">
-                    <span>04</span>
+                </article>
+
+
+                <article class="industry-item">
+
+                    <div class="industry-logo logo-power">
+                        <span>PWR</span>
+                    </div>
+
                     <h3>نیروگاه</h3>
                     <small>POWER PLANTS</small>
-                </div>
 
-                <div class="industry-item">
-                    <span>05</span>
+                </article>
+
+
+                <article class="industry-item">
+
+                    <div class="industry-logo logo-manufacturing">
+                        <span>MFG</span>
+                    </div>
+
                     <h3>صنایع تولیدی</h3>
                     <small>MANUFACTURING</small>
-                </div>
 
-                <div class="industry-item">
-                    <span>06</span>
+                </article>
+
+
+                <article class="industry-item">
+
+                    <div class="industry-logo logo-process">
+                        <span>PROC</span>
+                    </div>
+
                     <h3>صنایع فرایندی</h3>
                     <small>PROCESS INDUSTRIES</small>
-                </div>
+
+                </article>
 
             </div>
 
         </div>
 
-    </section>
+    </div>
+
+</section>
 
 
-    <!-- INQUIRY -->
+<!-- =================================
+     درخواست تأمین و استعلام قیمت
+================================= -->
 
-    <section class="section inquiry-section" id="inquiry">
+<section class="section inquiry-section" id="inquiry">
 
-        <div class="inquiry-content">
+    <div class="inquiry-panel">
 
-            <div class="section-heading">
+        <div class="section-heading centered">
 
-                <span class="section-label">REQUEST FOR QUOTATION</span>
+            <span class="section-label">REQUEST FOR QUOTATION</span>
 
-                <h2>درخواست تأمین و استعلام قیمت</h2>
+            <h2>درخواست تأمین و استعلام قیمت</h2>
 
-                <p>
-                    برای بررسی درخواست خود، اطلاعات اولیه را وارد کنید.
-                    کارشناسان پترونیام می‌توانند از طریق اطلاعات تماس
-                    درج‌شده با شما در ارتباط باشند.
-                </p>
-
-            </div>
-
-            <form class="inquiry-form"
-                  action="mailto:Petroniam.co@gmail.com"
-                  method="post"
-                  enctype="text/plain">
-
-                <div class="form-group">
-                    <label for="name">نام و نام خانوادگی</label>
-                    <input type="text"
-                           id="name"
-                           name="نام"
-                           placeholder="نام شما"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label for="company">نام شرکت</label>
-                    <input type="text"
-                           id="company"
-                           name="شرکت"
-                           placeholder="نام سازمان یا شرکت">
-                </div>
-
-                <div class="form-group">
-                    <label for="phone">شماره تماس</label>
-                    <input type="tel"
-                           id="phone"
-                           name="تلفن"
-                           placeholder="شماره تماس"
-                           required>
-                </div>
-
-                <div class="form-group">
-                    <label for="subject">موضوع درخواست</label>
-                    <select id="subject" name="موضوع">
-                        <option value="تجهیزات صنعتی">تجهیزات صنعتی</option>
-                        <option value="مواد اولیه">مواد اولیه</option>
-                        <option value="قطعات و ملزومات">قطعات و ملزومات</option>
-                        <option value="سایر موارد">سایر موارد</option>
-                    </select>
-                </div>
-
-                <div class="form-group full-width">
-                    <label for="message">شرح درخواست</label>
-                    <textarea id="message"
-                              name="شرح درخواست"
-                              rows="5"
-                              placeholder="مشخصات کالا، تعداد یا توضیحات پروژه را وارد کنید."
-                              required></textarea>
-                </div>
-
-                <button type="submit" class="btn btn-primary">
-                    ارسال درخواست
-                </button>
-
-            </form>
-
-            <p class="form-note">
-                توجه: ارسال این فرم از طریق برنامه ایمیل دستگاه شما
-                انجام می‌شود و نیازمند تنظیم بودن برنامه ایمیل است.
+            <p>
+                برای بررسی درخواست خود، اطلاعات اولیه را وارد کنید.
+                کارشناسان پترونیام می‌توانند از طریق اطلاعات تماس
+                درج‌شده با شما در ارتباط باشند.
             </p>
 
         </div>
 
-    </section>
+        <form class="inquiry-form"
+              action="mailto:Petroniam.co@gmail.com"
+              method="post"
+              enctype="text/plain">
 
-
-    <!-- CONTACT -->
-
-    <section class="contact-section" id="contact">
-
-        <div class="section contact-inner">
-
-            <div>
-                <span class="section-label">CONTACT PETRONIAM</span>
-                <h2>برای همکاری آماده‌ایم</h2>
-                <p>
-                    برای دریافت اطلاعات بیشتر و ثبت درخواست تأمین
-                    با ما در ارتباط باشید.
-                </p>
+            <div class="form-group">
+                <label for="name">نام و نام خانوادگی</label>
+                <input type="text"
+                       id="name"
+                       name="نام"
+                       placeholder="نام شما"
+                       required>
             </div>
 
-            <div class="contact-details">
-
-                <a href="tel:09121930416">
-                    تلفن: 09121930416
-                </a>
-
-                <a href="mailto:Petroniam.co@gmail.com">
-                    ایمیل: Petroniam.co@gmail.com
-                </a>
-
-                <a href="https://instagram.com/petroniam.co"
-                   target="_blank"
-                   rel="noopener">
-                    اینستاگرام: petroniam.co
-                </a>
-
+            <div class="form-group">
+                <label for="company">نام شرکت</label>
+                <input type="text"
+                       id="company"
+                       name="شرکت"
+                       placeholder="نام سازمان یا شرکت">
             </div>
+
+            <div class="form-group">
+                <label for="phone">شماره تماس</label>
+                <input type="tel"
+                       id="phone"
+                       name="تلفن"
+                       placeholder="شماره تماس"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">موضوع درخواست</label>
+                <select id="subject" name="موضوع">
+                    <option value="تجهیزات صنعتی">تجهیزات صنعتی</option>
+                    <option value="مواد اولیه">مواد اولیه</option>
+                    <option value="قطعات و ملزومات">قطعات و ملزومات</option>
+                    <option value="سایر موارد">سایر موارد</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="message">شرح درخواست</label>
+                <textarea id="message"
+                          name="شرح درخواست"
+                          rows="5"
+                          placeholder="مشخصات کالا، تعداد یا توضیحات پروژه را وارد کنید."
+                          required></textarea>
+            </div>
+
+            <div class="form-submit full-width">
+                <button type="submit" class="btn btn-primary">
+                    ارسال درخواست از طریق ایمیل
+                </button>
+            </div>
+
+        </form>
+
+        <p class="form-note">
+            با انتخاب ارسال، برنامه ایمیل دستگاه شما برای ارسال
+            درخواست به پترونیام باز خواهد شد.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     نوار ارتباط با پترونیام
+================================= -->
+
+<section class="contact-section" id="contact">
+
+    <div class="contact-inner">
+
+        <div class="contact-heading">
+            <span class="section-label">CONTACT PETRONIAM</span>
+            <h2>برای همکاری آماده‌ایم</h2>
+            <p>
+                از طریق راه‌های ارتباطی زیر با کارشناسان پترونیام در تماس باشید.
+            </p>
+        </div>
+
+        <div class="contact-bar">
+
+            <a class="contact-item whatsapp"
+               href="https://wa.me/989030689795"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="ارتباط با پترونیام در واتساپ">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0
+                    C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24
+                    l6.5-1.7a11.8 11.8 0 0 0 5.4 1.3h.1
+                    c6.5 0 11.8-5.3 11.8-11.8
+                    0-3.2-1.2-6.1-3.5-8.3ZM12.1 21.6
+                    c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.9 1
+                    1-3.8-.2-.4a9.7 9.7 0 0 1-1.5-5.1
+                    c0-5.4 4.4-9.8 9.8-9.8
+                    2.6 0 5.1 1 6.9 2.9
+                    a9.7 9.7 0 0 1 2.9 6.9
+                    c0 5.4-4.4 9.8-9.9 9.8Zm5.4-7.3
+                    c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2
+                    -.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1
+                    -.3-.1-1.2-.4-2.3-1.4
+                    -.8-.7-1.4-1.6-1.6-1.9
+                    -.2-.3 0-.4.1-.6l.5-.6
+                    c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5
+                    -.1-.1-.7-1.6-1-2.1
+                    -.2-.5-.5-.4-.7-.4h-.6
+                    c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4
+                    s1 2.8 1.1 3c.1.2 2 3.1 4.9 4.3
+                    .7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1
+                    .6-.1 1.7-.7 1.9-1.3.2-.6.2-1.2.2-1.3
+                    -.1-.2-.3-.3-.6-.4Z"/>
+                </svg>
+
+                <span>واتساپ</span>
+                <small>09030689795</small>
+
+            </a>
+
+
+            <a class="contact-item"
+               href="tel:09121930416"
+               aria-label="تماس تلفنی با پترونیام">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2
+                    c.3-.3.7-.4 1.1-.3 1.2.4 2.4.6 3.7.6
+                    .6 0 1 .4 1 1V20c0 .6-.4 1-1 1
+                    C10.7 21 3 13.3 3 3.8
+                    c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1
+                    0 1.3.2 2.5.6 3.7.1.4 0 .8-.3 1.1l-2.2 2.2Z"/>
+                </svg>
+
+                <span>تلفن</span>
+                <small>09121930416</small>
+
+            </a>
+
+
+            <a class="contact-item"
+               href="mailto:Petroniam.co@gmail.com"
+               aria-label="ارسال ایمیل به پترونیام">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2.5" y="4.5" width="19" height="15"
+                          rx="2" fill="none" stroke="currentColor"
+                          stroke-width="1.8"/>
+                    <path d="m3.5 6 8.5 7 8.5-7"
+                          fill="none" stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+
+                <span>ایمیل</span>
+                <small>Petroniam.co@gmail.com</small>
+
+            </a>
+
+
+            <a class="contact-item"
+               href="https://nshn.ir/01_bvsNSPx4WuK"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="مشاهده موقعیت پترونیام روی نقشه">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10
+                    a8 8 0 1 1 16 0Z"
+                          fill="none" stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linejoin="round"/>
+                    <circle cx="12" cy="10" r="2.5"
+                            fill="none" stroke="currentColor"
+                            stroke-width="1.8"/>
+                </svg>
+
+                <span>موقعیت شرکت</span>
+                <small>مشاهده روی نقشه</small>
+
+            </a>
 
         </div>
 
-    </section>
+    </div>
+
+</section>
 
 </main>
 
 
-<!-- FOOTER -->
+<!-- =================================
+     فوتر سایت
+================================= -->
 
 <footer class="site-footer">
 
     <div class="footer-inner">
 
-        <div>
+        <div class="footer-brand">
             <strong>PETRONIAM</strong>
             <p>
                 تأمین تجهیزات، مواد اولیه و راهکارهای جامع صنعتی
