@@ -138,7 +138,7 @@ p {
 }
 
 /* =========================================
-   03. منوی حرفه‌ای پترونیام
+   03. منوی اصلی پترونیام
 ========================================= */
 
 .main-nav {
@@ -156,7 +156,7 @@ p {
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
-    gap: 16px;
+    gap: 13px;
 }
 
 .nav-links a {
@@ -164,8 +164,8 @@ p {
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    padding: 12px 3px;
+    gap: 6px;
+    padding: 10px 2px;
     color: var(--cream);
     font-size: 12px;
     font-weight: bold;
@@ -174,15 +174,24 @@ p {
     transition: color 0.25s ease;
 }
 
+.nav-links a span {
+    display: inline-block;
+    font-size: inherit;
+    line-height: 1.5;
+}
+
 .nav-links a svg {
-    display: block;
-    width: 19px;
-    height: 19px;
-    min-width: 19px;
-    flex: 0 0 19px;
+    display: inline-block;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px;
+    min-height: 18px;
+    max-width: 18px;
+    max-height: 18px;
+    flex: 0 0 18px;
     color: var(--gold);
-    overflow: visible;
-    transition: transform 0.25s ease, color 0.25s ease;
+    overflow: hidden;
+    vertical-align: middle;
 }
 
 .nav-links a:hover {
@@ -1014,9 +1023,12 @@ p {
     }
 
     .nav-links a svg {
-        width: 17px;
-        height: 17px;
+        width: 17px !important;
+        height: 17px !important;
         min-width: 17px;
+        min-height: 17px;
+        max-width: 17px;
+        max-height: 17px;
         flex: 0 0 17px;
     }
 
@@ -1312,4 +1324,3 @@ p {
         display: none !important;
     }
 }
-
