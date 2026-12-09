@@ -1209,11 +1209,21 @@ p {
         font-size: 10px;
         line-height: 2;
     }
-    .contact-item svg,
+.contact-item svg,
 .contact-item img,
-.contact-item i {
-    border: none !important;
-    outline: none !important;
+.contact-item i,
+.contact-item a,
+.contact-item .icon,
+.contact-item .icon-wrapper {
+    border: 0 !important;
+    outline: 0 !important;
     box-shadow: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+}
+
+.contact-item::before,
+.contact-item::after {
+    display: none !important;
 }
 }
