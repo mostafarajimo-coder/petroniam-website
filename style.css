@@ -860,15 +860,16 @@ p {
 }
 
 
+
 .contact-item svg,
 .contact-item img {
-    width: 18px !important;
-    height: 18px !important;
-    min-width: 18px;
-    min-height: 18px;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    min-height: 22px;
+    flex-shrink: 0;
     fill: currentColor;
     color: var(--gold);
-    flex-shrink: 0;
 }
 
 
@@ -1324,14 +1325,16 @@ p {
     transition: 0.25s ease;
 }
 
-.contact-item svg {
-    width: 18px !important;
-    height: 18px !important;
+.contact-item svg,
+.contact-item img {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    min-height: 22px;
     flex-shrink: 0;
+    fill: currentColor;
+    color: var(--gold);
 }
-}
-    }
-
     .contact-item span {
         font-size: 13px;
     }
