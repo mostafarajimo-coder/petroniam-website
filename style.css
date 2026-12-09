@@ -1755,6 +1755,7 @@ a {
         font-size: 8px;
     }
 
+
 /* =================================
    منوی آیکون‌دار پترونیام
 ================================= */
@@ -1764,53 +1765,80 @@ a {
     align-items: center;
     justify-content: center;
     gap: 10px;
+    flex-wrap: nowrap;
 }
 
 .main-nav .nav-item {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 7px;
-    padding: 12px 10px;
+    padding: 12px 8px;
 
-    color: var(--cream);
+    color: #F3E8C8 !important;
     text-decoration: none;
     font-size: 13px;
     font-weight: 600;
+    white-space: nowrap;
 
     border-bottom: 2px solid transparent;
-    transition: color 0.25s ease,
-                border-color 0.25s ease,
-                background 0.25s ease;
+
+    transition: all 0.25s ease;
 }
 
-.main-nav .nav-item svg {
-    width: 19px;
-    height: 19px;
-    flex-shrink: 0;
+/* اندازه و رنگ اصلی آیکون‌ها */
 
-    fill: none;
-    stroke: var(--gold);
-    stroke-width: 1.6;
+.main-nav .nav-item svg {
+    display: block !important;
+
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+
+    fill: none !important;
+    stroke: #D6AE48 !important;
+    stroke-width: 1.8 !important;
     stroke-linecap: round;
     stroke-linejoin: round;
 
-    transition: stroke 0.25s ease,
-                transform 0.25s ease;
+    flex-shrink: 0;
+    transition: all 0.25s ease;
 }
 
+/* جلوگیری از سیاه شدن اجزای داخلی SVG */
+
+.main-nav .nav-item svg path,
+.main-nav .nav-item svg circle,
+.main-nav .nav-item svg rect,
+.main-nav .nav-item svg line,
+.main-nav .nav-item svg polyline {
+    fill: none !important;
+    stroke: #D6AE48 !important;
+}
+
+/* حالت قرار گرفتن ماوس */
+
 .main-nav .nav-item:hover {
-    color: var(--gold-light);
-    border-bottom-color: var(--gold);
+    color: #E8C66D !important;
+    border-bottom-color: #D6AE48;
+}
+
+.main-nav .nav-item:hover svg,
+.main-nav .nav-item:hover svg * {
+    stroke: #E8C66D !important;
 }
 
 .main-nav .nav-item:hover svg {
-    stroke: var(--gold-light);
     transform: translateY(-2px);
 }
 
-/* نمایش منو در موبایل */
+/* =================================
+   نمایش منو در موبایل
+================================= */
 
 @media (max-width: 600px) {
+
     .main-nav {
         width: 100%;
         display: grid;
@@ -1821,64 +1849,30 @@ a {
     .main-nav .nav-item {
         flex-direction: column;
         justify-content: center;
-        gap: 5px;
+        gap: 6px;
+
         padding: 10px 4px;
         font-size: 11px;
         text-align: center;
+        white-space: normal;
+
         border: 1px solid rgba(214, 174, 72, 0.16);
         border-radius: 7px;
     }
 
     .main-nav .nav-item svg {
-        width: 21px;
-        height: 21px;
+        width: 22px !important;
+        height: 22px !important;
+        min-width: 22px !important;
+        max-width: 22px !important;
     }
 
     .main-nav .nav-item:hover {
         background: rgba(214, 174, 72, 0.08);
-        border-color: var(--gold);
+        border-color: #D6AE48;
     }
 }
 
-/* اصلاح رنگ و اندازه آیکون‌های منو */
-
-.main-nav .nav-item svg {
-    width: 20px !important;
-    height: 20px !important;
-    min-width: 20px;
-
-    display: block;
-    fill: none !important;
-    stroke: #D6AE48 !important;
-    stroke-width: 1.8 !important;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-/* رنگ آیکون هنگام رفتن ماوس روی منو */
-
-.main-nav .nav-item:hover svg {
-    stroke: #E8C66D !important;
-}
-
-/* رنگ متن منو */
-
-.main-nav .nav-item {
-    color: #F3E8C8;
-}
-
-.main-nav .nav-item:hover {
-    color: #E8C66D;
-}
-
-/* اندازه مناسب در موبایل */
-
-@media (max-width: 600px) {
-    .main-nav .nav-item svg {
-        width: 22px !important;
-        height: 22px !important;
-        min-width: 22px;
-    }
 }
 
 }
