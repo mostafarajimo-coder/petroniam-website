@@ -1448,8 +1448,36 @@ p {
         font-size: 13px;
     }
 
+/* اصلاح اندازه آیکون‌های بخش ارتباط */
+
+.contact-item svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .contact-item svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
     .industry-logo-item small {
         font-size: 9px;
     }
 
+/* اصلاح اندازه آیکون‌های بخش ارتباط */
+
+.contact-item svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .contact-item svg {
+        width: 18px;
+        height: 18px;
+    }
 }
