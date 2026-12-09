@@ -1,63 +1,198 @@
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="کاتالوگ محصولات و تجهیزات صنعتی شرکت فرآیندهای پیشرو پترونیام">
+
+    <meta name="description"
+          content="کاتالوگ محصولات، تجهیزات و مواد اولیه صنعتی شرکت پترونیام">
+
+    <meta name="theme-color" content="#0C251C">
+
     <title>کاتالوگ محصولات | PETRONIAM</title>
 
-    <link rel="stylesheet" href="./style.css?v=3">
+    <!-- اتصال به فایل CSS اصلی سایت -->
+    <link rel="stylesheet" href="./style.css?v=4">
+
+    <!-- =================================
+         استایل اختصاصی صفحه کاتالوگ
+    ================================== -->
 
     <style>
+
+        /* سربرگ کاتالوگ */
+
+        .catalog-header {
+            background: #063B29;
+            padding: 20px 4%;
+        }
+
+        .catalog-header .petro-logo {
+            margin-bottom: 20px;
+        }
+
+        .catalog-header .petro-logo img {
+            width: 110px;
+            height: 110px;
+        }
+
+        .catalog-header .main-nav {
+            margin-bottom: 0;
+        }
+
+        /* بخش معرفی کاتالوگ */
+
         .catalog-hero {
+            width: 100%;
             min-height: 350px;
+
             display: flex;
             align-items: center;
             justify-content: center;
+
             text-align: center;
-            padding: 70px 20px;
+            padding: 65px 20px;
+
             background:
-                linear-gradient(rgba(12,37,28,.88), rgba(12,37,28,.93)),
-                url("refinery.jpg") center/cover;
+                linear-gradient(
+                    rgba(12,37,28,.88),
+                    rgba(12,37,28,.93)
+                ),
+                url("./refinery.jpg") center/cover no-repeat;
+        }
+
+        .catalog-hero-content {
+            width: 100%;
+            max-width: 800px;
         }
 
         .catalog-hero h1 {
             color: #D6AE48;
-            font-size: 38px;
+            font-size: clamp(25px, 4vw, 38px);
+            line-height: 1.8;
             margin-bottom: 18px;
         }
 
         .catalog-hero p {
             color: #F3E8C8;
             max-width: 650px;
-            line-height: 2;
             margin: auto;
+            line-height: 2;
         }
 
+        /* بخش دسته بندی */
+
         .catalog-section {
-            padding: 65px 7%;
+            width: 100%;
+            max-width: 1400px;
+            margin: auto;
+            padding: 60px 4%;
         }
 
         .catalog-intro {
             text-align: center;
             max-width: 750px;
-            margin: 0 auto 40px;
+            margin: 0 auto 35px;
         }
+
+        .catalog-intro h2 {
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .catalog-intro p {
+            color: #F3E8C8;
+            line-height: 2;
+        }
+
+        /* جست وجو و فیلتر */
+
+        .catalog-tools {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+
+            width: 100%;
+            max-width: 850px;
+
+            margin: 0 auto 15px;
+        }
+
+        .catalog-tools input,
+        .catalog-tools select {
+            width: 100%;
+            min-width: 0;
+
+            padding: 15px;
+
+            background: #174735;
+            color: #F3E8C8;
+
+            border: 1px solid #D6AE48;
+            border-radius: 8px;
+
+            font-family: Tahoma, sans-serif;
+            font-size: 14px;
+        }
+
+        .catalog-tools input::placeholder {
+            color: #c8d1c8;
+        }
+
+        .catalog-tools input:focus,
+        .catalog-tools select:focus {
+            outline: 2px solid #D6AE48;
+            outline-offset: 2px;
+        }
+
+        .catalog-tools select option {
+            background: #174735;
+            color: #F3E8C8;
+        }
+
+        /* پیام نتایج */
+
+        .catalog-message {
+            text-align: center;
+            color: #D6AE48;
+
+            min-height: 30px;
+            margin: 15px 0 25px;
+
+            font-size: 14px;
+        }
+
+        /* شبکه کارت ها */
 
         .catalog-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+
             gap: 24px;
+            width: 100%;
         }
 
+        /* کارت هر دسته */
+
         .catalog-card {
+            min-width: 0;
+
             background: #174735;
-            border: 1px solid rgba(214,174,72,.25);
+
+            border: 1px solid rgba(214,174,72,.35);
             border-radius: 12px;
+
             padding: 30px 22px;
+
             text-align: center;
+
             transition: .3s;
+
+            overflow-wrap: anywhere;
         }
 
         .catalog-card:hover {
@@ -66,150 +201,558 @@
         }
 
         .catalog-number {
+            display: block;
+
             color: #D6AE48;
-            font-size: 14px;
-            letter-spacing: 2px;
+            font-size: 13px;
+
+            direction: ltr;
+            letter-spacing: 1px;
+
+            overflow-wrap: anywhere;
         }
 
         .catalog-card h3 {
             color: #F3E8C8;
+            font-size: 19px;
+
+            line-height: 1.9;
+
             margin: 18px 0 12px;
         }
 
         .catalog-card p {
             color: #d5ddcf;
-            line-height: 1.9;
             font-size: 14px;
+
+            line-height: 2;
+
+            margin: 0;
         }
 
         .catalog-status {
             display: inline-block;
-            margin-top: 15px;
-            padding: 7px 14px;
+
+            margin-top: 20px;
+            padding: 8px 14px;
+
             border: 1px solid #D6AE48;
             border-radius: 30px;
+
             color: #D6AE48;
             font-size: 12px;
         }
 
-        @media(max-width:600px) {
-            .catalog-hero h1 {
-                font-size: 28px;
+        /* مخفی کردن کارت های غیرمرتبط */
+
+        .catalog-card[hidden] {
+            display: none !important;
+        }
+
+        /* پیام نبود نتیجه */
+
+        .catalog-empty {
+            display: none;
+
+            text-align: center;
+            color: #D6AE48;
+
+            padding: 35px 15px;
+
+            background: #174735;
+            border: 1px solid #D6AE48;
+            border-radius: 10px;
+        }
+
+        .catalog-empty.show {
+            display: block;
+        }
+
+        /* نمایش در موبایل */
+
+        @media (max-width: 600px) {
+
+            .catalog-header {
+                padding: 15px;
+            }
+
+            .catalog-header .petro-logo {
+                justify-content: center;
+            }
+
+            .catalog-header .main-nav {
+                flex-direction: column;
+                padding: 15px 10px;
+            }
+
+            .catalog-header .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .catalog-hero {
+                min-height: 280px;
+                padding: 45px 18px;
             }
 
             .catalog-section {
-                padding: 45px 5%;
+                padding: 40px 15px;
             }
+
+            .catalog-tools {
+                grid-template-columns: 1fr;
+            }
+
+            .catalog-intro h2 {
+                font-size: 23px;
+            }
+
+            .catalog-card {
+                padding: 25px 18px;
+            }
+
         }
+
     </style>
+
 </head>
 
 <body>
 
-<header class="header">
-    <div class="container">
-        <a href="./index.html" class="logo">PETRONIAM</a>
+    <!-- =================================
+         سربرگ اصلی PETRONIAM
+    ================================== -->
 
-        <nav>
-            <a href="./index.html">صفحه اصلی</a>
-            <a href="./index.html#about">درباره ما</a>
-            <a href="./index.html#services">خدمات</a>
-            <a href="./products.html">محصولات و تجهیزات</a>
-            <a href="./index.html#contact">تماس با ما</a>
+    <header class="catalog-header">
+
+        <div class="petro-logo">
+            <a href="./index.html">
+                <img src="./logo.png"
+                     alt="لوگوی شرکت پترونیام">
+            </a>
+        </div>
+
+        <nav class="main-nav">
+
+            <div class="nav-links">
+
+                <a href="./index.html">صفحه اصلی</a>
+
+                <a href="./index.html#about">درباره ما</a>
+
+                <a href="./index.html#services">خدمات</a>
+
+                <a href="./products.html">محصولات و تجهیزات</a>
+
+                <a href="./index.html#contact">تماس با ما</a>
+
+            </div>
+
         </nav>
-    </div>
-</header>
 
-<main>
+    </header>
+
+
+    <!-- =================================
+         معرفی کاتالوگ
+    ================================== -->
 
     <section class="catalog-hero">
-        <div>
-            <h1>کاتالوگ محصولات و تجهیزات صنعتی</h1>
+
+        <div class="catalog-hero-content">
+
+            <h1>
+                کاتالوگ محصولات و تجهیزات صنعتی
+            </h1>
+
             <p>
                 مجموعه‌ای از تجهیزات، مواد اولیه و راهکارهای تخصصی
-                مورد نیاز صنایع مختلف، با رویکرد تأمین مطمئن و همکاری حرفه‌ای.
+                مورد نیاز صنایع مختلف، با رویکرد تأمین مطمئن
+                و همکاری حرفه‌ای.
             </p>
-        </div>
-    </section>
-
-    <section class="catalog-section">
-
-        <div class="catalog-intro">
-            <h2>گروه‌های محصولات</h2>
-            <p>
-                پترونیام در مسیر تأمین تجهیزات و مواد اولیه صنعتی،
-                گروه‌های مختلفی از محصولات را پوشش می‌دهد.
-                اطلاعات و مشخصات محصولات به‌تدریج در این بخش تکمیل خواهد شد.
-            </p>
-        </div>
-
-<div class="catalog-tools">
-    <input
-        type="search"
-        id="catalogSearch"
-        placeholder="جست‌وجو در گروه‌های محصولات..."
-        aria-label="جست‌وجو در گروه‌های محصولات"
-    >
-
-    <select id="catalogFilter" aria-label="فیلتر دسته‌بندی">
-        <option value="all">تمام دسته‌بندی‌ها</option>
-        <option value="instrumentation">ابزار دقیق</option>
-        <option value="electrical">برق صنعتی</option>
-        <option value="mechanical">مکانیکی</option>
-        <option value="valves">شیرآلات و اتصالات</option>
-        <option value="chemicals">مواد شیمیایی</option>
-    </select>
-</div>
-
-<p id="catalogMessage" class="catalog-message" aria-live="polite"></p>
-
-        <div class="catalog-grid">
-
-<article class="catalog-card" data-category="instrumentation">
-                <span class="catalog-number">01 / INSTRUMENTATION</span>
-                <h3>تجهیزات ابزار دقیق</h3>
-                <p>تجهیزات اندازه‌گیری، کنترل و پایش فرآیندهای صنعتی.</p>
-                <span class="catalog-status">اطلاعات محصولات به‌زودی</span>
-            </article>
-
-            <article class="catalog-card">
-                <span class="catalog-number">02 / ELECTRICAL</span>
-                <h3>تجهیزات برق صنعتی</h3>
-                <p>تجهیزات الکتریکی، حفاظتی و سیستم‌های توزیع برق.</p>
-                <span class="catalog-status">اطلاعات محصولات به‌زودی</span>
-            </article>
-
-            <article class="catalog-card">
-                <span class="catalog-number">03 / MECHANICAL</span>
-                <h3>تجهیزات مکانیکی</h3>
-                <p>تجهیزات مکانیکی، دوار و قطعات مورد نیاز صنایع.</p>
-                <span class="catalog-status">اطلاعات محصولات به‌زودی</span>
-            </article>
-
-            <article class="catalog-card">
-                <span class="catalog-number">04 / VALVES & FITTINGS</span>
-                <h3>شیرآلات و اتصالات</h3>
-                <p>انواع شیرآلات، اتصالات و ملزومات خطوط انتقال صنعتی.</p>
-                <span class="catalog-status">اطلاعات محصولات به‌زودی</span>
-            </article>
-
-            <article class="catalog-card">
-                <span class="catalog-number">05 / CHEMICALS</span>
-                <h3>مواد اولیه و محصولات شیمیایی</h3>
-                <p>مواد اولیه و محصولات مورد استفاده در فرآیندهای صنعتی.</p>
-                <span class="catalog-status">اطلاعات محصولات به‌زودی</span>
-            </article>
 
         </div>
 
     </section>
 
-</main>
 
-<footer class="footer">
-    <p>© PETRONIAM | شرکت فرآیندهای پیشرو پترونیام</p>
-    <p>تأمین تجهیزات، مواد اولیه و راهکارهای جامع صنعتی</p>
-</footer>
+    <main>
+
+        <!-- =================================
+             دسته بندی محصولات
+        ================================== -->
+
+        <section class="catalog-section">
+
+            <div class="catalog-intro">
+
+                <h2>گروه‌های محصولات</h2>
+
+                <p>
+                    پترونیام در مسیر تأمین تجهیزات و مواد اولیه صنعتی،
+                    گروه‌های مختلفی از محصولات را پوشش می‌دهد.
+                    اطلاعات و مشخصات محصولات به‌تدریج در این بخش تکمیل خواهد شد.
+                </p>
+
+            </div>
+
+
+            <!-- =================================
+                 ابزار جست وجو و فیلتر
+            ================================== -->
+
+            <div class="catalog-tools">
+
+                <input
+                    type="search"
+                    id="catalogSearch"
+                    placeholder="نام گروه محصول را جست‌وجو کنید..."
+                    aria-label="جست‌وجوی محصولات"
+                >
+
+                <select
+                    id="catalogFilter"
+                    aria-label="انتخاب دسته‌بندی"
+                >
+
+                    <option value="all">
+                        تمام دسته‌بندی‌ها
+                    </option>
+
+                    <option value="instrumentation">
+                        تجهیزات ابزار دقیق
+                    </option>
+
+                    <option value="electrical">
+                        تجهیزات برق صنعتی
+                    </option>
+
+                    <option value="mechanical">
+                        تجهیزات مکانیکی
+                    </option>
+
+                    <option value="valves">
+                        شیرآلات و اتصالات
+                    </option>
+
+                    <option value="chemicals">
+                        مواد اولیه و شیمیایی
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- پیام تعداد نتایج -->
+
+            <p
+                id="catalogMessage"
+                class="catalog-message"
+                aria-live="polite"
+            ></p>
+
+
+            <!-- =================================
+                 کارت های دسته بندی
+            ================================== -->
+
+            <div class="catalog-grid">
+
+
+                <article
+                    class="catalog-card"
+                    data-category="instrumentation"
+                >
+
+                    <span class="catalog-number">
+                        01 / INSTRUMENTATION
+                    </span>
+
+                    <h3>
+                        تجهیزات ابزار دقیق
+                    </h3>
+
+                    <p>
+                        تجهیزات اندازه‌گیری، کنترل و پایش
+                        فرآیندهای صنعتی.
+                    </p>
+
+                    <span class="catalog-status">
+                        اطلاعات محصولات به‌زودی
+                    </span>
+
+                </article>
+
+
+                <article
+                    class="catalog-card"
+                    data-category="electrical"
+                >
+
+                    <span class="catalog-number">
+                        02 / ELECTRICAL
+                    </span>
+
+                    <h3>
+                        تجهیزات برق صنعتی
+                    </h3>
+
+                    <p>
+                        تجهیزات الکتریکی، حفاظتی و سیستم‌های
+                        توزیع برق.
+                    </p>
+
+                    <span class="catalog-status">
+                        اطلاعات محصولات به‌زودی
+                    </span>
+
+                </article>
+
+
+                <article
+                    class="catalog-card"
+                    data-category="mechanical"
+                >
+
+                    <span class="catalog-number">
+                        03 / MECHANICAL
+                    </span>
+
+                    <h3>
+                        تجهیزات مکانیکی
+                    </h3>
+
+                    <p>
+                        تجهیزات مکانیکی، دوار و قطعات مورد نیاز صنایع.
+                    </p>
+
+                    <span class="catalog-status">
+                        اطلاعات محصولات به‌زودی
+                    </span>
+
+                </article>
+
+
+                <article
+                    class="catalog-card"
+                    data-category="valves"
+                >
+
+                    <span class="catalog-number">
+                        04 / VALVES & FITTINGS
+                    </span>
+
+                    <h3>
+                        شیرآلات و اتصالات
+                    </h3>
+
+                    <p>
+                        انواع شیرآلات، اتصالات و ملزومات
+                        خطوط انتقال صنعتی.
+                    </p>
+
+                    <span class="catalog-status">
+                        اطلاعات محصولات به‌زودی
+                    </span>
+
+                </article>
+
+
+                <article
+                    class="catalog-card"
+                    data-category="chemicals"
+                >
+
+                    <span class="catalog-number">
+                        05 / CHEMICALS
+                    </span>
+
+                    <h3>
+                        مواد اولیه و محصولات شیمیایی
+                    </h3>
+
+                    <p>
+                        مواد اولیه و محصولات مورد استفاده
+                        در فرآیندهای صنعتی.
+                    </p>
+
+                    <span class="catalog-status">
+                        اطلاعات محصولات به‌زودی
+                    </span>
+
+                </article>
+
+
+            </div>
+
+
+            <!-- پیام در صورت نبود نتیجه -->
+
+            <div
+                id="catalogEmpty"
+                class="catalog-empty"
+            >
+                موردی مطابق جست‌وجوی شما پیدا نشد.
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================
+         پایین صفحه
+    ================================== -->
+
+    <footer>
+
+        <p>
+            © PETRONIAM |
+            شرکت فرآیندهای پیشرو پترونیام
+        </p>
+
+        <p>
+            تأمین تجهیزات، مواد اولیه و راهکارهای جامع صنعتی
+        </p>
+
+    </footer>
+
+
+    <!-- =================================
+         سیستم جست وجو و فیلتر کاتالوگ
+         PRODUCT SEARCH & FILTER SYSTEM
+
+         وظایف:
+         1. دریافت متن جست وجو
+         2. دریافت دسته انتخاب شده
+         3. بررسی کارت های محصولات
+         4. نمایش نتایج مرتبط
+         5. مخفی کردن نتایج نامرتبط
+    ================================== -->
+
+    <script>
+
+        // دریافت عناصر صفحه
+
+        const searchInput =
+            document.getElementById("catalogSearch");
+
+        const filterSelect =
+            document.getElementById("catalogFilter");
+
+        const cards =
+            document.querySelectorAll(".catalog-card");
+
+        const message =
+            document.getElementById("catalogMessage");
+
+        const emptyMessage =
+            document.getElementById("catalogEmpty");
+
+
+        // یکسان سازی حروف فارسی و عربی
+
+        function normalizeText(text) {
+
+            return text
+                .toLowerCase()
+                .replace(/ي/g, "ی")
+                .replace(/ك/g, "ک")
+                .replace(/ة/g, "ه")
+                .replace(/\u200c/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+
+        }
+
+
+        // اجرای جست وجو و فیلتر
+
+        function filterCatalog() {
+
+            const searchText =
+                normalizeText(searchInput.value);
+
+            const selectedCategory =
+                filterSelect.value;
+
+            let visibleCount = 0;
+
+
+            cards.forEach(function(card) {
+
+                const cardText =
+                    normalizeText(card.textContent);
+
+                const cardCategory =
+                    card.dataset.category;
+
+                const matchesSearch =
+                    cardText.includes(searchText);
+
+                const matchesCategory =
+                    selectedCategory === "all" ||
+                    cardCategory === selectedCategory;
+
+                const isVisible =
+                    matchesSearch && matchesCategory;
+
+
+                // نمایش یا مخفی کردن کارت
+
+                card.hidden = !isVisible;
+
+
+                if (isVisible) {
+                    visibleCount++;
+                }
+
+            });
+
+
+            // نمایش تعداد نتایج
+
+            message.textContent =
+                visibleCount > 0
+                    ? visibleCount +
+                      " گروه محصول نمایش داده می‌شود."
+                    : "";
+
+
+            // نمایش پیام نبود نتیجه
+
+            emptyMessage.classList.toggle(
+                "show",
+                visibleCount === 0
+            );
+
+        }
+
+
+        // اجرای جست وجو هنگام تایپ
+
+        searchInput.addEventListener(
+            "input",
+            filterCatalog
+        );
+
+
+        // اجرای فیلتر هنگام انتخاب دسته
+
+        filterSelect.addEventListener(
+            "change",
+            filterCatalog
+        );
+
+
+        // نمایش اولیه تمام دسته ها
+
+        filterCatalog();
+
+    </script>
 
 </body>
+
 </html>
