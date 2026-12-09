@@ -2147,3 +2147,76 @@ button {
     }
 }
 
+/* CONTACT BAR - FOUR ICONS */
+
+.contact-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    direction: ltr;
+    gap: 0;
+    align-items: center;
+}
+
+.contact-item {
+    direction: rtl;
+    min-width: 0;
+    min-height: 105px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    color: var(--cream);
+    text-decoration: none;
+    background: transparent;
+    border: none;
+
+    transition: var(--transition);
+}
+
+.contact-item svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.contact-item span {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.contact-item:hover {
+    color: var(--gold-light);
+    transform: translateY(-3px);
+}
+
+.contact-item:hover svg {
+    stroke: var(--gold-light);
+}
+
+@media (max-width: 600px) {
+    .contact-bar {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .contact-item {
+        min-height: 85px;
+        gap: 8px;
+    }
+
+    .contact-item svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .contact-item span {
+        font-size: 11px;
+    }
+}
+
