@@ -859,12 +859,20 @@ p {
     border-color: var(--gold-light);
 }
 
-.contact-item svg {
-    width: 18px;
-    height: 18px;
+
+.contact-item svg,
+.contact-item img {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px;
+    min-height: 18px;
     fill: currentColor;
     color: var(--gold);
+    flex-shrink: 0;
 }
+
+
+
 
 .contact-item.whatsapp svg {
     color: #25D366;
@@ -1316,10 +1324,11 @@ p {
     transition: 0.25s ease;
 }
 
-  .contact-item svg {
+.contact-item svg {
     width: 18px;
     height: 18px;
     flex-shrink: 0;
+}
 }
     }
 
@@ -1344,7 +1353,7 @@ p {
         font-size: 10px;
         line-height: 2;
     }
- }
+ 
 
- }
+ 
  
