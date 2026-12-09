@@ -969,11 +969,18 @@ p {
    16. نمایش در موبایل
 ========================================= */
 
+/* =========================================
+   MOBILE RESPONSIVE
+   تنظیمات نمایش سایت در موبایل
+========================================= */
+
 @media (max-width: 600px) {
 
     html {
         scroll-padding-top: 20px;
     }
+
+    /* هدر و لوگو */
 
     .header-inner {
         padding: 16px 12px;
@@ -999,7 +1006,7 @@ p {
         font-size: 10px;
     }
 
-    /* منوی افقی چندردیفه برای جلوگیری از خروج از صفحه */
+    /* منوی موبایل */
 
     .main-nav {
         width: 100%;
@@ -1007,7 +1014,6 @@ p {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 5px;
-
         padding: 10px 5px;
         background: rgba(23, 71, 53, 0.75);
         border: 1px solid rgba(214, 174, 72, 0.3);
@@ -1089,7 +1095,7 @@ p {
         font-size: 11px;
     }
 
-    /* فاصله و عنوان بخش‌ها */
+    /* عنوان و فاصله بخش‌ها */
 
     .section {
         padding: 58px 16px;
@@ -1141,11 +1147,11 @@ p {
         gap: 10px;
     }
 
-  .service-card {
-    border: none;
-    box-shadow: none;
-    background: transparent;
-}
+    .service-card {
+        border: none;
+        box-shadow: none;
+        background: transparent;
+    }
 
     .service-number {
         width: 30px;
@@ -1288,38 +1294,24 @@ p {
         gap: 10px;
     }
 
-  
-.contact-item {
-    min-height: 100px;
-    padding: 10px 7px;
-    gap: 8px;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-}
+    .contact-item {
+        min-height: 100px;
+        padding: 10px 7px;
+        gap: 8px;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
 
+    .contact-item svg {
+        width: 26px;
+        height: 26px;
+    }
 
-.contact-item {
-    min-height: 100px;
-    padding: 10px 7px;
-    gap: 8px;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-}
-
-
-.contact-item {
-    min-height: 100px;
-    padding: 10px 7px;
-    gap: 8px;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-}
+    .contact-item span {
+        font-size: 13px;
+    }
 
     .contact-item small {
         font-size: 9px;
