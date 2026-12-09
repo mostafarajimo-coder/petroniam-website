@@ -1343,4 +1343,113 @@ p {
         line-height: 2;
     }
 
+/* =================================
+   صنایع تحت پوشش - آیکون‌های صنعتی
+================================= */
+
+.industries-logo-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+    align-items: start;
+}
+
+.industry-logo-item {
+    min-height: 175px;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    text-align: center;
+    transition: transform 0.25s ease;
+}
+
+.industry-logo-item:hover {
+    background: transparent;
+    border: none;
+    transform: translateY(-5px);
+}
+
+.industry-icon {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold-light);
+    transition: 0.25s ease;
+}
+
+.industry-icon svg {
+    width: 43px;
+    height: 43px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.industry-logo-item:hover .industry-icon {
+    background: rgba(214, 174, 72, 0.12);
+    transform: scale(1.07);
+}
+
+.industry-logo-item h3 {
+    margin: 4px 0 0;
+    color: var(--gold-light);
+    font-size: 15px;
+}
+
+.industry-logo-item small {
+    color: var(--cream);
+    font-size: 11px;
+    direction: ltr;
+}
+
+/* نمایش در موبایل */
+
+@media (max-width: 600px) {
+
+    .industries-logo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 8px;
+    }
+
+    .industry-logo-item {
+        min-height: 145px;
+        padding: 10px 5px;
+    }
+
+    .industry-icon {
+        width: 65px;
+        height: 65px;
+    }
+
+    .industry-icon svg {
+        width: 37px;
+        height: 37px;
+    }
+
+    .industry-logo-item h3 {
+        font-size: 13px;
+    }
+
+    .industry-logo-item small {
+        font-size: 9px;
+    }
+
 }
