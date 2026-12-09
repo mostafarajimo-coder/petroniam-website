@@ -1895,4 +1895,36 @@ button {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
+   /* =========================================
+   PETRONIAM | FINAL MOBILE & ICON POLISH
+========================================= */
+
+/* رنگ آیکون‌های منوی اصلی */
+.main-nav .nav-item svg {
+    color: var(--gold);
+}
+
+.main-nav .nav-item svg * {
+    stroke: currentColor;
+}
+
+.main-nav .nav-item:hover svg {
+    color: var(--gold-light);
+}
+
+/* اصلاح چیدمان منوی موبایل */
+@media (max-width: 600px) {
+
+    .main-nav .nav-item:last-child {
+        grid-column: 2;
+    }
+
+}
+
+/* حفظ چیدمان در موبایل‌های کوچک */
+@media (max-width: 380px) {
+
+    .main-nav .nav-item:last-child {
+        grid-column: 2;
+    }
 }
