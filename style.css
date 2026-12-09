@@ -1335,6 +1335,7 @@ p {
     fill: currentColor;
     color: var(--gold);
 }
+
     .contact-item span {
         font-size: 13px;
     }
@@ -1356,7 +1357,20 @@ p {
         font-size: 10px;
         line-height: 2;
     }
-  }
-
  
+/* اصلاح اندازه تمام آیکون‌های بخش ارتباطات */
+.contact-bar svg,
+.contact-bar img,
+.contact-bar .contact-item i {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    min-height: 22px !important;
+    max-width: 22px !important;
+    max-height: 22px !important;
+    flex-shrink: 0;
+    color: var(--gold);
+}
+
+ }
  
