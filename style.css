@@ -1287,20 +1287,38 @@ p {
         gap: 10px;
     }
 
-    .contact-item {
-        min-height: 130px;
-        padding: 14px 7px;
-        gap: 8px;
-    }
+  
+.contact-item {
+    min-height: 100px;
+    padding: 10px 7px;
+    gap: 8px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
 
-    .contact-item svg {
-        width: 26px;
-        height: 26px;
-    }
 
-    .contact-item span {
-        font-size: 13px;
-    }
+.contact-item {
+    min-height: 100px;
+    padding: 10px 7px;
+    gap: 8px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+
+.contact-item {
+    min-height: 100px;
+    padding: 10px 7px;
+    gap: 8px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
 
     .contact-item small {
         font-size: 9px;
