@@ -1226,4 +1226,30 @@ p {
 .contact-item::after {
     display: none !important;
 }
+   /* حذف تمام کادرهای بخش توانمندی‌ها */
+
+.services-panel,
+.service-card {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+.service-card:hover {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* حذف کادر بخش درباره پترونیام */
+
+.about-panel {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
 }
