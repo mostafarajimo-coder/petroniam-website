@@ -2220,3 +2220,65 @@ button {
     }
 }
 
+/* CONTACT ICONS - RTL ORDER */
+
+.contact-bar {
+    direction: rtl;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.contact-item {
+    direction: rtl;
+}
+
+/* ترتیب راست به چپ:
+   سایت - مسیر - واتساپ - تماس */
+
+/* INDUSTRIES - DESKTOP ICON SIZE FIX */
+
+.industries-grid .industry-item {
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+}
+
+.industries-grid .industry-logo {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+}
+
+.industries-grid .industry-logo svg {
+    display: block;
+    width: 34px;
+    height: 34px;
+    max-width: 34px;
+    max-height: 34px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .industries-grid .industry-item {
+        grid-template-columns: 58px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .industries-grid .industry-logo {
+        width: 54px;
+        height: 54px;
+        min-width: 54px;
+    }
+
+    .industries-grid .industry-logo svg {
+        width: 29px;
+        height: 29px;
+        max-width: 29px;
+        max-height: 29px;
+    }
+}
+
