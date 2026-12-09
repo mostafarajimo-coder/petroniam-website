@@ -1,7 +1,22 @@
 
-/* =================================
-   تنظیمات عمومی سایت پترونیام
-================================= */
+/* =========================================
+   PETRONIAM | CORPORATE WEBSITE
+   Main stylesheet
+========================================= */
+
+:root {
+    --green-dark: #0C251C;
+    --green: #103B2C;
+    --green-light: #174735;
+    --green-soft: #20543F;
+    --gold: #D6AE48;
+    --gold-light: #E8C96E;
+    --cream: #F3E8C8;
+    --white: #FFFFFF;
+    --muted: #B8C8BE;
+    --border: rgba(214, 174, 72, 0.25);
+    --shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+}
 
 * {
     box-sizing: border-box;
@@ -9,14 +24,14 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
     margin: 0;
     padding: 0;
-    width: 100%;
-    background: #0C251C;
-    color: #F3E8C8;
+    background: var(--green-dark);
+    color: var(--cream);
     font-family: Tahoma, sans-serif;
     direction: rtl;
     text-align: right;
@@ -25,371 +40,876 @@ body {
 
 img {
     max-width: 100%;
-}
-
-h1, h2, h3 {
-    color: #D6AE48;
-}
-
-p {
-    font-size: 16px;
-    line-height: 2;
+    display: block;
 }
 
 a {
-    color: #D6AE48;
+    color: inherit;
     text-decoration: none;
 }
 
-/* =================================
-   سربرگ اصلی
-================================= */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
 
-.petro-hero {
-    background: #063B29;
-    padding: 25px 4%;
+p {
+    line-height: 2.1;
+    color: var(--muted);
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.site-header {
     width: 100%;
+    background: rgba(12, 37, 28, 0.97);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
 }
 
-/* لوگو */
-
-.petro-logo {
+.header-inner {
+    width: min(1200px, 92%);
+    min-height: 95px;
+    margin: auto;
     display: flex;
-    justify-content: flex-start;
     align-items: center;
-    margin-bottom: 25px;
-}
-
-.petro-logo img {
-    width: 130px;
-    height: 130px;
-    object-fit: contain;
-}
-
-/* =================================
-   منوی اصلی
-================================= */
-
-.main-nav {
-    display: flex;
     justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-
-    background: #174735;
-    border: 1px solid #D6AE48;
-    border-radius: 12px;
-
-    padding: 18px 25px;
-    margin-bottom: 40px;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
     gap: 25px;
 }
 
-.nav-links a {
-    color: #F3E8C8;
-    font-size: 16px;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.brand strong {
+    display: block;
+    color: var(--gold);
+    font-size: 23px;
+    letter-spacing: 2px;
+    direction: ltr;
+}
+
+.brand small {
+    display: block;
+    color: var(--cream);
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.main-nav a {
+    color: var(--cream);
+    font-size: 13px;
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: var(--gold);
+}
+
+.header-button {
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    color: var(--gold);
+    padding: 12px 17px;
+    font-size: 13px;
+    white-space: nowrap;
     transition: 0.3s;
 }
 
-.nav-links a:hover {
-    color: #D6AE48;
+.header-button:hover {
+    background: var(--gold);
+    color: var(--green-dark);
 }
 
-.language-switch {
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+    min-height: 610px;
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-weight: bold;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 30, 22, 0.65),
+            rgba(7, 30, 22, 0.94)
+        ),
+        url("refinery.jpg") center / cover no-repeat;
+    border-bottom: 1px solid var(--border);
 }
 
-/* =================================
-   بخش معرفی شرکت
-================================= */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(16, 59, 44, 0.15),
+            rgba(12, 37, 28, 0.72)
+        );
+}
 
-.petro-hero-content {
+.hero-inner {
+    width: min(1200px, 90%);
+    margin: auto;
+    position: relative;
+    z-index: 1;
+    padding: 100px 0 120px;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.eyebrow,
+.section-label {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    direction: ltr;
+}
+
+.hero-content h1 {
+    color: var(--white);
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.8;
+    margin: 25px 0 15px;
+    max-width: 680px;
+}
+
+.hero-description {
+    max-width: 620px;
+    font-size: 16px;
+    color: #E0E8E1;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 13px 24px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: var(--green-dark);
+}
+
+.btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.hero-side-note {
+    position: absolute;
+    left: 0;
+    bottom: 45px;
+    display: flex;
+    gap: 20px;
+    color: var(--gold);
+    font-size: 11px;
+    direction: ltr;
+}
+
+.hero-bottom {
+    position: absolute;
+    z-index: 2;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    min-height: 60px;
+    background: rgba(12, 37, 28, 0.92);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+}
+
+.hero-bottom span {
+    color: var(--cream);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   GENERAL SECTION
+========================================= */
+
+.section {
+    width: min(1200px, 90%);
+    margin: auto;
+    padding: 95px 0;
+}
+
+.section-heading {
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    color: var(--white);
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.section-heading p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.section-heading.centered {
+    text-align: center;
+}
+
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 35px;
-    direction: rtl;
-    width: 100%;
+    gap: 65px;
 }
 
-.petro-intro {
-    text-align: right;
-    padding: 20px;
-}
-
-.petro-intro h1 {
-    font-size: 30px;
-    line-height: 1.8;
-    color: #D6AE48;
-}
-
-.petro-intro h2 {
-    font-size: 23px;
-    color: #D6AE48;
-    direction: ltr;
-    text-align: left;
-}
-
-.petro-intro p {
-    font-size: 17px;
+.about-text h3 {
+    color: var(--gold);
+    font-size: 26px;
     line-height: 2;
-    color: #F3E8C8;
+    max-width: 500px;
 }
 
-.petro-intro .english-text {
-    direction: ltr;
-    text-align: left;
+.about-text p {
+    font-size: 15px;
 }
 
-/* تصویر پالایشگاه */
+.text-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+}
 
-.petro-photo {
-    width: 100%;
-    height: 420px;
+.text-link:hover {
+    color: var(--gold-light);
+}
+
+.about-image {
+    position: relative;
+    height: 380px;
+    border-radius: 8px;
     overflow: hidden;
-    border: 2px solid #D6AE48;
-    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
 }
 
-.petro-photo img {
+.about-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
 }
 
-/* =================================
-   بخش های اصلی
-================================= */
+.about-image span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 17px;
+    color: var(--gold);
+    background: rgba(12, 37, 28, 0.9);
+    font-size: 11px;
+    direction: ltr;
+}
 
-main {
+
+/* =========================================
+   SERVICES
+========================================= */
+
+.services-section {
     width: 100%;
-    padding: 35px 4%;
+    max-width: none;
+    padding-right: max(5%, calc((100% - 1200px) / 2));
+    padding-left: max(5%, calc((100% - 1200px) / 2));
+    background: #102F24;
 }
 
-main section {
-    margin-bottom: 50px;
-}
-
-main section h2 {
-    font-size: 26px;
-    margin-bottom: 20px;
-}
-
-/* =================================
-   کارت های فعالیت
-================================= */
-
-.activities-container {
+.services-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    width: 100%;
-    margin-top: 25px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
 }
 
-.activity-card {
-    min-width: 0;
-    background: #174735;
-    border: 1px solid #D6AE48;
-    border-radius: 14px;
-    padding: 20px;
-    text-align: center;
+.service-card {
+    background: var(--green-light);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 28px 22px;
+    min-height: 215px;
     transition: 0.3s;
 }
 
-.activity-card:hover {
-    transform: translateY(-5px);
-    border-color: #F3E8C8;
+.service-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: var(--shadow);
 }
 
-.activity-card img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
+.service-number {
+    color: var(--gold);
+    font-size: 12px;
+    direction: ltr;
     display: block;
-    border-radius: 9px;
+    margin-bottom: 25px;
 }
 
-.activity-card h3 {
-    font-size: 20px;
-    margin: 18px 0;
+.service-card h3 {
+    color: var(--white);
+    font-size: 17px;
 }
 
-.activity-card p {
-    font-size: 16px;
-    line-height: 2;
-    color: #F3E8C8;
+.service-card p {
+    font-size: 13px;
+    margin-bottom: 0;
 }
 
-/* =================================
-   تماس با ما
-================================= */
 
-#contact {
+/* =========================================
+   PRODUCTS
+========================================= */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background: var(--green-light);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: var(--shadow);
+}
+
+.product-image {
+    height: 220px;
+    overflow: hidden;
+    background: var(--green);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.06);
+}
+
+.product-info {
+    padding: 22px 18px;
+}
+
+.product-info span {
+    color: var(--gold);
+    font-size: 10px;
+    direction: ltr;
+    display: block;
+    margin-bottom: 13px;
+}
+
+.product-info h3 {
+    color: var(--white);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.product-info p {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   INDUSTRIES
+========================================= */
+
+.industries-section {
+    background: #102F24;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.industries-inner {
+    padding-top: 85px;
+    padding-bottom: 85px;
+}
+
+.industries-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.industry-item {
+    padding: 28px;
+    background: var(--green-light);
+    border-right: 3px solid var(--gold);
+    transition: 0.3s;
+}
+
+.industry-item:hover {
+    background: var(--green-soft);
+    transform: translateX(-4px);
+}
+
+.industry-item span {
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.industry-item h3 {
+    color: var(--white);
+    margin: 15px 0 10px;
+    font-size: 18px;
+}
+
+.industry-item small {
+    color: var(--muted);
+    font-size: 10px;
+    direction: ltr;
+    display: block;
+}
+
+
+/* =========================================
+   INQUIRY FORM
+========================================= */
+
+.inquiry-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.inquiry-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    background: var(--green-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 35px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: var(--cream);
+    font-size: 13px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    background: #0C251C;
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    padding: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #91A399;
+}
+
+.inquiry-form button {
+    justify-self: start;
+}
+
+.form-note {
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.contact-section {
     background: #174735;
-    border: 1px solid #D6AE48;
-    border-radius: 12px;
-    padding: 25px;
+    border-top: 1px solid var(--border);
 }
 
-#contact p {
-    line-height: 2;
+.contact-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
 }
 
-#contact a:hover {
-    color: #FFFFFF;
+.contact-inner h2 {
+    color: var(--white);
+    font-size: 27px;
+    margin: 15px 0;
 }
 
-/* =================================
-   پایین صفحه
-================================= */
-
-footer {
-    background: #063B29;
-    border-top: 2px solid #D6AE48;
-    padding: 15px;
-    text-align: center;
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-footer p {
+.contact-details a {
+    color: var(--cream);
     font-size: 14px;
-    margin: 0;
+    direction: rtl;
+    transition: color 0.3s;
 }
 
-/* =================================
-   نمایش در تبلت
-================================= */
+.contact-details a:hover {
+    color: var(--gold);
+}
 
-@media (max-width: 900px) {
 
-    .petro-hero-content {
-        grid-template-columns: 1fr;
-    }
+/* =========================================
+   FOOTER
+========================================= */
 
-    .petro-photo {
-        height: 350px;
+.site-footer {
+    background: #081D15;
+    border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+    width: min(1200px, 90%);
+    margin: auto;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-inner strong {
+    color: var(--gold);
+    font-size: 20px;
+    letter-spacing: 2px;
+    direction: ltr;
+    display: block;
+}
+
+.footer-inner p {
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.copyright {
+    text-align: left;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .header-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 18px 0;
     }
 
     .main-nav {
+        order: 3;
+        width: 100%;
         justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .services-grid,
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid {
+        gap: 30px;
     }
 
 }
 
-/* =================================
-   نمایش در موبایل
-================================= */
 
-@media (max-width: 600px) {
+/* =========================================
+   MOBILE
+========================================= */
 
-    .petro-hero {
-        padding: 15px;
+@media (max-width: 650px) {
+
+    html {
+        scroll-padding-top: 20px;
     }
 
-    .petro-logo {
-        justify-content: center;
-        margin-bottom: 20px;
-    }
-
-    .petro-logo img {
-        width: 100px;
-        height: 100px;
-    }
-
-    .main-nav {
-        flex-direction: column;
-        padding: 15px 10px;
-        margin-bottom: 25px;
-    }
-
-    .nav-links {
-        justify-content: center;
+    .header-inner {
+        width: 92%;
         gap: 15px;
     }
 
-    .nav-links a {
-        font-size: 14px;
+    .brand img {
+        width: 52px;
+        height: 52px;
     }
 
-    .language-switch {
-        justify-content: center;
-    }
-
-    .petro-hero-content {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .petro-intro {
-        padding: 10px 5px;
-    }
-
-    .petro-intro h1 {
-        font-size: 23px;
-        text-align: center;
-    }
-
-    .petro-intro h2 {
+    .brand strong {
         font-size: 19px;
-        text-align: center;
     }
 
-    .petro-intro p {
-        font-size: 15px;
+    .main-nav {
+        gap: 15px;
     }
 
-    .petro-intro .english-text {
-        text-align: center;
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .header-button {
+        font-size: 12px;
+        padding: 10px 13px;
+    }
+
+    .hero-section {
+        min-height: 590px;
+        background-position: center;
+    }
+
+    .hero-inner {
+        width: 90%;
+        padding: 75px 0 115px;
+    }
+
+    .hero-content h1 {
+        font-size: 29px;
+        line-height: 1.9;
+    }
+
+    .hero-description {
         font-size: 14px;
     }
 
-    .petro-photo {
-        height: 230px;
-        border-radius: 10px;
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    main {
-        padding: 25px 15px;
+    .hero-bottom {
+        gap: 15px;
+        padding: 12px;
+        flex-wrap: wrap;
     }
 
-    main section h2 {
+    .hero-bottom span {
+        font-size: 11px;
+    }
+
+    .hero-side-note {
+        bottom: 75px;
+        font-size: 9px;
+    }
+
+    .section {
+        width: 90%;
+        padding: 65px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .about-text h3 {
         font-size: 22px;
     }
 
-    .activities-container {
+    .about-image {
+        height: 260px;
+    }
+
+    .services-section {
+        padding-right: 5%;
+        padding-left: 5%;
+    }
+
+    .services-grid,
+    .products-grid {
         grid-template-columns: 1fr;
-        gap: 18px;
     }
 
-    .activity-card {
-        padding: 15px;
+    .service-card {
+        min-height: auto;
     }
 
-    .activity-card img {
-        height: 190px;
+    .product-image {
+        height: 220px;
     }
 
-    .activity-card h3 {
-        font-size: 18px;
+    .industries-grid {
+        grid-template-columns: 1fr 1fr;
     }
 
-    .activity-card p {
-        font-size: 14px;
+    .industry-item {
+        padding: 18px 14px;
     }
 
-    #contact {
-        padding: 18px;
+    .industry-item h3 {
+        font-size: 15px;
+    }
+
+    .inquiry-form {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .contact-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 25px 0;
+    }
+
+    .copyright {
+        text-align: right;
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 
 }
