@@ -845,9 +845,10 @@ p {
 
     padding: 20px 12px;
 
-    background: var(--green-main);
-    border: 1px solid var(--border);
-    border-radius: 9px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
 
     text-align: center;
     transition: 0.25s ease;
