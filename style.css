@@ -1840,4 +1840,45 @@ a {
     }
 }
 
+/* اصلاح رنگ و اندازه آیکون‌های منو */
+
+.main-nav .nav-item svg {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px;
+
+    display: block;
+    fill: none !important;
+    stroke: #D6AE48 !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* رنگ آیکون هنگام رفتن ماوس روی منو */
+
+.main-nav .nav-item:hover svg {
+    stroke: #E8C66D !important;
+}
+
+/* رنگ متن منو */
+
+.main-nav .nav-item {
+    color: #F3E8C8;
+}
+
+.main-nav .nav-item:hover {
+    color: #E8C66D;
+}
+
+/* اندازه مناسب در موبایل */
+
+@media (max-width: 600px) {
+    .main-nav .nav-item svg {
+        width: 22px !important;
+        height: 22px !important;
+        min-width: 22px;
+    }
+}
+
 }
