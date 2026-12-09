@@ -1,0 +1,395 @@
+
+/* =================================
+   تنظیمات عمومی سایت پترونیام
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background: #0C251C;
+    color: #F3E8C8;
+    font-family: Tahoma, sans-serif;
+    direction: rtl;
+    text-align: right;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+h1, h2, h3 {
+    color: #D6AE48;
+}
+
+p {
+    font-size: 16px;
+    line-height: 2;
+}
+
+a {
+    color: #D6AE48;
+    text-decoration: none;
+}
+
+/* =================================
+   سربرگ اصلی
+================================= */
+
+.petro-hero {
+    background: #063B29;
+    padding: 25px 4%;
+    width: 100%;
+}
+
+/* لوگو */
+
+.petro-logo {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.petro-logo img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+}
+
+/* =================================
+   منوی اصلی
+================================= */
+
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    background: #174735;
+    border: 1px solid #D6AE48;
+    border-radius: 12px;
+
+    padding: 18px 25px;
+    margin-bottom: 40px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #F3E8C8;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #D6AE48;
+}
+
+.language-switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+/* =================================
+   بخش معرفی شرکت
+================================= */
+
+.petro-hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+    direction: rtl;
+    width: 100%;
+}
+
+.petro-intro {
+    text-align: right;
+    padding: 20px;
+}
+
+.petro-intro h1 {
+    font-size: 30px;
+    line-height: 1.8;
+    color: #D6AE48;
+}
+
+.petro-intro h2 {
+    font-size: 23px;
+    color: #D6AE48;
+    direction: ltr;
+    text-align: left;
+}
+
+.petro-intro p {
+    font-size: 17px;
+    line-height: 2;
+    color: #F3E8C8;
+}
+
+.petro-intro .english-text {
+    direction: ltr;
+    text-align: left;
+}
+
+/* تصویر پالایشگاه */
+
+.petro-photo {
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    border: 2px solid #D6AE48;
+    border-radius: 12px;
+}
+
+.petro-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* =================================
+   بخش های اصلی
+================================= */
+
+main {
+    width: 100%;
+    padding: 35px 4%;
+}
+
+main section {
+    margin-bottom: 50px;
+}
+
+main section h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+/* =================================
+   کارت های فعالیت
+================================= */
+
+.activities-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.activity-card {
+    min-width: 0;
+    background: #174735;
+    border: 1px solid #D6AE48;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.activity-card:hover {
+    transform: translateY(-5px);
+    border-color: #F3E8C8;
+}
+
+.activity-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    border-radius: 9px;
+}
+
+.activity-card h3 {
+    font-size: 20px;
+    margin: 18px 0;
+}
+
+.activity-card p {
+    font-size: 16px;
+    line-height: 2;
+    color: #F3E8C8;
+}
+
+/* =================================
+   تماس با ما
+================================= */
+
+#contact {
+    background: #174735;
+    border: 1px solid #D6AE48;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+#contact p {
+    line-height: 2;
+}
+
+#contact a:hover {
+    color: #FFFFFF;
+}
+
+/* =================================
+   پایین صفحه
+================================= */
+
+footer {
+    background: #063B29;
+    border-top: 2px solid #D6AE48;
+    padding: 15px;
+    text-align: center;
+}
+
+footer p {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* =================================
+   نمایش در تبلت
+================================= */
+
+@media (max-width: 900px) {
+
+    .petro-hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .petro-photo {
+        height: 350px;
+    }
+
+    .main-nav {
+        justify-content: center;
+    }
+
+}
+
+/* =================================
+   نمایش در موبایل
+================================= */
+
+@media (max-width: 600px) {
+
+    .petro-hero {
+        padding: 15px;
+    }
+
+    .petro-logo {
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .petro-logo img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .main-nav {
+        flex-direction: column;
+        padding: 15px 10px;
+        margin-bottom: 25px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .language-switch {
+        justify-content: center;
+    }
+
+    .petro-hero-content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .petro-intro {
+        padding: 10px 5px;
+    }
+
+    .petro-intro h1 {
+        font-size: 23px;
+        text-align: center;
+    }
+
+    .petro-intro h2 {
+        font-size: 19px;
+        text-align: center;
+    }
+
+    .petro-intro p {
+        font-size: 15px;
+    }
+
+    .petro-intro .english-text {
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .petro-photo {
+        height: 230px;
+        border-radius: 10px;
+    }
+
+    main {
+        padding: 25px 15px;
+    }
+
+    main section h2 {
+        font-size: 22px;
+    }
+
+    .activities-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .activity-card {
+        padding: 15px;
+    }
+
+    .activity-card img {
+        height: 190px;
+    }
+
+    .activity-card h3 {
+        font-size: 18px;
+    }
+
+    .activity-card p {
+        font-size: 14px;
+    }
+
+    #contact {
+        padding: 18px;
+    }
+
+}
