@@ -2282,3 +2282,107 @@ button {
     }
 }
 
+/* MOBILE HEADER - BRAND RIGHT */
+
+@media screen and (max-width: 600px) {
+
+    .header-inner {
+        direction: rtl;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "brand button"
+            "nav nav";
+        align-items: center;
+    }
+
+    .brand {
+        grid-area: brand;
+        justify-self: start;
+        margin-right: 0;
+        margin-left: 0;
+        direction: ltr;
+    }
+
+    .brand img {
+        grid-column: 1;
+        grid-row: 1 / 3;
+    }
+
+    .header-button {
+        grid-area: button;
+        justify-self: end;
+    }
+
+    .main-nav {
+        grid-area: nav;
+    }
+}
+
+/* INDUSTRIES - DESKTOP ALIGNMENT */
+
+.industries-inner {
+    width: calc(100% - 40px);
+    max-width: 1080px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.industries-section .section-heading {
+    width: 100%;
+    text-align: right;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.industries-section .section-heading h2,
+.industries-section .section-heading p {
+    text-align: right;
+}
+
+.industries-grid {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* INDUSTRY LOGO ON THE RIGHT */
+
+.industry-heading {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    direction: rtl;
+    align-items: center;
+    gap: 14px;
+}
+
+.industry-logo {
+    grid-column: 1;
+    justify-self: start;
+    margin: 0;
+}
+
+.industry-heading > div:not(.industry-logo) {
+    grid-column: 2;
+    text-align: right;
+}
+
+/* MOBILE ALIGNMENT */
+
+@media screen and (max-width: 600px) {
+
+    .industries-inner {
+        width: calc(100% - 28px);
+    }
+
+    .industry-heading {
+        grid-template-columns: 54px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .industry-logo {
+        justify-self: start;
+    }
+}
+
