@@ -1272,34 +1272,43 @@ p {
    16. نمایش در موبایل
 ========================================= */
 
+/* =========================================
+   16. طراحی بهینه و حرفه‌ای نسخه موبایل
+========================================= */
+
 @media (max-width: 600px) {
 
     html {
-        scroll-padding-top: 20px;
+        scroll-padding-top: 15px;
     }
 
+    body {
+        font-size: 14px;
+    }
+
+    /* سربرگ */
+
     .header-inner {
-        padding: 16px 12px;
-        gap: 13px;
+        padding: 18px 14px;
+        gap: 14px;
     }
 
     .brand {
         flex-basis: 100%;
-        gap: 4px;
+        gap: 5px;
     }
 
     .brand img {
-        width: 52px;
-        height: 52px;
+        width: 58px;
+        height: 58px;
     }
 
     .brand-english {
-        font-size: 15px;
-        letter-spacing: 2px;
+        font-size: 16px;
     }
 
     .brand-persian {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     /* منوی موبایل */
@@ -1308,45 +1317,39 @@ p {
         width: 100%;
         flex: 0 0 100%;
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 5px;
-
-        padding: 10px 5px;
-        background: rgba(23, 71, 53, 0.75);
-        border: 1px solid rgba(214, 174, 72, 0.3);
-        border-radius: 8px;
+        padding: 10px;
+        background: rgba(23, 71, 53, 0.65);
+        border: 1px solid rgba(214, 174, 72, 0.25);
+        border-radius: 10px;
     }
 
     .main-nav a {
-        min-width: 0;
-        padding: 9px 2px;
-        font-size: 11px;
+        padding: 10px 5px;
+        font-size: 12px;
         text-align: center;
         white-space: normal;
-        line-height: 1.8;
     }
 
     .header-button {
         width: 100%;
-        min-height: 43px;
-        order: 3;
+        min-height: 46px;
         font-size: 13px;
     }
 
-
-    /* تصویر اصلی */
+    /* تصویر و معرفی اصلی */
 
     .hero-section {
-        min-height: 540px;
+        min-height: 590px;
     }
 
     .hero-overlay {
-        background: rgba(6, 25, 18, 0.78);
+        background: rgba(6, 25, 18, 0.80);
     }
 
     .hero-inner {
-        padding: 65px 20px 100px;
-        align-items: flex-start;
+        padding: 65px 22px 110px;
     }
 
     .hero-content {
@@ -1354,203 +1357,157 @@ p {
     }
 
     .eyebrow {
-        font-size: 9px;
-        letter-spacing: 1px;
+        font-size: 10px;
         line-height: 2;
-        margin-bottom: 18px;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
     }
 
     .hero-content h1 {
-        font-size: 25px;
-        line-height: 2;
-        margin-bottom: 15px;
+        font-size: 27px;
+        line-height: 1.9;
+        margin-bottom: 18px;
     }
 
     .hero-description {
-        font-size: 13px;
+        font-size: 14px;
         line-height: 2.2;
-        margin-bottom: 23px;
+        margin-bottom: 25px;
     }
 
     .hero-actions {
         flex-direction: column;
         align-items: stretch;
-        gap: 10px;
     }
 
     .hero-actions .btn {
         width: 100%;
-        font-size: 12px;
     }
 
     .hero-bottom {
-        min-height: 50px;
-        padding: 12px 8px;
-        gap: 10px 18px;
+        gap: 12px 20px;
+        padding: 14px 8px;
     }
 
     .hero-bottom span {
         font-size: 11px;
     }
 
-
-    /* فاصله و عنوان بخش‌ها */
+    /* تنظیم عمومی بخش‌ها */
 
     .section {
-        padding: 58px 16px;
+        padding: 55px 17px;
     }
 
     .section-heading {
-        margin-bottom: 23px;
+        margin-bottom: 25px;
     }
 
     .section-heading h2 {
-        font-size: 22px;
+        font-size: 23px;
+        line-height: 1.8;
     }
 
     .section-heading p {
         font-size: 13px;
+        line-height: 2.1;
     }
 
     .section-label {
-        font-size: 9px;
+        font-size: 10px;
     }
-
 
     /* درباره پترونیام */
 
     .about-section {
-        padding-top: 65px;
-        padding-bottom: 65px;
+        padding-top: 60px;
+        padding-bottom: 60px;
     }
 
-    .about-layout {
-        grid-template-columns: 1fr;
-        gap: 35px;
+    .about-panel {
+        padding: 26px 20px;
+        border-radius: 12px;
     }
 
-    .about-content > h2 {
-        font-size: 26px;
-    }
-
-    .about-content h3 {
+    .about-panel h3 {
         font-size: 19px;
         line-height: 2;
+        margin-bottom: 18px;
     }
 
-    .about-content > p {
+    .about-panel p {
+        font-size: 14px;
+        line-height: 2.3;
+        text-align: justify;
+        margin-bottom: 16px;
+    }
+
+    .text-link {
         font-size: 13px;
     }
-
-    .about-features {
-        gap: 10px;
-        margin: 22px 0;
-    }
-
-    .about-feature {
-        padding: 10px 12px;
-    }
-
-    .about-feature strong {
-        font-size: 12px;
-    }
-
-    .about-feature small {
-        font-size: 10px;
-    }
-
-    .about-visual {
-        padding: 0 0 18px 18px;
-    }
-
-    .about-image-frame {
-        height: 300px;
-        border-radius: 9px;
-    }
-
-    .about-image-caption {
-        right: 16px;
-        left: 16px;
-        bottom: 17px;
-    }
-
-    .about-image-caption strong {
-        font-size: 15px;
-    }
-
-    .about-image-caption span {
-        font-size: 9px;
-    }
-
-    .about-side-label {
-        top: 18px;
-        left: -7px;
-        padding: 8px 12px;
-        font-size: 9px;
-    }
-
 
     /* خدمات */
 
     .services-panel {
-        padding: 13px;
+        padding: 12px;
     }
 
     .services-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 
     .service-card {
-        min-height: 205px;
-        padding: 17px 12px;
+        min-height: auto;
+        padding: 20px 17px;
     }
 
     .service-number {
-        width: 30px;
-        height: 30px;
-        font-size: 10px;
+        width: 34px;
+        height: 34px;
         margin-bottom: 12px;
     }
 
     .service-card h3 {
-        font-size: 13px;
+        font-size: 15px;
     }
 
     .service-card p {
-        font-size: 11px;
-        line-height: 2;
+        font-size: 13px;
+        line-height: 2.2;
     }
 
-
-    /* محصولات */
+    /* محصولات و تصاویر */
 
     .products-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 11px;
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .product-card {
+        border-radius: 12px;
     }
 
     .product-image {
-        height: 125px;
+        height: 190px;
     }
 
     .product-info {
-        padding: 13px 11px 16px;
+        padding: 18px 17px 21px;
     }
 
     .product-info > span {
-        font-size: 8px;
-        letter-spacing: 0;
+        font-size: 10px;
     }
 
     .product-info h3 {
-        font-size: 13px;
-        line-height: 1.8;
+        font-size: 16px;
+        line-height: 1.9;
     }
 
     .product-info p {
-        font-size: 10px;
-        line-height: 1.9;
+        font-size: 13px;
+        line-height: 2.2;
     }
 
     .catalog-link {
@@ -1561,11 +1518,10 @@ p {
         width: 100%;
     }
 
-
     /* صنایع تحت پوشش */
 
     .industries-inner {
-        padding: 58px 16px;
+        padding: 55px 16px;
     }
 
     .industries-panel {
@@ -1574,57 +1530,41 @@ p {
 
     .industries-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 11px;
     }
 
     .industry-item {
-        min-height: 175px;
-        padding: 17px 8px;
+        min-height: 135px;
+        padding: 15px 8px;
+        border-radius: 10px;
     }
 
-    .industry-logo {
-        width: 62px;
-        height: 62px;
-        margin-bottom: 13px;
-        border-radius: 14px;
-    }
-
-    .industry-logo::before {
-        width: 40px;
-        height: 40px;
-    }
-
-    .industry-logo::after {
-        width: 48px;
-    }
-
-    .industry-logo span {
-        font-size: 12px;
+    .industry-item > span {
+        font-size: 11px;
     }
 
     .industry-item h3 {
         font-size: 14px;
+        line-height: 1.9;
     }
 
     .industry-item small {
-        font-size: 8px;
-        letter-spacing: 0.6px;
+        font-size: 9px;
     }
-
 
     /* فرم استعلام */
 
     .inquiry-section {
-        padding: 58px 14px;
+        padding: 55px 14px;
     }
 
     .inquiry-panel {
-        padding: 23px 15px;
+        padding: 25px 17px;
     }
 
     .inquiry-form {
         grid-template-columns: 1fr;
-        gap: 15px;
+        gap: 17px;
     }
 
     .form-group,
@@ -1633,14 +1573,18 @@ p {
     }
 
     .form-group label {
-        font-size: 12px;
+        font-size: 13px;
     }
 
     .form-group input,
     .form-group select,
     .form-group textarea {
-        font-size: 12px;
-        padding: 13px;
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    .form-group textarea {
+        min-height: 140px;
     }
 
     .form-submit .btn {
@@ -1648,39 +1592,39 @@ p {
     }
 
     .form-note {
-        font-size: 10px;
-        line-height: 2;
+        font-size: 11px;
+        line-height: 2.2;
     }
 
-
-    /* نوار ارتباطی */
+    /* راه‌های ارتباطی */
 
     .contact-section {
-        padding: 50px 15px;
+        padding: 50px 16px;
     }
 
     .contact-heading h2 {
-        font-size: 22px;
+        font-size: 23px;
     }
 
     .contact-heading p {
-        font-size: 12px;
+        font-size: 13px;
+        line-height: 2.2;
     }
 
     .contact-bar {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 11px;
     }
 
     .contact-item {
-        min-height: 130px;
-        padding: 14px 7px;
-        gap: 8px;
+        min-height: 135px;
+        padding: 15px 8px;
+        gap: 10px;
     }
 
     .contact-item svg {
-        width: 26px;
-        height: 26px;
+        width: 27px;
+        height: 27px;
     }
 
     .contact-item span {
@@ -1688,9 +1632,8 @@ p {
     }
 
     .contact-item small {
-        font-size: 9px;
+        font-size: 10px;
     }
-
 
     /* فوتر */
 
@@ -1698,15 +1641,21 @@ p {
         flex-direction: column;
         align-items: center;
         text-align: center;
+        gap: 12px;
+    }
+
+    .footer-brand strong {
+        font-size: 17px;
     }
 
     .footer-brand p,
     .copyright {
-        font-size: 10px;
-        line-height: 2;
+        font-size: 11px;
+        line-height: 2.2;
     }
 
 }
+
 
 
 /* =========================================
