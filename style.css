@@ -2029,3 +2029,120 @@ button {
 .main-nav .nav-item:hover svg {
     color: var(--gold-light);
 }
+
+/* ===================== MOBILE HEADER FIX ===================== */
+
+@media (max-width: 600px) {
+
+    .header-inner {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "brand button"
+            "nav nav";
+
+        gap: 12px;
+        padding: 12px 14px 10px;
+    }
+
+    /* لوگو و نام شرکت */
+
+    .brand {
+        min-width: 0;
+        grid-template-columns: 48px auto;
+        column-gap: 7px;
+    }
+
+    .brand img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .brand-english {
+        font-size: 15px;
+        letter-spacing: 1.5px;
+    }
+
+    .brand-persian {
+        font-size: 9px;
+    }
+
+    /* دکمه استعلام */
+
+    .header-button {
+        min-height: 42px;
+        padding: 0 12px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    /* منوی افقی موبایل */
+
+    .main-nav {
+        grid-area: nav;
+
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        justify-content: flex-start;
+        align-items: center;
+
+        gap: 5px;
+        padding: 8px 0;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        direction: rtl;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .main-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .main-nav .nav-item {
+        flex: 0 0 auto;
+        min-width: 68px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        gap: 4px;
+        padding: 7px 9px;
+
+        color: var(--cream);
+        background: transparent;
+
+        border: none;
+        border-bottom: 2px solid transparent;
+        border-radius: 0;
+        box-shadow: none;
+
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .main-nav .nav-item svg {
+        width: 21px;
+        height: 21px;
+        min-width: 21px;
+    }
+
+    .main-nav .nav-item:hover {
+        color: var(--gold-light);
+        background: transparent;
+        border-bottom-color: var(--gold);
+        transform: none;
+    }
+}
