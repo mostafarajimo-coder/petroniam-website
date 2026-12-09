@@ -642,7 +642,7 @@ p {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-
+}
 .industry-item {
     min-height: 150px;
     padding: 22px;
@@ -1325,8 +1325,8 @@ p {
 }
 
 .contact-item svg {
-    width: 18px;
-    height: 18px;
+    width: 18px !important;
+    height: 18px !important;
     flex-shrink: 0;
 }
 }
