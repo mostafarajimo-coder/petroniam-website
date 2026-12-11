@@ -665,4 +665,41 @@ button { font: inherit; }
         display: none;
     }
 }
+/* اصلاح جایگاه منوی موبایل در سربرگ */
 
+@media (max-width: 768px) {
+
+    .header-inner {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .brand {
+        order: 1;
+        flex: 1;
+    }
+
+    .mobile-menu-toggle {
+        order: 2;
+        flex: 0 0 auto;
+    }
+
+    .header-button {
+        order: 3;
+        flex: 0 0 auto;
+    }
+
+    .main-nav {
+        order: 4;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+    }
+}
