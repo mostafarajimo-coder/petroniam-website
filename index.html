@@ -15,53 +15,101 @@
     <meta name="robots" content="index, follow">
 
     <link rel="icon" type="image/png" href="./logo.png">
-    <link rel="stylesheet" href="./style.css?v=14">
+    <link rel="stylesheet" href="./style.css?v=16">
 
 </head>
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
     /* =================================
-       MEGA MENU | منوی محصولات
+       1. MEGA MENU | منوی اصلی محصولات
     ================================= */
 
-  const dropdown = document.querySelector(".nav-dropdown");
-const trigger = document.querySelector(".products-trigger");
+    const dropdown = document.querySelector(".nav-dropdown");
+    const trigger = document.querySelector(".products-trigger");
 
-if (dropdown && trigger) {
+    if (dropdown && trigger) {
 
-    trigger.addEventListener("click", function (event) {
-        event.stopPropagation();
+        trigger.addEventListener("click", function (event) {
+            event.stopPropagation();
 
-        const isOpen = dropdown.classList.toggle("is-open");
+            const isOpen = dropdown.classList.toggle("is-open");
 
-        trigger.setAttribute("aria-expanded", isOpen);
-    });
+            trigger.setAttribute("aria-expanded", isOpen);
+        });
 
-    document.addEventListener("click", function (event) {
+        document.addEventListener("click", function (event) {
+            if (!dropdown.contains(event.target)) {
+                dropdown.classList.remove("is-open");
+                trigger.setAttribute("aria-expanded", "false");
+            }
+        });
 
-        if (!dropdown.contains(event.target)) {
-            dropdown.classList.remove("is-open");
-            trigger.setAttribute("aria-expanded", "false");
-        }
-
-    });
-
-    document.addEventListener("keydown", function (event) {
-
-        if (event.key === "Escape") {
-            dropdown.classList.remove("is-open");
-            trigger.setAttribute("aria-expanded", "false");
-            trigger.focus();
-        }
-
-    });
-
-}
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                dropdown.classList.remove("is-open");
+                trigger.setAttribute("aria-expanded", "false");
+                trigger.focus();
+            }
+        });
+    }
 
 
     /* =================================
-       HERO SLIDER | اسلایدر تصاویر
+       2. MOBILE ACCORDION | زیرمجموعه‌ها
+    ================================= */
+
+    const categoryButtons = document.querySelectorAll(
+        ".mega-category-trigger"
+    );
+
+    categoryButtons.forEach(function (button) {
+
+        button.addEventListener("click", function (event) {
+
+            event.stopPropagation();
+
+            if (window.innerWidth > 700) return;
+
+            const currentColumn = button.closest(".mega-column");
+
+            if (!currentColumn) return;
+
+            const isExpanded =
+                currentColumn.classList.contains("is-expanded");
+
+            // بستن تمام حوزه‌ها
+            document.querySelectorAll(".mega-column").forEach(function (column) {
+
+                column.classList.remove("is-expanded");
+
+                const otherButton = column.querySelector(
+                    ".mega-category-trigger"
+                );
+
+                if (otherButton) {
+                    otherButton.setAttribute("aria-expanded", "false");
+                }
+
+            });
+
+            // باز کردن حوزه انتخاب‌شده
+            if (!isExpanded) {
+
+                currentColumn.classList.add("is-expanded");
+
+                button.setAttribute("aria-expanded", "true");
+
+            }
+
+        });
+
+    });
+
+
+    /* =================================
+       3. HERO SLIDER | اسلایدر تصاویر
     ================================= */
 
     const slides = document.querySelectorAll(".hero-slide");
@@ -98,35 +146,33 @@ if (dropdown && trigger) {
     }
 
     function startSlider() {
+
         clearInterval(sliderTimer);
 
         sliderTimer = setInterval(function () {
             showSlide(currentSlide + 1);
         }, 5500);
-    }
 
-    function resetSlider() {
-        startSlider();
     }
 
     if (nextButton) {
         nextButton.addEventListener("click", function () {
             showSlide(currentSlide + 1);
-            resetSlider();
+            startSlider();
         });
     }
 
     if (prevButton) {
         prevButton.addEventListener("click", function () {
             showSlide(currentSlide - 1);
-            resetSlider();
+            startSlider();
         });
     }
 
     dots.forEach(function (dot, index) {
         dot.addEventListener("click", function () {
             showSlide(index);
-            resetSlider();
+            startSlider();
         });
     });
 
@@ -135,7 +181,6 @@ if (dropdown && trigger) {
 
 });
 </script>
-<body>
 
 <!-- =================================
      HEADER | سربرگ و منوی اصلی
@@ -202,85 +247,109 @@ if (dropdown && trigger) {
 
                 </button>
 
+<div class="mega-menu" id="products-mega-menu">
 
-                <div class="mega-menu" id="products-mega-menu">
+    <div class="mega-column">
+        <button class="mega-category-trigger" type="button" aria-expanded="false">
+            <span>ابزار دقیق و کنترل</span>
+            <span class="mega-arrow">›</span>
+        </button>
+        <div class="mega-submenu">
+            <a href="./products.html?category=instrumentation">ترانسمیتر فشار</a>
+            <a href="./products.html?category=instrumentation">ترانسمیتر دما</a>
+            <a href="./products.html?category=instrumentation">ترانسمیتر سطح</a>
+            <a href="./products.html?category=instrumentation">فلومتر</a>
+            <a href="./products.html?category=instrumentation">گیج فشار</a>
+            <a href="./products.html?category=instrumentation">کنترل ولو</a>
+            <a href="./products.html?category=instrumentation">آنالایزر صنعتی</a>
+        </div>
+    </div>
 
-                    <div class="mega-column">
-                        <h3>ابزار دقیق و کنترل</h3>
-                        <a href="./products.html?category=instrumentation">ترانسمیتر فشار</a>
-                        <a href="./products.html?category=instrumentation">ترانسمیتر دما</a>
-                        <a href="./products.html?category=instrumentation">ترانسمیتر سطح</a>
-                        <a href="./products.html?category=instrumentation">فلومتر</a>
-                        <a href="./products.html?category=instrumentation">گیج فشار</a>
-                        <a href="./products.html?category=instrumentation">کنترل ولو</a>
-                        <a href="./products.html?category=instrumentation">آنالایزر صنعتی</a>
-                    </div>
+    <div class="mega-column">
+        <button class="mega-category-trigger" type="button" aria-expanded="false">
+            <span>برق صنعتی</span>
+            <span class="mega-arrow">›</span>
+        </button>
+        <div class="mega-submenu">
+            <a href="./products.html?category=electrical">تابلو برق</a>
+            <a href="./products.html?category=electrical">کلیدهای صنعتی</a>
+            <a href="./products.html?category=electrical">تجهیزات حفاظتی</a>
+            <a href="./products.html?category=electrical">کابل صنعتی</a>
+            <a href="./products.html?category=electrical">UPS صنعتی</a>
+            <a href="./products.html?category=electrical">PLC</a>
+            <a href="./products.html?category=electrical">تابلو MCC</a>
+        </div>
+    </div>
+
+    <div class="mega-column">
+        <button class="mega-category-trigger" type="button" aria-expanded="false">
+            <span>پمپ و تجهیزات دوار</span>
+            <span class="mega-arrow">›</span>
+        </button>
+        <div class="mega-submenu">
+            <a href="./products.html?category=rotating">پمپ سانتریفیوژ</a>
+            <a href="./products.html?category=rotating">پمپ API</a>
+            <a href="./products.html?category=rotating">پمپ دوزینگ</a>
+            <a href="./products.html?category=rotating">کمپرسور صنعتی</a>
+            <a href="./products.html?category=rotating">تجهیزات دوار</a>
+            <a href="./products.html?category=rotating">قطعات یدکی</a>
+        </div>
+    </div>
+
+    <div class="mega-column">
+        <button class="mega-category-trigger" type="button" aria-expanded="false">
+            <span>شیرآلات و پایپینگ</span>
+            <span class="mega-arrow">›</span>
+        </button>
+        <div class="mega-submenu">
+            <a href="./products.html?category=piping">شیر توپی</a>
+            <a href="./products.html?category=piping">شیر پروانه‌ای</a>
+            <a href="./products.html?category=piping">شیر دروازه‌ای</a>
+            <a href="./products.html?category=piping">شیر یک‌طرفه</a>
+            <a href="./products.html?category=piping">لوله صنعتی</a>
+            <a href="./products.html?category=piping">فلنج و اتصالات</a>
+            <a href="./products.html?category=piping">گسکت</a>
+        </div>
+    </div>
+
+    <div class="mega-column">
+        <button class="mega-category-trigger" type="button" aria-expanded="false">
+            <span>مواد اولیه و آلیاژها</span>
+            <span class="mega-arrow">›</span>
+        </button>
+        <div class="mega-submenu">
+            <a href="./products.html?category=materials">استنلس استیل</a>
+            <a href="./products.html?category=materials">فولاد آلیاژی</a>
+            <a href="./products.html?category=materials">تیتانیوم</a>
+            <a href="./products.html?category=materials">آلیاژهای نیکل</a>
+            <a href="./products.html?category=materials">داپلکس و سوپرداپلکس</a>
+            <a href="./products.html?category=materials">ورق و مقاطع صنعتی</a>
+        </div>
+    </div>
+
+    <div class="mega-column">
+        <button class="mega-category-trigger" type="button" aria-expanded="false">
+            <span>تجهیزات مکانیکی</span>
+            <span class="mega-arrow">›</span>
+        </button>
+        <div class="mega-submenu">
+            <a href="./products.html?category=mechanical">مبدل حرارتی</a>
+            <a href="./products.html?category=mechanical">مخازن صنعتی</a>
+            <a href="./products.html?category=mechanical">فیلتر صنعتی</a>
+            <a href="./products.html?category=mechanical">تجهیزات فرایندی</a>
+            <a href="./products.html?category=mechanical">قطعات و ملزومات</a>
+        </div>
+    </div>
+
+    <a href="./products.html" class="mega-footer">
+        مشاهده تمام محصولات و تجهیزات
+        <span>←</span>
+    </a>
+
+</div>
 
 
-                    <div class="mega-column">
-                        <h3>برق صنعتی</h3>
-                        <a href="./products.html?category=electrical">تابلو برق</a>
-                        <a href="./products.html?category=electrical">کلیدهای صنعتی</a>
-                        <a href="./products.html?category=electrical">تجهیزات حفاظتی</a>
-                        <a href="./products.html?category=electrical">کابل صنعتی</a>
-                        <a href="./products.html?category=electrical">UPS صنعتی</a>
-                        <a href="./products.html?category=electrical">PLC</a>
-                        <a href="./products.html?category=electrical">تابلو MCC</a>
-                    </div>
-
-
-                    <div class="mega-column">
-                        <h3>پمپ و تجهیزات دوار</h3>
-                        <a href="./products.html?category=rotating">پمپ سانتریفیوژ</a>
-                        <a href="./products.html?category=rotating">پمپ API</a>
-                        <a href="./products.html?category=rotating">پمپ دوزینگ</a>
-                        <a href="./products.html?category=rotating">کمپرسور صنعتی</a>
-                        <a href="./products.html?category=rotating">تجهیزات دوار</a>
-                        <a href="./products.html?category=rotating">قطعات یدکی</a>
-                    </div>
-
-
-                    <div class="mega-column">
-                        <h3>شیرآلات و پایپینگ</h3>
-                        <a href="./products.html?category=piping">شیر توپی</a>
-                        <a href="./products.html?category=piping">شیر پروانه‌ای</a>
-                        <a href="./products.html?category=piping">شیر دروازه‌ای</a>
-                        <a href="./products.html?category=piping">شیر یک‌طرفه</a>
-                        <a href="./products.html?category=piping">لوله صنعتی</a>
-                        <a href="./products.html?category=piping">فلنج و اتصالات</a>
-                        <a href="./products.html?category=piping">گسکت</a>
-                    </div>
-
-
-                    <div class="mega-column">
-                        <h3>مواد اولیه و آلیاژها</h3>
-                        <a href="./products.html?category=materials">استنلس استیل</a>
-                        <a href="./products.html?category=materials">فولاد آلیاژی</a>
-                        <a href="./products.html?category=materials">تیتانیوم</a>
-                        <a href="./products.html?category=materials">آلیاژهای نیکل</a>
-                        <a href="./products.html?category=materials">داپلکس و سوپرداپلکس</a>
-                        <a href="./products.html?category=materials">ورق و مقاطع صنعتی</a>
-                    </div>
-
-
-                    <div class="mega-column">
-                        <h3>تجهیزات مکانیکی</h3>
-                        <a href="./products.html?category=mechanical">مبدل حرارتی</a>
-                        <a href="./products.html?category=mechanical">مخازن صنعتی</a>
-                        <a href="./products.html?category=mechanical">فیلتر صنعتی</a>
-                        <a href="./products.html?category=mechanical">تجهیزات فرایندی</a>
-                        <a href="./products.html?category=mechanical">قطعات و ملزومات</a>
-                    </div>
-
-
-                    <a href="./products.html" class="mega-footer">
-                        مشاهده تمام محصولات و تجهیزات
-                        <span>←</span>
-                    </a>
-
-                </div>
-
-            </div>
+             
 
 
             <a href="./brands.html" class="nav-item">
