@@ -664,23 +664,25 @@ button { font: inherit; }
     .products-trigger .nav-chevron {
         display: none;
     }
-}
-/* اصلاح جایگاه منوی موبایل در سربرگ */
+/* =========================================
+   MOBILE HEADER | اصلاح چیدمان موبایل
+========================================= */
 
 @media (max-width: 768px) {
 
     .header-inner {
+        position: relative;
         display: flex;
         flex-direction: row;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: center;
         justify-content: space-between;
-        position: relative;
     }
 
     .brand {
         order: 1;
-        flex: 1;
+        flex: 1 1 auto;
+        min-width: 0;
     }
 
     .mobile-menu-toggle {
@@ -695,11 +697,11 @@ button { font: inherit; }
 
     .main-nav {
         order: 4;
-        position: absolute;
-        top: 100%;
-        right: 0;
-        left: 0;
+        position: static;
         width: 100%;
-        z-index: 1000;
+        max-width: 100%;
+        flex: 0 0 100%;
+        box-sizing: border-box;
     }
+
 }
