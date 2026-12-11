@@ -2553,19 +2553,19 @@ button {
     transition: transform 0.25s ease;
 }
 
-.nav-dropdown:hover .products-trigger svg,
-.nav-dropdown:focus-within .products-trigger svg,
+/* چرخش فلش فقط هنگام باز بودن منو */
 .nav-dropdown.is-open .products-trigger svg {
     transform: rotate(180deg);
 }
 
+/* ساختار اصلی منو */
 .mega-menu {
     position: absolute;
     top: calc(100% - 1px);
     right: 50%;
     transform: translateX(50%);
 
-    width: min( calc(100% - 36px), 1400px);
+    width: min(calc(100% - 36px), 1400px);
     padding: 24px 22px 16px;
 
     display: grid;
@@ -2578,21 +2578,24 @@ button {
 
     box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
 
+    /* وضعیت پیش‌فرض: بسته */
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 
-    transition: opacity 0.22s ease, visibility 0.22s ease;
+    transition:
+        opacity 0.22s ease,
+        visibility 0.22s ease;
 }
 
-.nav-dropdown:hover .mega-menu,
-.nav-dropdown:focus-within .mega-menu,
+/* باز شدن فقط با کلاس is-open */
 .nav-dropdown.is-open .mega-menu {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
 }
 
+/* ستون‌های محصولات */
 .mega-column {
     min-width: 0;
     min-height: 245px;
@@ -2631,6 +2634,7 @@ button {
     transform: translateX(-3px);
 }
 
+/* نوار مشاهده تمام محصولات */
 .mega-footer {
     grid-column: 1 / -1;
     min-height: 40px;
