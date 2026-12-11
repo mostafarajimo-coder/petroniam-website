@@ -460,3 +460,109 @@ button { font: inherit; }
 
 }
 
+/* =========================================
+   PETRONIAM | COMPACT ICON NAVIGATION
+========================================= */
+
+@media (max-width: 700px) {
+
+    /* نوار منو */
+    .main-nav {
+        display: flex !important;
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        align-items: stretch;
+        justify-content: flex-start;
+
+        gap: 3px;
+        padding: 7px 5px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        white-space: nowrap;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .main-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* تب‌های اصلی */
+    .main-nav > .nav-item,
+    .main-nav > .nav-dropdown > .nav-item {
+
+        display: inline-flex;
+        flex: 0 0 62px;
+
+        min-width: 62px;
+        min-height: 58px;
+
+        padding: 5px 3px;
+
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        gap: 4px;
+
+        font-size: 10px;
+        line-height: 1.4;
+
+        white-space: nowrap;
+        text-align: center;
+
+        box-sizing: border-box;
+    }
+
+    /* آیکون اختصاصی هر تب */
+    .nav-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 22px;
+        height: 22px;
+
+        color: var(--gold);
+    }
+
+    .nav-icon svg {
+        width: 19px;
+        height: 19px;
+
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    /* رنگ تب فعال */
+    .main-nav .nav-item.active,
+    .main-nav .nav-item:focus-visible {
+        color: var(--gold-light);
+    }
+
+    .main-nav .nav-item.active .nav-icon {
+        color: var(--gold-light);
+    }
+
+    /* محصولات */
+    .main-nav > .nav-dropdown {
+        flex: 0 0 auto;
+    }
+
+    .products-trigger .nav-chevron {
+        display: none;
+    }
+
+    /* حفظ منوی محصولات */
+    .nav-dropdown .mega-menu {
+        /* موقعیت و ظاهر قبلی حفظ شود */
+    }
+
+}
+
