@@ -1041,6 +1041,9 @@ document.addEventListener("DOMContentLoaded", function () {
 const dropdown = document.querySelector(".nav-dropdown");
 const trigger = document.querySelector(".products-trigger");
 
+
+/* بستن منوی محصولات */
+
 function closeDropdown() {
 
     if (dropdown) {
@@ -1063,10 +1066,10 @@ function closeDropdown() {
 
     });
 
+}
 
-/* =========================================
-   MEGA MENU | PRODUCTS
-========================================= */
+
+/* باز و بسته کردن منوی محصولات */
 
 if (trigger && dropdown) {
 
@@ -1079,7 +1082,7 @@ if (trigger && dropdown) {
 
         trigger.setAttribute("aria-expanded", String(opened));
 
-        // تنظیم موقعیت منوی محصولات در موبایل
+        // تنظیم موقعیت منو در موبایل
         if (opened && window.innerWidth <= 700) {
 
             const menu = dropdown.querySelector(".mega-menu");
@@ -1088,11 +1091,12 @@ if (trigger && dropdown) {
             if (menu) {
                 menu.style.top = (rect.bottom + 6) + "px";
             }
+
         }
 
     });
 
-    // بستن منو با کلیک خارج از آن
+    // بستن با کلیک خارج از منو
     document.addEventListener("click", function (event) {
 
         if (!dropdown.contains(event.target)) {
@@ -1104,52 +1108,54 @@ if (trigger && dropdown) {
 }
 
 
-    /* =================================
-       03. MEGA ACCORDION | زیرمنوها
-    ================================= */
+/* =================================
+   03. MEGA ACCORDION | زیرمنوها
+================================= */
 
-    document.querySelectorAll(".mega-category-trigger").forEach(function (button) {
+document.querySelectorAll(".mega-category-trigger").forEach(function (button) {
 
-        button.addEventListener("click", function (event) {
+    button.addEventListener("click", function (event) {
 
-            event.stopPropagation();
+        event.preventDefault();
+        event.stopPropagation();
 
-            if (window.innerWidth > 700) return;
+        if (window.innerWidth > 700) return;
 
-            const column = button.closest(".mega-column");
+        const column = button.closest(".mega-column");
 
-            if (!column) return;
+        if (!column) return;
 
-            const wasOpen = column.classList.contains("is-expanded");
+        const wasOpen = column.classList.contains("is-expanded");
 
-            document.querySelectorAll(".mega-column").forEach(function (item) {
+        document.querySelectorAll(".mega-column").forEach(function (item) {
 
-                item.classList.remove("is-expanded");
+            item.classList.remove("is-expanded");
 
-                const itemButton = item.querySelector(".mega-category-trigger");
+            const itemButton = item.querySelector(".mega-category-trigger");
 
-                if (itemButton) {
-                    itemButton.setAttribute("aria-expanded", "false");
-                }
-
-            });
-
-            if (!wasOpen) {
-
-                column.classList.add("is-expanded");
-
-                button.setAttribute("aria-expanded", "true");
-
+            if (itemButton) {
+                itemButton.setAttribute("aria-expanded", "false");
             }
 
         });
 
+        if (!wasOpen) {
+
+            column.classList.add("is-expanded");
+
+            button.setAttribute("aria-expanded", "true");
+
+        }
+
     });
 
+});
 
-    /* =================================
-       04. KEYBOARD | کلید Escape
-    ================================= */
+
+/* =================================
+   04. KEYBOARD | کلید Escape
+================================= */
+
 document.addEventListener("keydown", function (event) {
 
     if (event.key === "Escape") {
@@ -1157,6 +1163,7 @@ document.addEventListener("keydown", function (event) {
     }
 
 });
+
 
     /* =================================
        05. HERO SLIDER | اسلایدر اصلی
