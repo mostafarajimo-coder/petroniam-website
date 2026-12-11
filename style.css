@@ -566,3 +566,103 @@ button { font: inherit; }
 
 }
 
+/* =========================================
+   PETRONIAM | MOBILE NAV ICONS
+========================================= */
+
+.nav-icon {
+    display: none;
+}
+
+@media (max-width: 700px) {
+
+    .main-nav {
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: stretch;
+
+        gap: 2px;
+        padding: 6px 4px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .main-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .main-nav > .nav-item,
+    .main-nav > .nav-dropdown > .nav-item {
+
+        display: flex;
+        flex: 0 0 64px;
+
+        width: 64px;
+        min-width: 64px;
+        min-height: 60px;
+
+        padding: 5px 2px;
+
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        gap: 4px;
+
+        font-size: 10px;
+        line-height: 1.5;
+
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    .main-nav > .nav-dropdown {
+        flex: 0 0 64px;
+        min-width: 64px;
+    }
+
+    .nav-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 23px;
+        height: 23px;
+
+        color: var(--gold);
+    }
+
+    .nav-icon svg {
+        width: 20px;
+        height: 20px;
+
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .nav-label {
+        display: block;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .main-nav .nav-item.active .nav-icon {
+        color: var(--gold-light);
+    }
+
+    .main-nav .nav-item.active {
+        color: var(--gold-light);
+    }
+
+    .products-trigger .nav-chevron {
+        display: none;
+    }
+}
+
