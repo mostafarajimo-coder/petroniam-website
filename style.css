@@ -393,9 +393,9 @@ button { font: inherit; }
         justify-content: flex-start;
         align-items: center;
 
-        width: 100%;
+        width:20%;
         min-width: 0;
-        max-width: 100%;
+        max-width: 20%;
 
         overflow-x: auto;
         overflow-y: hidden;
