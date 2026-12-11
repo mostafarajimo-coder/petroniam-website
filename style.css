@@ -3227,8 +3227,7 @@ button {
     transition: opacity 0.22s ease, visibility 0.22s ease;
 }
 
-.nav-dropdown:hover .mega-menu,
-.nav-dropdown:focus-within .mega-menu,
+
 .nav-dropdown.is-open .mega-menu {
     opacity: 1;
     visibility: visible;
