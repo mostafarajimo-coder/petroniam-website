@@ -658,3 +658,123 @@ button { font: inherit; }
 }
 
 
+
+
+/* =========================================
+   MOBILE NAVIGATION | منوی موبایل
+========================================= */
+
+@media (max-width: 700px) {
+
+    /* ساختار کلی هدر */
+    .header-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+    }
+
+    /* لوگو */
+    .brand {
+        order: 1;
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* دکمه استعلام */
+    .header-button {
+        order: 2;
+        flex: 0 0 auto;
+    }
+
+    /* منوی اصلی */
+    .main-nav {
+        display: flex !important;
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin: 0;
+        padding: 8px 0;
+        border-top: 1px solid var(--border);
+    }
+
+    /* لینک‌های منو */
+    .main-nav > .nav-item,
+    .main-nav > .nav-dropdown > .products-trigger {
+        display: flex;
+        width: 100%;
+        min-height: 46px;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    /* آیکون‌ها */
+    .main-nav .nav-icon {
+        display: flex;
+        width: 22px;
+        height: 22px;
+        margin-left: 10px;
+    }
+
+    .main-nav .nav-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* زیرمنوی محصولات */
+    .nav-dropdown {
+        display: block;
+        width: 100%;
+    }
+
+    .mega-menu {
+        position: static !important;
+        display: none;
+        width: 100%;
+        max-width: 100%;
+        transform: none !important;
+        margin: 0;
+        padding: 12px;
+        box-shadow: none;
+    }
+
+    .nav-dropdown.is-open .mega-menu {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    /* دسته‌بندی‌های محصولات */
+    .mega-column {
+        width: 100%;
+    }
+
+    .mega-category-trigger {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .mega-submenu {
+        display: none;
+    }
+
+    .mega-column.is-open .mega-submenu {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* لینک مشاهده همه محصولات */
+    .mega-footer {
+        width: 100%;
+    }
+
+}
+
