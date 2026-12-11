@@ -376,16 +376,29 @@ button { font: inherit; }
    بدون تغییر ساختار منوی محصولات
 ================================================ */
 
+
+/* ================================================
+   PETRONIAM | MOBILE HORIZONTAL NAVIGATION
+   نمایش تمام تب‌ها در یک ردیف افقی
+================================================ */
+
 @media (max-width: 700px) {
 
-    /* فقط ردیف لینک‌های اصلی */
+    /* نوار اصلی منو */
     .main-nav {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+
+        justify-content: flex-start;
+        align-items: center;
+
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
 
         overflow-x: auto;
-        overflow-y: visible;
+        overflow-y: hidden;
 
         white-space: nowrap;
         -webkit-overflow-scrolling: touch;
@@ -396,17 +409,54 @@ button { font: inherit; }
         display: none;
     }
 
-    /* تب‌های اصلی */
-    .main-nav > .nav-item,
-    .main-nav .nav-dropdown > .nav-item {
-        flex: 0 0 auto;
+    /* تمام تب‌های اصلی */
+    .main-nav > a.nav-item,
+    .main-nav > .nav-dropdown {
+        flex: 0 0 auto !important;
         white-space: nowrap;
     }
 
-    /* محصولات همچنان کلیکی باقی بماند */
-    .nav-dropdown {
-        flex: 0 0 auto;
+    /* تب محصولات */
+    .main-nav > .nav-dropdown > .products-trigger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
     }
 
-    /* مگامنو و آکاردئون بدون تغییر */
+    /* ترتیب نمایش تب‌ها */
+    .main-nav > a[href="#top"] {
+        order: 1;
+    }
+
+    .main-nav > a[href="./about.html"] {
+        order: 2;
+    }
+
+    .main-nav > a[href="#services"] {
+        order: 3;
+    }
+
+    .main-nav > .nav-dropdown {
+        order: 4;
+    }
+
+    .main-nav > a[href="./brands.html"] {
+        order: 5;
+    }
+
+    .main-nav > a[href="#industries"] {
+        order: 6;
+    }
+
+    .main-nav > a[href="#contact"] {
+        order: 7;
+    }
+
+    /* حفظ عملکرد منوی محصولات */
+    .nav-dropdown {
+        flex-shrink: 0;
+    }
+
 }
+
