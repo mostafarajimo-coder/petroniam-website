@@ -1063,35 +1063,16 @@ function closeDropdown() {
 
     });
 
-}
+
+/* =========================================
+   MEGA MENU | PRODUCTS
+========================================= */
 
 if (trigger && dropdown) {
 
     trigger.addEventListener("click", function (event) {
 
-        event.stopPropagation();
-
-        const opened = dropdown.classList.toggle("is-open");
-
-        trigger.setAttribute("aria-expanded", String(opened));
-
-    });
-
-    document.addEventListener("click", function (event) {
-
-        if (!dropdown.contains(event.target)) {
-            closeDropdown();
-        }
-
-    });
-
-}
-
-
-if (trigger && dropdown) {
-
-    trigger.addEventListener("click", function (event) {
-
+        event.preventDefault();
         event.stopPropagation();
 
         const opened = dropdown.classList.toggle("is-open");
@@ -1111,6 +1092,7 @@ if (trigger && dropdown) {
 
     });
 
+    // بستن منو با کلیک خارج از آن
     document.addEventListener("click", function (event) {
 
         if (!dropdown.contains(event.target)) {
