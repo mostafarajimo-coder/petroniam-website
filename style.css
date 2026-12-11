@@ -379,17 +379,13 @@ button { font: inherit; }
 
 /* =====================================================
    PETRONIAM | FINAL MOBILE NAVIGATION
+   Horizontal Navigation - No Hamburger
 ===================================================== */
-
-.nav-icon {
-    display: none;
-}
 
 @media (max-width: 700px) {
 
     /* Header */
     .header-inner {
-        position: relative;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
@@ -402,33 +398,30 @@ button { font: inherit; }
         order: 1;
         flex: 1 1 auto;
         min-width: 0;
+        gap: 8px;
     }
 
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand-english {
+        font-size: 16px;
+    }
+
+    .brand-persian {
+        font-size: 9px;
+    }
+
+    /* Hide Hamburger */
     .mobile-menu-toggle {
-        order: 2;
-        display: flex;
-        flex: 0 0 40px;
-        width: 40px;
-        height: 38px;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        gap: 5px;
-        margin: 0;
-        border: 1px solid var(--border);
-        border-radius: 4px;
-        background: transparent;
-        cursor: pointer;
+        display: none !important;
     }
 
-    .mobile-menu-toggle span {
-        width: 19px;
-        height: 2px;
-        background: var(--gold);
-    }
-
+    /* Inquiry Button */
     .header-button {
-        order: 3;
+        order: 2;
         flex: 0 0 auto;
         width: auto;
         padding: 8px 10px;
@@ -436,45 +429,47 @@ button { font: inherit; }
         text-align: center;
     }
 
-    /* Main navigation */
+    /* Horizontal Navigation */
     .main-nav {
-        order: 4;
-        display: none;
+        order: 3;
+        display: flex !important;
         flex: 0 0 100%;
         width: 100%;
         min-width: 0;
         max-width: 100%;
         flex-direction: row;
         flex-wrap: nowrap;
-        align-items: stretch;
+        align-items: center;
         justify-content: flex-start;
-        gap: 2px;
-        padding: 7px 4px;
+        gap: 5px;
+        margin: 0;
+        padding: 10px 2px;
         overflow-x: auto;
         overflow-y: hidden;
         white-space: nowrap;
+        box-sizing: border-box;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
-        box-sizing: border-box;
+        border-top: 1px solid var(--border);
     }
 
     .main-nav::-webkit-scrollbar {
-       display: flex;
+        display: none;
     }
 
-    /* Navigation tabs */
-    .main-nav > a.nav-item,
-    .main-nav > .nav-dropdown > .nav-item {
-        display: flex;
+    /* Navigation Items */
+    .main-nav > .nav-item,
+    .main-nav > .nav-dropdown > .products-trigger {
+        display: inline-flex;
         flex: 0 0 64px;
         width: 64px;
         min-width: 64px;
         min-height: 60px;
-        padding: 5px 2px;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 4px;
+        padding: 5px 2px;
         font-size: 10px;
         line-height: 1.5;
         text-align: center;
@@ -482,7 +477,7 @@ button { font: inherit; }
     }
 
     /* Icons */
-    .nav-icon {
+    .main-nav .nav-icon {
         display: flex;
         width: 23px;
         height: 23px;
@@ -491,7 +486,8 @@ button { font: inherit; }
         color: var(--gold);
     }
 
-    .nav-icon svg {
+    .main-nav .nav-icon svg {
+        display: block;
         width: 20px;
         height: 20px;
         fill: none;
@@ -501,7 +497,7 @@ button { font: inherit; }
         stroke-linejoin: round;
     }
 
-    .nav-label {
+    .main-nav .nav-label {
         display: block;
         font-size: 10px;
         white-space: nowrap;
@@ -515,10 +511,11 @@ button { font: inherit; }
         color: var(--gold-light);
     }
 
-    /* Products menu */
+    /* Products Dropdown */
     .main-nav > .nav-dropdown {
-        position: relative;
+        position: static;
         flex: 0 0 64px;
+        width: 64px;
         min-width: 64px;
     }
 
@@ -530,16 +527,23 @@ button { font: inherit; }
         display: none;
     }
 
+    /* Mega Menu */
     .mega-menu {
-        position: absolute;
-        top: 100%;
-        right: 0;
-        width: min(88vw, 420px);
-        max-width: calc(100vw - 30px);
-        padding: 10px;
-        margin-top: 5px;
+        position: fixed !important;
+        top: 150px;
+        right: 15px;
+        left: 15px;
+        z-index: 2000;
+        display: none;
+        width: auto;
+        max-width: none;
+        max-height: 65vh;
+        overflow-y: auto;
+        overflow-x: hidden;
         grid-template-columns: 1fr;
-        gap: 7px;
+        gap: 8px;
+        padding: 12px;
+        margin: 0;
         border: 1px solid var(--border);
         border-top: 2px solid var(--gold);
         border-radius: 5px;
@@ -556,12 +560,18 @@ button { font: inherit; }
         visibility: visible;
     }
 
+    /* Product Categories */
     .mega-column {
+        width: 100%;
         border-bottom: 1px solid rgba(214,174,72,.15);
     }
 
     .mega-category-trigger {
+        display: flex;
+        width: 100%;
         min-height: 49px;
+        align-items: center;
+        justify-content: space-between;
         padding: 10px 12px;
         border: 1px solid rgba(214,174,72,.30);
         border-radius: 4px;
@@ -590,6 +600,7 @@ button { font: inherit; }
 
     .mega-submenu {
         display: none;
+        flex-direction: column;
         padding: 8px 14px 13px;
     }
 
@@ -601,9 +612,15 @@ button { font: inherit; }
         padding: 5px 0;
         font-size: 11px;
     }
+
+    .mega-footer {
+        width: 100%;
+    }
 }
 
+/* Small Mobile */
 @media (max-width: 420px) {
+
     .brand {
         gap: 7px;
     }
@@ -618,163 +635,4 @@ button { font: inherit; }
     }
 }
 
-/* MOBILE PRODUCTS DROPDOWN */
-
-@media (max-width: 700px) {
-
-    .main-nav > .nav-dropdown {
-        position: static;
-    }
-
-    .mega-menu {
-        position: fixed !important;
-        top: 160px;
-        right: 15px;
-        left: 15px;
-
-        width: auto;
-        max-width: none;
-
-        max-height: 65vh;
-        overflow-y: auto;
-        overflow-x: hidden;
-
-        z-index: 2000;
-
-        grid-template-columns: 1fr;
-
-        background: #102D22;
-
-        opacity: 0;
-        visibility: hidden;
-        transform: none;
-    }
-
-    .nav-dropdown.is-open .mega-menu {
-        display: grid;
-        opacity: 1;
-        visibility: visible;
-    }
-}
-
-
-
-
-/* =========================================
-   MOBILE NAVIGATION | منوی موبایل
-========================================= */
-
-@media (max-width: 700px) {
-
-    /* ساختار کلی هدر */
-    .header-inner {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-    }
-
-    /* لوگو */
-    .brand {
-        order: 1;
-        flex: 1;
-        min-width: 0;
-    }
-
-    /* دکمه استعلام */
-    .header-button {
-        order: 2;
-        flex: 0 0 auto;
-    }
-
-    /* منوی اصلی */
-    .main-nav {
-        display: flex !important;
-        order: 3;
-        flex: 0 0 100%;
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        margin: 0;
-        padding: 8px 0;
-        border-top: 1px solid var(--border);
-    }
-
-    /* لینک‌های منو */
-    .main-nav > .nav-item,
-    .main-nav > .nav-dropdown > .products-trigger {
-        display: flex;
-        width: 100%;
-        min-height: 46px;
-        align-items: center;
-        justify-content: flex-start;
-        padding: 10px 12px;
-        border-bottom: 1px solid var(--border);
-    }
-
-    /* آیکون‌ها */
-    .main-nav .nav-icon {
-        display: flex;
-        width: 22px;
-        height: 22px;
-        margin-left: 10px;
-    }
-
-    .main-nav .nav-icon svg {
-        width: 20px;
-        height: 20px;
-    }
-
-    /* زیرمنوی محصولات */
-    .nav-dropdown {
-        display: block;
-        width: 100%;
-    }
-
-    .mega-menu {
-        position: static !important;
-        display: none;
-        width: 100%;
-        max-width: 100%;
-        transform: none !important;
-        margin: 0;
-        padding: 12px;
-        box-shadow: none;
-    }
-
-    .nav-dropdown.is-open .mega-menu {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
-
-    /* دسته‌بندی‌های محصولات */
-    .mega-column {
-        width: 100%;
-    }
-
-    .mega-category-trigger {
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .mega-submenu {
-        display: none;
-    }
-
-    .mega-column.is-open .mega-submenu {
-        display: flex;
-        flex-direction: column;
-    }
-
-    /* لینک مشاهده همه محصولات */
-    .mega-footer {
-        width: 100%;
-    }
-
-}
 
