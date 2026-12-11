@@ -18,7 +18,123 @@
     <link rel="stylesheet" href="./style.css?v=10">
 
 </head>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+    /* =================================
+       MEGA MENU | منوی محصولات
+    ================================= */
+
+    const dropdown = document.querySelector(".nav-dropdown");
+    const trigger = document.querySelector(".products-trigger");
+
+    if (dropdown && trigger) {
+
+        trigger.addEventListener("click", function (event) {
+            event.stopPropagation();
+
+            const isOpen = dropdown.classList.toggle("is-open");
+
+            trigger.setAttribute("aria-expanded", isOpen);
+        });
+
+        document.addEventListener("click", function (event) {
+
+            if (!dropdown.contains(event.target)) {
+                dropdown.classList.remove("is-open");
+                trigger.setAttribute("aria-expanded", "false");
+            }
+
+        });
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                dropdown.classList.remove("is-open");
+                trigger.setAttribute("aria-expanded", "false");
+                trigger.focus();
+            }
+
+        });
+
+    }
+
+
+    /* =================================
+       HERO SLIDER | اسلایدر تصاویر
+    ================================= */
+
+    const slides = document.querySelectorAll(".hero-slide");
+    const dots = document.querySelectorAll(".hero-dot");
+    const counter = document.querySelector(".hero-counter");
+
+    const nextButton = document.querySelector(".hero-next");
+    const prevButton = document.querySelector(".hero-prev");
+
+    if (!slides.length) return;
+
+    let currentSlide = 0;
+    let sliderTimer;
+
+    function showSlide(index) {
+
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides.forEach(function (slide, i) {
+            slide.classList.toggle("active", i === currentSlide);
+        });
+
+        dots.forEach(function (dot, i) {
+            dot.classList.toggle("active", i === currentSlide);
+        });
+
+        if (counter) {
+            counter.textContent =
+                String(currentSlide + 1).padStart(2, "0") +
+                " / " +
+                String(slides.length).padStart(2, "0");
+        }
+
+    }
+
+    function startSlider() {
+        clearInterval(sliderTimer);
+
+        sliderTimer = setInterval(function () {
+            showSlide(currentSlide + 1);
+        }, 5500);
+    }
+
+    function resetSlider() {
+        startSlider();
+    }
+
+    if (nextButton) {
+        nextButton.addEventListener("click", function () {
+            showSlide(currentSlide + 1);
+            resetSlider();
+        });
+    }
+
+    if (prevButton) {
+        prevButton.addEventListener("click", function () {
+            showSlide(currentSlide - 1);
+            resetSlider();
+        });
+    }
+
+    dots.forEach(function (dot, index) {
+        dot.addEventListener("click", function () {
+            showSlide(index);
+            resetSlider();
+        });
+    });
+
+    showSlide(0);
+    startSlider();
+
+});
+</script>
 <body>
 
 <!-- =================================
