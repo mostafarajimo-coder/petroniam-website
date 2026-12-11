@@ -1034,36 +1034,59 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* =================================
-       02. MEGA MENU | مگامنوی محصولات
-    ================================= */
+/* =================================
+   02. MEGA MENU | مگامنوی محصولات
+================================= */
 
-    const dropdown = document.querySelector(".nav-dropdown");
-    const trigger = document.querySelector(".products-trigger");
+const dropdown = document.querySelector(".nav-dropdown");
+const trigger = document.querySelector(".products-trigger");
 
-    function closeDropdown() {
+function closeDropdown() {
 
-        if (dropdown) {
-            dropdown.classList.remove("is-open");
-        }
-
-        if (trigger) {
-            trigger.setAttribute("aria-expanded", "false");
-        }
-
-        document.querySelectorAll(".mega-column.is-expanded").forEach(function (column) {
-
-            column.classList.remove("is-expanded");
-
-            const button = column.querySelector(".mega-category-trigger");
-
-            if (button) {
-                button.setAttribute("aria-expanded", "false");
-            }
-
-        });
-
+    if (dropdown) {
+        dropdown.classList.remove("is-open");
     }
+
+    if (trigger) {
+        trigger.setAttribute("aria-expanded", "false");
+    }
+
+    document.querySelectorAll(".mega-column.is-expanded").forEach(function (column) {
+
+        column.classList.remove("is-expanded");
+
+        const button = column.querySelector(".mega-category-trigger");
+
+        if (button) {
+            button.setAttribute("aria-expanded", "false");
+        }
+
+    });
+
+}
+
+if (trigger && dropdown) {
+
+    trigger.addEventListener("click", function (event) {
+
+        event.stopPropagation();
+
+        const opened = dropdown.classList.toggle("is-open");
+
+        trigger.setAttribute("aria-expanded", String(opened));
+
+    });
+
+    document.addEventListener("click", function (event) {
+
+        if (!dropdown.contains(event.target)) {
+            closeDropdown();
+        }
+
+    });
+
+}
+
 
 if (trigger && dropdown) {
 
@@ -1145,18 +1168,13 @@ if (trigger && dropdown) {
     /* =================================
        04. KEYBOARD | کلید Escape
     ================================= */
+document.addEventListener("keydown", function (event) {
 
-    document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        closeDropdown();
+    }
 
-        if (event.key === "Escape") {
-
-            closeDropdown();
-            closeMobileMenu();
-
-        }
-
-    });
-
+});
 
     /* =================================
        05. HERO SLIDER | اسلایدر اصلی
