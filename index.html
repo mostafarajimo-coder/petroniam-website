@@ -1065,27 +1065,38 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-    if (trigger && dropdown) {
+if (trigger && dropdown) {
 
-        trigger.addEventListener("click", function (event) {
+    trigger.addEventListener("click", function (event) {
 
-            event.stopPropagation();
+        event.stopPropagation();
 
-            const opened = dropdown.classList.toggle("is-open");
+        const opened = dropdown.classList.toggle("is-open");
 
-            trigger.setAttribute("aria-expanded", String(opened));
+        trigger.setAttribute("aria-expanded", String(opened));
 
-        });
+        // تنظیم موقعیت منوی محصولات در موبایل
+        if (opened && window.innerWidth <= 700) {
 
-        document.addEventListener("click", function (event) {
+            const menu = dropdown.querySelector(".mega-menu");
+            const rect = trigger.getBoundingClientRect();
 
-            if (!dropdown.contains(event.target)) {
-                closeDropdown();
+            if (menu) {
+                menu.style.top = (rect.bottom + 6) + "px";
             }
+        }
 
-        });
+    });
 
-    }
+    document.addEventListener("click", function (event) {
+
+        if (!dropdown.contains(event.target)) {
+            closeDropdown();
+        }
+
+    });
+
+}
 
 
     /* =================================
