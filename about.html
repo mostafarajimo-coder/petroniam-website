@@ -1,0 +1,1722 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>درباره پترونیام | شرکت فرآیندهای پیشرو پترونیام</title>
+
+    <meta name="description"
+          content="معرفی شرکت فرآیندهای پیشرو پترونیام؛ فعال در زمینه تأمین مواد اولیه پتروشیمی، محصولات شیمیایی، محصولات فولادی و تجهیزات صنعتی.">
+
+    <meta name="theme-color" content="#0C251C">
+
+    <link rel="stylesheet" href="./style.css?v=24">
+
+    <!-- ABOUT PAGE STYLES -->
+    <style>
+
+        /* =====================================================
+           ABOUT PAGE
+        ===================================================== */
+
+        .inner-hero {
+            position: relative;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(5,20,14,.55),
+                    rgba(5,20,14,.94)
+                ),
+                url("./industria.jpg") center/cover no-repeat;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .inner-hero-content {
+            position: relative;
+            z-index: 1;
+            padding-block: 55px;
+        }
+
+        .inner-hero h1 {
+            max-width: 850px;
+            margin: 12px 0;
+            color: #fff;
+            font-size: clamp(27px, 4vw, 42px);
+            line-height: 1.7;
+        }
+
+        .inner-hero p {
+            max-width: 750px;
+            margin: 0;
+            color: #D4DED5;
+            font-size: 13px;
+            line-height: 2.2;
+        }
+
+        .inner-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .inner-breadcrumb a {
+            color: var(--gold-light);
+        }
+
+        .inner-breadcrumb a:hover {
+            color: #fff;
+        }
+
+
+        /* COMPANY INTRODUCTION */
+
+        .company-intro {
+            background: #0E2B20;
+        }
+
+        .company-intro-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .company-intro-content h2 {
+            margin: 10px 0 18px;
+            color: var(--cream);
+            font-size: 30px;
+        }
+
+        .company-intro-content p {
+            margin: 18px 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 2.5;
+            text-align: justify;
+        }
+
+        .company-intro-visual {
+            position: relative;
+            padding: 0 0 25px 25px;
+        }
+
+        .company-image-frame {
+            height: 420px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .company-image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .company-image-frame::after {
+            content: "";
+            position: absolute;
+            inset: 45% 0 0;
+            background: linear-gradient(
+                transparent,
+                rgba(4,20,13,.8)
+            );
+        }
+
+        .company-image-caption {
+            position: absolute;
+            right: 25px;
+            bottom: 43px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .company-image-caption span {
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .company-image-caption strong {
+            color: white;
+            font-size: 17px;
+        }
+
+        .company-intro-visual::before {
+            content: "";
+            position: absolute;
+            right: 25px;
+            bottom: 0;
+            width: 75%;
+            height: 85%;
+            border: 1px solid var(--gold);
+        }
+
+
+        /* COMPANY APPROACH */
+
+        .company-approach {
+            padding-block: 90px;
+            background: var(--green-dark);
+        }
+
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            margin-top: 45px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .approach-item {
+            padding: 28px 22px;
+            border-left: 1px solid var(--border);
+        }
+
+        .approach-item:last-child {
+            border-left: 0;
+        }
+
+        .approach-number {
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .approach-item h3 {
+            margin: 15px 0 10px;
+            color: var(--cream);
+            font-size: 15px;
+        }
+
+        .approach-item p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 2.3;
+        }
+
+
+        /* COMPANY FIELDS */
+
+        .company-fields {
+            background: #0E2B20;
+        }
+
+        .company-fields-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0 35px;
+            border-top: 1px solid var(--border);
+        }
+
+        .company-field {
+            display: block;
+            padding: 25px 8px;
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .company-field > span {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .company-field h3 {
+            margin: 10px 0 5px;
+            color: var(--cream);
+            font-size: 16px;
+        }
+
+        .company-field p {
+            margin: 0 0 12px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .company-field b {
+            color: var(--gold-light);
+            font-size: 10px;
+            font-weight: 400;
+        }
+
+        .company-field:hover {
+            padding-right: 17px;
+            background: rgba(214,174,72,.035);
+        }
+
+
+        /* TARGET INDUSTRIES */
+
+        .company-industries {
+            padding-block: 75px;
+            background: #102F23;
+        }
+
+        .company-industries-inner {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .company-industries-inner h2 {
+            margin: 10px 0;
+            color: var(--cream);
+            font-size: 28px;
+        }
+
+        .company-industries-inner p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 2.3;
+        }
+
+        .company-industry-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0 25px;
+            border-top: 1px solid var(--border);
+        }
+
+        .company-industry-list span {
+            padding: 17px 5px;
+            border-bottom: 1px solid var(--border);
+            color: var(--cream);
+            font-size: 13px;
+        }
+
+
+        /* MORE ABOUT PETRONIAM */
+
+        .company-more {
+            padding-block: 65px;
+            background: #081B13;
+            border-top: 1px solid var(--border);
+        }
+
+        .company-more-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .company-more-inner h2 {
+            margin: 8px 0;
+            color: var(--cream);
+            font-size: 23px;
+        }
+
+        .company-more-inner p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .company-more-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+
+        /* ABOUT PAGE RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .company-intro-grid {
+                gap: 35px;
+            }
+
+            .approach-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .approach-item:nth-child(2) {
+                border-left: 0;
+            }
+
+            .approach-item:nth-child(-n+2) {
+                border-bottom: 1px solid var(--border);
+            }
+
+            .company-industries-inner {
+                gap: 30px;
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .inner-hero {
+                min-height: 260px;
+            }
+
+            .inner-hero-content {
+                padding-block: 40px;
+            }
+
+            .inner-hero h1 {
+                font-size: 25px;
+            }
+
+            .inner-hero p {
+                font-size: 11px;
+            }
+
+            .company-intro-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .company-intro-content h2 {
+                font-size: 25px;
+            }
+
+            .company-intro-content p {
+                font-size: 12px;
+                text-align: right;
+            }
+
+            .company-image-frame {
+                height: 300px;
+            }
+
+            .company-approach {
+                padding-block: 65px;
+            }
+
+            .approach-grid {
+                grid-template-columns: 1fr 1fr;
+                margin-top: 25px;
+            }
+
+            .approach-item {
+                padding: 20px 12px;
+            }
+
+            .approach-item:nth-child(odd) {
+                border-left: 1px solid var(--border);
+            }
+
+            .approach-item:nth-child(even) {
+                border-left: 0;
+            }
+
+            .approach-item:nth-child(3) {
+                border-bottom: 0;
+            }
+
+            .company-fields-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .company-industries-inner {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .company-more-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .company-more-links {
+                width: 100%;
+            }
+
+            .company-more-links .btn {
+                flex: 1;
+            }
+        }
+
+
+        @media (max-width: 420px) {
+
+            .approach-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .approach-item,
+            .approach-item:nth-child(odd),
+            .approach-item:nth-child(even) {
+                border-left: 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .approach-item:last-child {
+                border-bottom: 0;
+            }
+
+            .company-industry-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="site-header" id="top">
+
+        <div class="header-inner">
+
+            <!-- BRAND -->
+
+            <a href="./index.html" class="brand">
+
+                <img src="./logo.png"
+                     alt="لوگوی شرکت پترونیام">
+
+                <span class="brand-name">
+
+                    <span class="brand-english">
+                        PETRONIAM
+                    </span>
+
+                    <span class="brand-persian">
+                        شرکت فرآیندهای پیشرو پترونیام
+                    </span>
+
+                </span>
+
+            </a>
+
+
+            <!-- MOBILE MENU BUTTON -->
+
+            <button class="mobile-menu-toggle"
+                    type="button"
+                    aria-label="باز کردن منو">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+            <!-- MAIN NAVIGATION -->
+
+            <nav class="main-nav" aria-label="منوی اصلی">
+
+
+                <!-- HOME -->
+
+                <a href="./index.html" class="nav-item">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 10.5L12 3l9 7.5"></path>
+                            <path d="M5 9v12h14V9"></path>
+                            <path d="M9 21v-7h6v7"></path>
+                        </svg>
+                    </span>
+
+                    <span class="nav-label">خانه</span>
+
+                </a>
+
+
+                <!-- ABOUT DROPDOWN -->
+
+                <div class="nav-dropdown about-dropdown">
+
+                    <button class="nav-item about-trigger active"
+                            type="button"
+                            aria-expanded="false"
+                            aria-haspopup="true">
+
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="3.5"></circle>
+                                <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+                            </svg>
+                        </span>
+
+                        <span class="nav-label">درباره ما</span>
+
+                        <span class="nav-chevron">⌄</span>
+
+                    </button>
+
+
+                    <div class="about-menu">
+
+                        <a href="./about.html">
+                            معرفی شرکت
+                            <small>Company Overview</small>
+                        </a>
+
+                        <a href="./identity.html">
+                            هویت سازمانی
+                            <small>Corporate Identity</small>
+                        </a>
+
+                        <a href="./activities.html">
+                            حوزه‌های فعالیت
+                            <small>Business Activities</small>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICES -->
+
+                <a href="./index.html#services" class="nav-item">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3v3"></path>
+                            <path d="M12 18v3"></path>
+                            <path d="M3 12h3"></path>
+                            <path d="M18 12h3"></path>
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <path d="M8.5 8.5l-2-2"></path>
+                            <path d="M17.5 17.5l-2-2"></path>
+                        </svg>
+                    </span>
+
+                    <span class="nav-label">خدمات</span>
+
+                </a>
+
+
+                <!-- PRODUCTS MEGA MENU -->
+
+                <div class="nav-dropdown">
+
+                    <button class="nav-item products-trigger"
+                            type="button"
+                            aria-expanded="false"
+                            aria-haspopup="true">
+
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 7l9-4 9 4-9 4-9-4z"></path>
+                                <path d="M3 7v10l9 4 9-4V7"></path>
+                                <path d="M12 11v10"></path>
+                            </svg>
+                        </span>
+
+                        <span class="nav-label">محصولات</span>
+
+                        <span class="nav-chevron">⌄</span>
+
+                    </button>
+
+
+                    <div class="mega-menu">
+
+
+                        <div class="mega-column">
+
+                            <button class="mega-category-trigger"
+                                    type="button">
+
+                                ابزار دقیق و کنترل
+                                <span class="mega-arrow">›</span>
+
+                            </button>
+
+                            <div class="mega-submenu">
+
+                                <a href="./products.html">
+                                    تجهیزات اندازه‌گیری
+                                </a>
+
+                                <a href="./products.html">
+                                    تجهیزات کنترل فرایند
+                                </a>
+
+                                <a href="./products.html">
+                                    تجهیزات ابزار دقیق
+                                </a>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mega-column">
+
+                            <button class="mega-category-trigger"
+                                    type="button">
+
+                                تجهیزات برق صنعتی
+                                <span class="mega-arrow">›</span>
+
+                            </button>
+
+                            <div class="mega-submenu">
+
+                                <a href="./products.html">
+                                    تجهیزات الکتریکی
+                                </a>
+
+                                <a href="./products.html">
+                                    تجهیزات برق صنعتی
+                                </a>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mega-column">
+
+                            <button class="mega-category-trigger"
+                                    type="button">
+
+                                پمپ و تجهیزات دوار
+                                <span class="mega-arrow">›</span>
+
+                            </button>
+
+                            <div class="mega-submenu">
+
+                                <a href="./products.html">
+                                    پمپ‌های صنعتی
+                                </a>
+
+                                <a href="./products.html">
+                                    تجهیزات دوار
+                                </a>
+
+                                <a href="./products.html">
+                                    سانتریفیوژ
+                                </a>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mega-column">
+
+                            <button class="mega-category-trigger"
+                                    type="button">
+
+                                شیرآلات و اتصالات
+                                <span class="mega-arrow">›</span>
+
+                            </button>
+
+                            <div class="mega-submenu">
+
+                                <a href="./products.html">
+                                    شیرآلات صنعتی
+                                </a>
+
+                                <a href="./products.html">
+                                    اتصالات و لوله‌ها
+                                </a>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mega-column">
+
+                            <button class="mega-category-trigger"
+                                    type="button">
+
+                                مواد و محصولات فولادی
+                                <span class="mega-arrow">›</span>
+
+                            </button>
+
+                            <div class="mega-submenu">
+
+                                <a href="./products.html">
+                                    ورق فولادی
+                                </a>
+
+                                <a href="./products.html">
+                                    مقاطع فولادی
+                                </a>
+
+                                <a href="./products.html">
+                                    محصولات فلزی
+                                </a>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mega-column">
+
+                            <button class="mega-category-trigger"
+                                    type="button">
+
+                                تجهیزات مکانیکی
+                                <span class="mega-arrow">›</span>
+
+                            </button>
+
+                            <div class="mega-submenu">
+
+                                <a href="./products.html">
+                                    تجهیزات صنعتی
+                                </a>
+
+                                <a href="./products.html">
+                                    تجهیزات فرایندی
+                                </a>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mega-footer">
+
+                            <span>
+                                مشاهده محصولات و گروه‌های تأمین
+                            </span>
+
+                            <a href="./products.html">
+                                مشاهده کاتالوگ ←
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BRANDS -->
+
+                <a href="./brands.html" class="nav-item">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 5h16v14H4z"></path>
+                            <path d="M8 9h8"></path>
+                            <path d="M8 13h5"></path>
+                        </svg>
+                    </span>
+
+                    <span class="nav-label">برندها</span>
+
+                </a>
+
+
+                <!-- INDUSTRIES -->
+
+                <a href="./index.html#industries" class="nav-item">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21V9l6 3V8l6 4V5h6v16H3z"></path>
+                            <path d="M7 17h2"></path>
+                            <path d="M13 17h2"></path>
+                            <path d="M18 9h1"></path>
+                        </svg>
+                    </span>
+
+                    <span class="nav-label">صنایع</span>
+
+                </a>
+
+
+                <!-- CONTACT -->
+
+                <a href="./index.html#contact" class="nav-item">
+
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 5h16v14H4z"></path>
+                            <path d="M4 7l8 6 8-6"></path>
+                        </svg>
+                    </span>
+
+                    <span class="nav-label">تماس با ما</span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- HEADER BUTTON -->
+
+            <a href="./index.html#contact"
+               class="header-button">
+
+                درخواست استعلام
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="inner-page">
+
+
+        <!-- PAGE HERO -->
+
+        <section class="inner-hero">
+
+            <div class="container inner-hero-content">
+
+                <span class="eyebrow">
+                    ABOUT PETRONIAM
+                </span>
+
+                <h1>
+                    درباره شرکت فرآیندهای پیشرو پترونیام
+                </h1>
+
+                <p>
+                    همراهی در تأمین مواد اولیه، محصولات و تجهیزات
+                    موردنیاز صنایع نفت، گاز، پتروشیمی، فولاد
+                    و صنایع فرایندی
+                </p>
+
+                <div class="inner-breadcrumb">
+
+                    <a href="./index.html">
+                        صفحه اصلی
+                    </a>
+
+                    <span>/</span>
+
+                    <span>
+                        درباره ما
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- COMPANY INTRODUCTION -->
+
+        <section class="section company-intro">
+
+            <div class="container company-intro-grid">
+
+
+                <div class="company-intro-content">
+
+                    <span class="section-label">
+                        COMPANY OVERVIEW
+                    </span>
+
+                    <h2>
+                        معرفی پترونیام
+                    </h2>
+
+                    <div class="about-title-line"></div>
+
+                    <p>
+                        شرکت فرآیندهای پیشرو پترونیام با هدف فعالیت
+                        در عرصه تأمین مواد اولیه، محصولات و تجهیزات
+                        موردنیاز صنایع مختلف، فعالیت خود را از
+                        دی‌ماه ۱۴۰۴ آغاز کرده است.
+                    </p>
+
+                    <p>
+                        پترونیام با تمرکز بر حوزه‌های نفت، گاز،
+                        پتروشیمی، فولاد و صنایع فرایندی، در زمینه
+                        تأمین مواد اولیه پتروشیمی، محصولات شیمیایی،
+                        کاتالیست‌ها، محصولات فولادی، تجهیزات ابزار
+                        دقیق و تجهیزات صنعتی فعالیت می‌کند.
+                    </p>
+
+                    <p>
+                        فعالیت بازرگانی در حوزه صنعت، نیازمند توجه
+                        هم‌زمان به مشخصات فنی کالا، الزامات مصرف‌کننده،
+                        شرایط تأمین و ملاحظات تجاری است. پترونیام
+                        تلاش می‌کند درخواست‌های تأمین را با رویکردی
+                        منظم و متناسب با نیاز هر مجموعه بررسی و
+                        پیگیری کند.
+                    </p>
+
+                </div>
+
+
+
+                <div class="company-intro-visual">
+
+                    <div class="company-image-frame">
+
+                        <img src="./refinery.jpg"
+                             alt="نمایی از تأسیسات صنعتی و فرایندی"
+                             loading="lazy">
+
+                    </div>
+
+                    <div class="company-image-caption">
+
+                        <span>PETRONIAM</span>
+
+                        <strong>
+                            راهکارهای تأمین صنعتی
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- BUSINESS APPROACH -->
+
+        <section class="company-approach">
+
+            <div class="container">
+
+                <div class="section-heading centered">
+
+                    <span class="section-label">
+                        OUR APPROACH
+                    </span>
+
+                    <h2>
+                        رویکرد ما در تأمین صنعتی
+                    </h2>
+
+                    <p>
+                        توجه به نیاز واقعی مشتری و مشخصات موردنیاز کالا،
+                        مبنای بررسی و پیگیری درخواست‌های تأمین است.
+                    </p>
+
+                </div>
+
+
+                <div class="approach-grid">
+
+
+                    <article class="approach-item">
+
+                        <span class="approach-number">
+                            01
+                        </span>
+
+                        <h3>
+                            شناخت نیاز
+                        </h3>
+
+                        <p>
+                            بررسی درخواست مشتری و توجه به نوع کاربرد،
+                            مشخصات و الزامات کالای موردنیاز.
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="approach-item">
+
+                        <span class="approach-number">
+                            02
+                        </span>
+
+                        <h3>
+                            بررسی مشخصات
+                        </h3>
+
+                        <p>
+                            توجه به اطلاعات فنی، استانداردها و
+                            ویژگی‌های اعلام‌شده برای کالای درخواستی.
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="approach-item">
+
+                        <span class="approach-number">
+                            03
+                        </span>
+
+                        <h3>
+                            شناسایی منابع تأمین
+                        </h3>
+
+                        <p>
+                            بررسی منابع و گزینه‌های تأمین متناسب
+                            با نیاز فنی و شرایط تجاری درخواست.
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="approach-item">
+
+                        <span class="approach-number">
+                            04
+                        </span>
+
+                        <h3>
+                            پیگیری بازرگانی
+                        </h3>
+
+                        <p>
+                            پیگیری مراحل درخواست و هماهنگی‌های
+                            مرتبط در چارچوب توافق با مشتری.
+                        </p>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- BUSINESS FIELDS -->
+
+        <section class="section company-fields">
+
+            <div class="container">
+
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        BUSINESS FIELDS
+                    </span>
+
+                    <h2>
+                        زمینه‌های فعالیت
+                    </h2>
+
+                    <p>
+                        فعالیت پترونیام بر چند گروه اصلی از کالاها
+                        و تجهیزات موردنیاز صنایع متمرکز است.
+                    </p>
+
+                </div>
+
+
+
+                <div class="company-fields-grid">
+
+
+                    <a href="./activities.html#petrochemical"
+                       class="company-field">
+
+                        <span>01</span>
+
+                        <h3>
+                            مواد اولیه پتروشیمی و محصولات شیمیایی
+                        </h3>
+
+                        <p>
+                            مواد اولیه، مواد شیمیایی صنعتی و کاتالیست‌ها
+                        </p>
+
+                        <b>
+                            مشاهده جزئیات ←
+                        </b>
+
+                    </a>
+
+
+
+                    <a href="./activities.html#steel"
+                       class="company-field">
+
+                        <span>02</span>
+
+                        <h3>
+                            محصولات فولادی و فلزی
+                        </h3>
+
+                        <p>
+                            ورق‌ها و مقاطع فولادی موردنیاز صنایع
+                        </p>
+
+                        <b>
+                            مشاهده جزئیات ←
+                        </b>
+
+                    </a>
+
+
+
+                    <a href="./activities.html#instrumentation"
+                       class="company-field">
+
+                        <span>03</span>
+
+                        <h3>
+                            ابزار دقیق و تجهیزات اندازه‌گیری
+                        </h3>
+
+                        <p>
+                            تجهیزات مرتبط با اندازه‌گیری و کنترل فرایند
+                        </p>
+
+                        <b>
+                            مشاهده جزئیات ←
+                        </b>
+
+                    </a>
+
+
+
+                    <a href="./activities.html#equipment"
+                       class="company-field">
+
+                        <span>04</span>
+
+                        <h3>
+                            تجهیزات صنعتی و فرایندی
+                        </h3>
+
+                        <p>
+                            تجهیزات و اقلام موردنیاز واحدهای صنعتی
+                        </p>
+
+                        <b>
+                            مشاهده جزئیات ←
+                        </b>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- TARGET INDUSTRIES -->
+
+        <section class="company-industries">
+
+            <div class="container company-industries-inner">
+
+
+                <div>
+
+                    <span class="section-label">
+                        INDUSTRIES WE SERVE
+                    </span>
+
+                    <h2>
+                        صنایع هدف
+                    </h2>
+
+                    <p>
+                        تمرکز فعالیت پترونیام بر پاسخ‌گویی به
+                        نیازهای تأمین در بخش‌های مختلف صنعتی
+                        و فرایندی است.
+                    </p>
+
+                </div>
+
+
+
+                <div class="company-industry-list">
+
+                    <span>
+                        نفت و گاز
+                    </span>
+
+                    <span>
+                        پالایش و پتروشیمی
+                    </span>
+
+                    <span>
+                        فولاد و صنایع فلزی
+                    </span>
+
+                    <span>
+                        صنایع فرایندی
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- MORE ABOUT PETRONIAM -->
+
+        <section class="company-more">
+
+            <div class="container company-more-inner">
+
+
+                <div>
+
+                    <span class="section-label">
+                        DISCOVER PETRONIAM
+                    </span>
+
+                    <h2>
+                        بیشتر با پترونیام آشنا شوید
+                    </h2>
+
+                    <p>
+                        برای آشنایی با اصول و ارزش‌های سازمانی و
+                        همچنین جزئیات حوزه‌های فعالیت شرکت،
+                        صفحات زیر را ببینید.
+                    </p>
+
+                </div>
+
+
+
+                <div class="company-more-links">
+
+                    <a href="./identity.html"
+                       class="btn btn-outline">
+
+                        هویت سازمانی
+
+                    </a>
+
+                    <a href="./activities.html"
+                       class="btn btn-primary">
+
+                        حوزه‌های فعالیت
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+
+            <div class="footer-brand">
+
+                <strong>
+                    PETRONIAM
+                </strong>
+
+                <p>
+                    شرکت فرآیندهای پیشرو پترونیام
+                </p>
+
+                <p>
+                    تأمین تجهیزات، مواد اولیه و راهکارهای جامع صنعتی
+                </p>
+
+            </div>
+
+
+
+            <div class="copyright">
+
+                © تمامی حقوق این وب‌سایت متعلق به
+                شرکت فرآیندهای پیشرو پترونیام است.
+
+            </div>
+
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+
+            /* =================================
+               01. ABOUT DROPDOWN
+            ================================= */
+
+            const aboutDropdown =
+                document.querySelector(".about-dropdown");
+
+            const aboutTrigger =
+                document.querySelector(".about-trigger");
+
+            const aboutMenu =
+                document.querySelector(".about-menu");
+
+
+            if (aboutDropdown && aboutTrigger && aboutMenu) {
+
+                aboutTrigger.addEventListener("click", function (event) {
+
+                    event.stopPropagation();
+
+                    const isOpen =
+                        aboutDropdown.classList.toggle("is-open");
+
+                    aboutTrigger.setAttribute(
+                        "aria-expanded",
+                        String(isOpen)
+                    );
+
+                    // Close products menu
+
+                    const productsDropdown =
+                        document.querySelector(
+                            ".main-nav > .nav-dropdown:not(.about-dropdown)"
+                        );
+
+                    if (productsDropdown) {
+
+                        productsDropdown.classList.remove("is-open");
+
+                        const productsTrigger =
+                            productsDropdown.querySelector(".products-trigger");
+
+                        if (productsTrigger) {
+                            productsTrigger.setAttribute(
+                                "aria-expanded",
+                                "false"
+                            );
+                        }
+
+                    }
+
+                });
+
+
+                aboutMenu.querySelectorAll("a").forEach(function (link) {
+
+                    link.addEventListener("click", function () {
+
+                        aboutDropdown.classList.remove("is-open");
+
+                        aboutTrigger.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+
+                    });
+
+                });
+
+            }
+
+
+
+            /* =================================
+               02. PRODUCTS DROPDOWN
+            ================================= */
+
+            const productsDropdown =
+                document.querySelector(
+                    ".main-nav > .nav-dropdown:not(.about-dropdown)"
+                );
+
+            const productsTrigger =
+                productsDropdown
+                    ? productsDropdown.querySelector(".products-trigger")
+                    : null;
+
+            const megaMenu =
+                productsDropdown
+                    ? productsDropdown.querySelector(".mega-menu")
+                    : null;
+
+
+            if (productsDropdown && productsTrigger && megaMenu) {
+
+                productsTrigger.addEventListener("click", function (event) {
+
+                    event.stopPropagation();
+
+                    const isOpen =
+                        productsDropdown.classList.toggle("is-open");
+
+                    productsTrigger.setAttribute(
+                        "aria-expanded",
+                        String(isOpen)
+                    );
+
+                    // Close About menu
+
+                    if (aboutDropdown && aboutTrigger) {
+
+                        aboutDropdown.classList.remove("is-open");
+
+                        aboutTrigger.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+
+                    }
+
+                });
+
+
+                // Close products menu by clicking outside
+
+                document.addEventListener("click", function (event) {
+
+                    if (!productsDropdown.contains(event.target)) {
+
+                        productsDropdown.classList.remove("is-open");
+
+                        productsTrigger.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+
+                    }
+
+                });
+
+            }
+
+
+
+            /* =================================
+               03. MOBILE MEGA MENU ACCORDION
+            ================================= */
+
+            const megaColumns =
+                document.querySelectorAll(".mega-column");
+
+
+            megaColumns.forEach(function (column) {
+
+                const trigger =
+                    column.querySelector(".mega-category-trigger");
+
+                if (!trigger) return;
+
+
+                trigger.addEventListener("click", function (event) {
+
+                    event.stopPropagation();
+
+                    const isExpanded =
+                        column.classList.contains("is-expanded");
+
+
+                    megaColumns.forEach(function (item) {
+
+                        item.classList.remove("is-expanded");
+
+                        const itemTrigger =
+                            item.querySelector(".mega-category-trigger");
+
+                        if (itemTrigger) {
+                            itemTrigger.setAttribute(
+                                "aria-expanded",
+                                "false"
+                            );
+                        }
+
+                    });
+
+
+                    if (!isExpanded) {
+
+                        column.classList.add("is-expanded");
+
+                        trigger.setAttribute(
+                            "aria-expanded",
+                            "true"
+                        );
+
+                    }
+
+                });
+
+            });
+
+
+
+            /* =================================
+               04. CLOSE MENUS
+            ================================= */
+
+            document.addEventListener("click", function (event) {
+
+                if (
+                    aboutDropdown &&
+                    !aboutDropdown.contains(event.target)
+                ) {
+
+                    aboutDropdown.classList.remove("is-open");
+
+                    if (aboutTrigger) {
+                        aboutTrigger.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+                    }
+
+                }
+
+
+                if (
+                    productsDropdown &&
+                    !productsDropdown.contains(event.target)
+                ) {
+
+                    productsDropdown.classList.remove("is-open");
+
+                    if (productsTrigger) {
+                        productsTrigger.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+                    }
+
+                }
+
+            });
+
+
+
+            /* =================================
+               05. ESCAPE KEY
+            ================================= */
+
+            document.addEventListener("keydown", function (event) {
+
+                if (event.key === "Escape") {
+
+                    if (aboutDropdown) {
+                        aboutDropdown.classList.remove("is-open");
+                    }
+
+                    if (productsDropdown) {
+                        productsDropdown.classList.remove("is-open");
+                    }
+
+                    if (aboutTrigger) {
+                        aboutTrigger.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+                    }
+
+                    if (productsTrigger) {
+                        productsTrigger.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+                    }
+
+                }
+
+            });
+
+
+
+            /* =================================
+               06. MOBILE NAVIGATION LINKS
+            ================================= */
+
+            const mobileToggle =
+                document.querySelector(".mobile-menu-toggle");
+
+            const mainNav =
+                document.querySelector(".main-nav");
+
+
+            if (mobileToggle && mainNav) {
+
+                mobileToggle.addEventListener("click", function () {
+
+                    mainNav.classList.toggle("mobile-open");
+
+                    mobileToggle.classList.toggle("is-active");
+
+                    document.body.classList.toggle("mobile-menu-open");
+
+                });
+
+
+                mainNav.querySelectorAll("a.nav-item").forEach(function (link) {
+
+                    link.addEventListener("click", function () {
+
+                        mainNav.classList.remove("mobile-open");
+
+                        mobileToggle.classList.remove("is-active");
+
+                        document.body.classList.remove("mobile-menu-open");
+
+                    });
+
+                });
+
+            }
+
+
+        });
+
+    </script>
+
+</body>
+</html>
