@@ -121,8 +121,9 @@ button { font: inherit; }
     transition: var(--transition);
 }
 .header-button:hover { background: var(--gold-light); border-color: var(--gold-light); }
-.mobile-menu-toggle { display: none; }
-
+.mobile-menu-toggle {
+    display: none !important;
+}
 /* MEGA MENU - DESKTOP */
 .nav-dropdown { position: relative; }
 .mega-menu {
@@ -458,11 +459,7 @@ button { font: inherit; }
     }
 
     .main-nav::-webkit-scrollbar {
-        display: none;
-    }
-
-    .main-nav.mobile-open {
-        display: flex;
+       display: flex;
     }
 
     /* Navigation tabs */
@@ -618,6 +615,45 @@ button { font: inherit; }
     .header-button {
         padding: 7px 8px;
         font-size: 9px;
+    }
+}
+
+/* MOBILE PRODUCTS DROPDOWN */
+
+@media (max-width: 700px) {
+
+    .main-nav > .nav-dropdown {
+        position: static;
+    }
+
+    .mega-menu {
+        position: fixed !important;
+        top: 160px;
+        right: 15px;
+        left: 15px;
+
+        width: auto;
+        max-width: none;
+
+        max-height: 65vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        z-index: 2000;
+
+        grid-template-columns: 1fr;
+
+        background: #102D22;
+
+        opacity: 0;
+        visibility: hidden;
+        transform: none;
+    }
+
+    .nav-dropdown.is-open .mega-menu {
+        display: grid;
+        opacity: 1;
+        visibility: visible;
     }
 }
 
