@@ -369,3 +369,44 @@ button { font: inherit; }
     .service-card:last-child { border-bottom: 0; }
     .contact-bar { gap: 18px 28px; }
 }
+
+/* ================================================
+   PETRONIAM | MOBILE HORIZONTAL NAVIGATION
+   فقط افقی شدن تب‌های منوی اصلی
+   بدون تغییر ساختار منوی محصولات
+================================================ */
+
+@media (max-width: 700px) {
+
+    /* فقط ردیف لینک‌های اصلی */
+    .main-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        overflow-x: auto;
+        overflow-y: visible;
+
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .main-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* تب‌های اصلی */
+    .main-nav > .nav-item,
+    .main-nav .nav-dropdown > .nav-item {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    /* محصولات همچنان کلیکی باقی بماند */
+    .nav-dropdown {
+        flex: 0 0 auto;
+    }
+
+    /* مگامنو و آکاردئون بدون تغییر */
+}
