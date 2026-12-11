@@ -15,7 +15,7 @@
     <meta name="robots" content="index, follow">
 
     <link rel="icon" type="image/png" href="./logo.png">
-    <link rel="stylesheet" href="./style.css?v=12">
+    <link rel="stylesheet" href="./style.css?v=13">
 
 </head>
 <script>
@@ -25,39 +25,39 @@ document.addEventListener("DOMContentLoaded", function () {
        MEGA MENU | منوی محصولات
     ================================= */
 
-    const dropdown = document.querySelector(".nav-dropdown");
-    const trigger = document.querySelector(".products-trigger");
+  const dropdown = document.querySelector(".nav-dropdown");
+const trigger = document.querySelector(".products-trigger");
 
-    if (dropdown && trigger) {
+if (dropdown && trigger) {
 
-        trigger.addEventListener("click", function (event) {
-            event.stopPropagation();
+    trigger.addEventListener("click", function (event) {
+        event.stopPropagation();
 
-            const isOpen = dropdown.classList.toggle("is-open");
+        const isOpen = dropdown.classList.toggle("is-open");
 
-            trigger.setAttribute("aria-expanded", isOpen);
-        });
+        trigger.setAttribute("aria-expanded", isOpen);
+    });
 
-        document.addEventListener("click", function (event) {
+    document.addEventListener("click", function (event) {
 
-            if (!dropdown.contains(event.target)) {
-                dropdown.classList.remove("is-open");
-                trigger.setAttribute("aria-expanded", "false");
-            }
+        if (!dropdown.contains(event.target)) {
+            dropdown.classList.remove("is-open");
+            trigger.setAttribute("aria-expanded", "false");
+        }
 
-        });
+    });
 
-        document.addEventListener("keydown", function (event) {
+    document.addEventListener("keydown", function (event) {
 
-            if (event.key === "Escape") {
-                dropdown.classList.remove("is-open");
-                trigger.setAttribute("aria-expanded", "false");
-                trigger.focus();
-            }
+        if (event.key === "Escape") {
+            dropdown.classList.remove("is-open");
+            trigger.setAttribute("aria-expanded", "false");
+            trigger.focus();
+        }
 
-        });
+    });
 
-    }
+}
 
 
     /* =================================
@@ -1133,7 +1133,6 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
 
 </footer>
- </script>
 
 </body>
 </html>
