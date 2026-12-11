@@ -3768,7 +3768,11 @@ button {
     border-radius: 4px;
     overflow-wrap: anywhere;
 }
-
+.mega-submenu a:hover,
+.mega-submenu a:focus {
+    color: var(--gold);
+    background: rgba(214, 174, 72, 0.07);
+}
 
 /* مشاهده تمام محصولات */
 
